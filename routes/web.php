@@ -23,6 +23,8 @@ use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\LetterController;
+use App\Http\Controllers\RaporController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -109,6 +111,18 @@ Route::middleware('auth')->group(function () {
 
     // ── Pengumuman ──
     Route::resource('announcements', AnnouncementController::class)->except('show');
+
+    // ── Surat Keterangan ──
+    Route::get('/letters', [LetterController::class, 'index'])->name('letters.index');
+    Route::get('/letters/create', [LetterController::class, 'create'])->name('letters.create');
+    Route::post('/letters', [LetterController::class, 'store'])->name('letters.store');
+    Route::get('/letters/{letter}/print', [LetterController::class, 'print'])->name('letters.print');
+    Route::delete('/letters/{letter}', [LetterController::class, 'destroy'])->name('letters.destroy');
+
+    // ── E-Rapor ──
+    Route::get('/rapor', [RaporController::class, 'index'])->name('rapor.index');
+    Route::get('/rapor/print', [RaporController::class, 'print'])->name('rapor.print');
+    Route::get('/rapor/print-bulk', [RaporController::class, 'printBulk'])->name('rapor.print-bulk');
 
     // ── Excel Export ──
     Route::get('/export/students', [ExportController::class, 'students'])->name('export.students');
