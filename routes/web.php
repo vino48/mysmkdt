@@ -88,6 +88,8 @@ Route::middleware('auth')->group(function () {
 
     // ── RPP / Lesson Plans ──
     Route::resource('lesson-plans', LessonPlanController::class)->except('show');
+    Route::post('/lesson-plans/{lessonPlan}/approve', [LessonPlanController::class, 'approve'])->name('lesson-plans.approve');
+    Route::get('/lesson-plans/{lessonPlan}/pdf', [LessonPlanController::class, 'pdf'])->name('lesson-plans.pdf');
 
     // ── Nilai Siswa (Guru, Waka, Admin) ──
     Route::get('/scores', [StudentScoreController::class, 'index'])->name('scores.index');
@@ -105,6 +107,7 @@ Route::middleware('auth')->group(function () {
     // ── Monitoring Guru (Waka, Admin, Kepsek) ──
     Route::middleware('role:super_admin|waka_kurikulum|kepala_sekolah')->group(function () {
         Route::get('/monitoring', [MonitoringController::class, 'index'])->name('monitoring.index');
+        Route::get('/monitoring/{teacher}', [MonitoringController::class, 'show'])->name('monitoring.show');
     });
 
     // ── Pelanggaran & Prestasi (Admin, BK, Waka, Kepsek) ──
@@ -143,6 +146,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/homeroom', [HomeroomNoteController::class, 'index'])->name('homeroom.index');
     Route::get('/homeroom/{student}/edit', [HomeroomNoteController::class, 'edit'])->name('homeroom.edit');
     Route::post('/homeroom', [HomeroomNoteController::class, 'store'])->name('homeroom.store');
+    Route::delete('/homeroom/{note}', [HomeroomNoteController::class, 'destroy'])->name('homeroom.destroy');
 
     // ── Laporan Ringkasan ──
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
@@ -196,6 +200,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/payroll/components/{component}/edit', [PayrollController::class, 'editComponent'])->name('payroll.edit-component');
         Route::put('/payroll/components/{component}', [PayrollController::class, 'updateComponent'])->name('payroll.update-component');
         Route::delete('/payroll/components/{component}', [PayrollController::class, 'destroyComponent'])->name('payroll.destroy-component');
+        Route::get('/payroll/{record}/slip', [PayrollController::class, 'slip'])->name('payroll.slip');
     });
 
     // ── Sarpras (Inventaris, Peminjaman, Maintenance, Pengadaan) ──

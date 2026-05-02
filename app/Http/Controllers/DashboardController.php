@@ -75,6 +75,17 @@ class DashboardController extends Controller
             ];
         }
 
-        return view('dashboard', compact('stats', 'announcements', 'todaySchedules', 'recentViolations', 'recentAchievements', 'additionalStats'));
+        // Chart data: absensi 7 hari terakhir
+        $chartData = [];
+        for ($i = 6; $i >= 0; $i--) {
+            $date = Carbon::today()->subDays($i);
+            $chartData[] = [
+                'tanggal' => $date->format('d/m'),
+                'hadir' => StudentAttendance::whereDate('tanggal', $date)->where('status', 'hadir')->count(),
+                'alpha' => StudentAttendance::whereDate('tanggal', $date)->where('status', 'alpha')->count(),
+            ];
+        }
+
+        return view('dashboard', compact('stats', 'announcements', 'todaySchedules', 'recentViolations', 'recentAchievements', 'additionalStats', 'chartData'));
     }
 }

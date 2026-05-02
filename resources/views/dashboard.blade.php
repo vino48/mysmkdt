@@ -92,6 +92,50 @@
 </div>
 @endif
 
+<!-- Chart Absensi 7 Hari Terakhir -->
+@if(!empty($chartData))
+<div class="max-w-6xl mx-auto mb-8">
+    <h2 class="font-bold text-slate-700 uppercase tracking-wider text-xs mb-3">Tren Absensi Siswa (7 Hari Terakhir)</h2>
+    <div class="bg-white border border-gray-200 rounded-xl p-5">
+        <canvas id="attendanceChart" height="80"></canvas>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('attendanceChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {!! json_encode(collect($chartData)->pluck('tanggal')) !!},
+            datasets: [
+                {
+                    label: 'Hadir',
+                    data: {!! json_encode(collect($chartData)->pluck('hadir')) !!},
+                    backgroundColor: 'rgba(34, 197, 94, 0.7)',
+                    borderRadius: 4,
+                },
+                {
+                    label: 'Alpha',
+                    data: {!! json_encode(collect($chartData)->pluck('alpha')) !!},
+                    backgroundColor: 'rgba(239, 68, 68, 0.7)',
+                    borderRadius: 4,
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom', labels: { font: { family: 'Inter', size: 11 } } } },
+            scales: {
+                y: { beginAtZero: true, ticks: { font: { family: 'Inter', size: 10 } } },
+                x: { ticks: { font: { family: 'Inter', size: 10 } } }
+            }
+        }
+    });
+});
+</script>
+@endif
+
 <!-- Pengumuman Aktif -->
 @if($announcements->count())
 <div class="max-w-6xl mx-auto mb-8">

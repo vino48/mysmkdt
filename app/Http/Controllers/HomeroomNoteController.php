@@ -122,4 +122,10 @@ class HomeroomNoteController extends Controller
 
         return view('homeroom.form', compact('student', 'myNote', 'otherNotes', 'academicYear', 'isWali'));
     }
+
+    public function destroy(HomeroomNote $note)
+    {
+        $note->delete();
+        return back()->with('success', 'Catatan berhasil dihapus.');
+    }
 }

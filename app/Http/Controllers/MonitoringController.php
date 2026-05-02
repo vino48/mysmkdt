@@ -45,4 +45,25 @@ class MonitoringController extends Controller
 
         return view('monitoring.index', compact('teachers', 'journalCounts', 'rppCounts', 'scheduleCounts', 'bulan'));
     }
+
+    public function show(Request $request, $teacherId)
+    {
+        $teacher = User::findOrFail($teacherId);
+        $bulan = $request->get('bulan', \Carbon\Carbon::now()->format('Y-m'));
+        $startDate = \Carbon\Carbon::parse($bulan . '-01');
+        $endDate = $startDate->copy()->endOfMonth();
+
+        $journals = TeachingJournal::with(['schedule.subject', 'schedule.classRoom'])
+            ->where('teacher_id', $teacherId)
+            ->whereBetween('tanggal', [$startDate, $endDate])
+            ->orderByDesc('tanggal')
+            ->get();
+
+        $lessonPlans = LessonPlan::with(['subject', 'classRoom'])
+            ->where('teacher_id', $teacherId)
+            ->orderByDesc('created_at')
+            ->get();
+
+        return view('monitoring.show', compact('teacher', 'journals', 'lessonPlans', 'bulan'));
+    }
 }

@@ -127,7 +127,7 @@
     <header class="bg-[#1d63ed] h-12 flex items-center justify-between px-4 shrink-0 z-50 shadow-md">
         <div class="flex items-center gap-3 text-white">
             <span class="material-symbols-outlined !text-2xl">grid_view</span>
-            <span class="font-bold tracking-tight text-sm hidden sm:block uppercase">SIAKAD SMK DT</span>
+            <span class="font-bold tracking-tight text-sm hidden sm:block uppercase">MySKADA</span>
         </div>
 
         <div class="flex items-center gap-4 text-white">

@@ -133,6 +133,21 @@ class LessonPlanController extends Controller
         return redirect()->route('lesson-plans.index')->with('success', 'Modul ajar berhasil diperbarui.');
     }
 
+    public function approve(LessonPlan $lessonPlan)
+    {
+        $lessonPlan->update(['status' => 'final']);
+        return back()->with('success', 'Modul ajar berhasil disetujui (status: final).');
+    }
+
+    public function pdf(LessonPlan $lessonPlan)
+    {
+        $lessonPlan->load(['subject', 'classRoom', 'academicYear']);
+        $teacher = \App\Models\User::find($lessonPlan->teacher_id);
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.lesson-plan', compact('lessonPlan', 'teacher'));
+        return $pdf->download('modul-ajar-' . \Str::slug($lessonPlan->judul_modul) . '.pdf');
+    }
+
     public function destroy(LessonPlan $lessonPlan)
     {
         $lessonPlan->delete();

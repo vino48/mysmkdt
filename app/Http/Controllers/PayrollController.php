@@ -134,6 +134,13 @@ class PayrollController extends Controller
         return redirect()->route('payroll.components')->with('success', 'Komponen gaji berhasil diperbarui.');
     }
 
+    public function slip(PayrollRecord $record)
+    {
+        $record->load('user');
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.payroll-slip', compact('record'));
+        return $pdf->download('slip-gaji-' . $record->user->nama_lengkap . '-' . $record->periode . '.pdf');
+    }
+
     public function destroyComponent(PayrollComponent $component)
     {
         $component->delete();
