@@ -11,6 +11,14 @@ Sistem Informasi Akademik (SIAKAD) untuk SMK Darut Taqwa Purwosari, Pasuruan, Ja
 - **PDF:** barryvdh/laravel-dompdf
 - **Excel:** maatwebsite/excel
 
+COLOR BRANDING /COMPONENT
+
+#033E8C WARNA UTAMA
+#048ABF WARNA SKUNDER
+#F2B90C AKSEN, PENGUAT, NOTIF
+#8B3A8C PENDUKUNG
+
+#048ABF #F2B90C BAHAN GRADASI WARNA BISA BUAT APAPUN SEMUA COMPONENT DAN DISESUAIKAN
 ## Instalasi
 
 ```bash

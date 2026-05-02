@@ -170,6 +170,7 @@
                 kesiswaan: {{ request()->routeIs('students.*', 'student-attendance.*', 'violations.*', 'achievements.*', 'counseling.*', 'letters.*', 'payments.*') ? 'true' : 'false' }},
                 kepegawaian: {{ request()->routeIs('teachers.*', 'attendance.*', 'payroll.*') ? 'true' : 'false' }},
                 sarpras: {{ request()->routeIs('assets.*', 'asset-loans.*', 'maintenance.*', 'procurement.*') ? 'true' : 'false' }},
+                humas: {{ request()->routeIs('events.*', 'alumni.*', 'partnerships.*') ? 'true' : 'false' }},
                 pengaturan: {{ request()->routeIs('academic-years.*', 'competency-skills.*', 'classes.*', 'subjects.*', 'announcements.*', 'reports.*') ? 'true' : 'false' }}
             }" x-cloak>
                 
@@ -301,6 +302,25 @@
                         </a>
                         <a href="{{ route('procurement.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('procurement.*') ? 'bg-gradient-to-r from-teal-500 to-cyan-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 hover:text-teal-700' }} rounded-md text-xs transition-all duration-200">
                             <span class="material-symbols-outlined !text-base">shopping_cart</span> Pengadaan
+                        </a>
+                    </div>
+                </div>
+
+                {{-- HUMAS --}}
+                <div class="space-y-1">
+                    <button @click="humas = !humas" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#1d63ed] transition-colors rounded-lg hover:bg-gray-50">
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined !text-sm">campaign</span> Humas</span>
+                        <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="humas ? 'rotate-180' : ''">expand_more</span>
+                    </button>
+                    <div x-show="humas" x-transition.collapse class="space-y-0.5 pl-2">
+                        <a href="{{ route('events.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('events.*') ? 'bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-rose-50 hover:to-pink-50 hover:text-rose-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">event</span> Event & Kegiatan
+                        </a>
+                        <a href="{{ route('alumni.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('alumni.*') ? 'bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-rose-50 hover:to-pink-50 hover:text-rose-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">school</span> Database Alumni
+                        </a>
+                        <a href="{{ route('partnerships.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('partnerships.*') ? 'bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-rose-50 hover:to-pink-50 hover:text-rose-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">handshake</span> Kerjasama & MoU
                         </a>
                     </div>
                 </div>

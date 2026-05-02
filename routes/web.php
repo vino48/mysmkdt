@@ -39,6 +39,9 @@ use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AssetLoanController;
 use App\Http\Controllers\MaintenanceController;
 use App\Http\Controllers\ProcurementController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\AlumniController;
+use App\Http\Controllers\PartnershipController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -232,6 +235,16 @@ Route::middleware('auth')->group(function () {
     Route::post('/procurement/{procurement}/approve', [ProcurementController::class, 'approve'])->name('procurement.approve');
     Route::post('/procurement/{procurement}/update-status', [ProcurementController::class, 'updateStatus'])->name('procurement.update-status');
     Route::delete('/procurement/{procurement}', [ProcurementController::class, 'destroy'])->name('procurement.destroy');
+
+    // ── Humas (Event, Alumni, Kerjasama) ──
+    Route::resource('events', EventController::class)->except('show');
+    Route::get('/alumni', [AlumniController::class, 'index'])->name('alumni.index');
+    Route::get('/alumni/create', [AlumniController::class, 'create'])->name('alumni.create');
+    Route::post('/alumni', [AlumniController::class, 'store'])->name('alumni.store');
+    Route::get('/alumni/{alumnus}/edit', [AlumniController::class, 'edit'])->name('alumni.edit');
+    Route::put('/alumni/{alumnus}', [AlumniController::class, 'update'])->name('alumni.update');
+    Route::delete('/alumni/{alumnus}', [AlumniController::class, 'destroy'])->name('alumni.destroy');
+    Route::resource('partnerships', PartnershipController::class)->except('show');
 
     // ── Excel Export ──
     Route::get('/export/students', [ExportController::class, 'students'])->name('export.students');
