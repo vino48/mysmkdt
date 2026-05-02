@@ -9,3 +9,6 @@ composer require maatwebsite/excel
 
 # Install DomPDF (untuk PDF)
 composer require barryvdh/laravel-dompdf
+
+admin@smkdaruttaqwa.sch.id
+password
