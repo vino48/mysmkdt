@@ -89,6 +89,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/scores', [StudentScoreController::class, 'index'])->name('scores.index');
     Route::get('/scores/create', [StudentScoreController::class, 'create'])->name('scores.create');
     Route::post('/scores', [StudentScoreController::class, 'store'])->name('scores.store');
+    Route::delete('/scores/{score}', [StudentScoreController::class, 'destroy'])->name('scores.destroy');
 
     // ── Bimbingan Konseling (BK, Admin) ──
     Route::middleware('role:super_admin|guru_bk|kepala_sekolah')->group(function () {
@@ -127,7 +128,7 @@ Route::middleware('auth')->group(function () {
 
     // ── Tahun Ajaran (Admin only) ──
     Route::middleware('role:super_admin|waka_kurikulum')->group(function () {
-        Route::resource('academic-years', AcademicYearController::class)->only(['index', 'create', 'store', 'destroy']);
+        Route::resource('academic-years', AcademicYearController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
         Route::post('/academic-years/{academicYear}/activate', [AcademicYearController::class, 'activate'])->name('academic-years.activate');
     });
 
@@ -151,6 +152,7 @@ Route::middleware('auth')->group(function () {
 
     // ── Profil ──
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 
     // ── Pembayaran SPP ──

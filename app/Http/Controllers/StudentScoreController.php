@@ -118,6 +118,18 @@ class StudentScoreController extends Controller
         ])->with('success', 'Nilai berhasil disimpan.');
     }
 
+    public function destroy(StudentScore $score)
+    {
+        $classId = $score->student->class_id;
+        $subjectId = $score->subject_id;
+        $score->delete();
+
+        return redirect()->route('scores.index', [
+            'class_id' => $classId,
+            'subject_id' => $subjectId,
+        ])->with('success', 'Nilai berhasil dihapus.');
+    }
+
     private function getPredikat($nilai): string
     {
         if ($nilai >= 90) return 'A';

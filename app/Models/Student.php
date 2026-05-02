@@ -38,4 +38,34 @@ class Student extends Model
     {
         return $this->hasMany(CounselingRecord::class);
     }
+
+    public function violations()
+    {
+        return $this->hasMany(StudentViolation::class);
+    }
+
+    public function achievements()
+    {
+        return $this->hasMany(StudentAchievement::class);
+    }
+
+    public function attendances()
+    {
+        return $this->hasMany(StudentAttendance::class);
+    }
+
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    public function homeroomNotes()
+    {
+        return $this->hasMany(HomeroomNote::class);
+    }
+
+    public function letters()
+    {
+        return $this->hasMany(Letter::class);
+    }
 }

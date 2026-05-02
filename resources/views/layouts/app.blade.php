@@ -309,6 +309,24 @@
 
         <!-- MAIN CONTENT -->
         <main class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-12 pb-20 relative bg-white main-content-padding" id="mainContent">
+            {{-- Global Flash Messages --}}
+            @if(session('success'))
+            <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 4000)" x-transition.opacity
+                class="fixed top-14 right-4 z-[100] max-w-sm bg-green-50 border border-green-200 text-green-700 text-xs rounded-xl p-3 shadow-lg flex items-center gap-2">
+                <span class="material-symbols-outlined !text-lg text-green-500">check_circle</span>
+                <span>{{ session('success') }}</span>
+                <button @click="show = false" class="ml-auto text-green-400 hover:text-green-600"><span class="material-symbols-outlined !text-sm">close</span></button>
+            </div>
+            @endif
+            @if(session('error'))
+            <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)" x-transition.opacity
+                class="fixed top-14 right-4 z-[100] max-w-sm bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl p-3 shadow-lg flex items-center gap-2">
+                <span class="material-symbols-outlined !text-lg text-red-500">error</span>
+                <span>{{ session('error') }}</span>
+                <button @click="show = false" class="ml-auto text-red-400 hover:text-red-600"><span class="material-symbols-outlined !text-sm">close</span></button>
+            </div>
+            @endif
+
             @yield('content')
         </main>
 

@@ -46,6 +46,9 @@
                                 </button>
                             </form>
                             @endif
+                            <a href="{{ route('academic-years.edit', $year) }}" class="p-1.5 hover:bg-blue-50 rounded-md" title="Edit">
+                                <span class="material-symbols-outlined !text-base text-gray-400 hover:text-blue-600">edit</span>
+                            </a>
                             <form method="POST" action="{{ route('academic-years.destroy', $year) }}" onsubmit="return confirm('Hapus tahun ajaran ini?')">
                                 @csrf @method('DELETE')
                                 <button class="p-1.5 hover:bg-red-50 rounded-md"><span class="material-symbols-outlined !text-base text-gray-400">delete</span></button>

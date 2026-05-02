@@ -39,6 +39,24 @@ class AcademicYearController extends Controller
         return redirect()->route('academic-years.index')->with('success', $academicYear->tahun_ajaran . ' Semester ' . $academicYear->semester . ' diaktifkan.');
     }
 
+    public function edit(AcademicYear $academicYear)
+    {
+        return view('master.academic-years.form', compact('academicYear'));
+    }
+
+    public function update(Request $request, AcademicYear $academicYear)
+    {
+        $validated = $request->validate([
+            'tahun_ajaran' => 'required',
+            'semester' => 'required|in:1,2',
+            'tanggal_mulai' => 'required|date',
+            'tanggal_selesai' => 'required|date|after:tanggal_mulai',
+        ]);
+
+        $academicYear->update($validated);
+        return redirect()->route('academic-years.index')->with('success', 'Tahun ajaran berhasil diperbarui.');
+    }
+
     public function destroy(AcademicYear $academicYear)
     {
         $academicYear->delete();
