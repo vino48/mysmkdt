@@ -180,6 +180,9 @@ Route::middleware('auth')->group(function () {
     // ── Excel Export ──
     Route::get('/export/students', [ExportController::class, 'students'])->name('export.students');
     Route::get('/export/scores', [ExportController::class, 'scores'])->name('export.scores');
+    Route::get('/export/teachers', [ExportController::class, 'teachers'])->name('export.teachers');
+    Route::get('/export/violations', [ExportController::class, 'violations'])->name('export.violations');
+    Route::get('/export/achievements', [ExportController::class, 'achievements'])->name('export.achievements');
 
     // ── PDF Export ──
     Route::get('/pdf/attendance', [App\Http\Controllers\PdfExportController::class, 'attendanceReport'])->name('pdf.attendance');
