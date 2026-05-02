@@ -1,0 +1,91 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="max-w-4xl mx-auto">
+    <div class="mb-6">
+        <a href="{{ route('students.index') }}" class="text-xs text-gray-400 hover:text-[#1d63ed] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali</a>
+    </div>
+
+    <!-- Profile Header -->
+    <div class="bg-white border border-gray-200 rounded-xl p-6 mb-6">
+        <div class="flex items-start gap-4">
+            <div class="w-16 h-16 bg-blue-50 text-[#1d63ed] rounded-xl flex items-center justify-center font-bold text-2xl">
+                {{ substr($student->nama_lengkap, 0, 1) }}
+            </div>
+            <div class="flex-1">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-xl font-bold text-slate-800">{{ $student->nama_lengkap }}</h1>
+                        <p class="text-xs text-gray-400 mt-0.5">NIS: {{ $student->nis }} • NISN: {{ $student->nisn ?? '-' }}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="inline-flex px-3 py-1 rounded-lg text-xs font-bold uppercase
+                            {{ $student->status == 'aktif' ? 'bg-green-50 text-green-600' : 'bg-gray-100 text-gray-500' }}">
+                            {{ $student->status }}
+                        </span>
+                        <a href="{{ route('students.edit', $student) }}" class="inline-flex items-center gap-1 px-3 py-1 border border-gray-200 rounded-lg text-xs font-semibold text-gray-600 hover:bg-gray-50">
+                            <span class="material-symbols-outlined !text-sm">edit</span> Edit
+                        </a>
+                        <a href="{{ route('pdf.student-report', ['student_id' => $student->id]) }}" class="inline-flex items-center gap-1 px-3 py-1 bg-[#1d63ed] text-white rounded-lg text-xs font-semibold hover:bg-blue-700">
+                            <span class="material-symbols-outlined !text-sm">picture_as_pdf</span> Cetak Rapor
+                        </a>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-4 mt-3">
+                    <span class="text-xs text-gray-500 flex items-center gap-1"><span class="material-symbols-outlined !text-sm text-gray-400">school</span> {{ $student->classRoom->nama_kelas ?? '-' }}</span>
+                    <span class="text-xs text-gray-500 flex items-center gap-1"><span class="material-symbols-outlined !text-sm text-gray-400">person</span> {{ $student->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}</span>
+                    <span class="text-xs text-gray-500 flex items-center gap-1"><span class="material-symbols-outlined !text-sm text-gray-400">calendar_today</span> Masuk {{ $student->tahun_masuk }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- Data Pribadi -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Data Pribadi</h3>
+            <dl class="space-y-2">
+                <div class="flex justify-between"><dt class="text-xs text-gray-500">Tempat, Tgl Lahir</dt><dd class="text-xs font-medium text-slate-800">{{ $student->tempat_lahir ?? '-' }}, {{ $student->tanggal_lahir ? $student->tanggal_lahir->format('d M Y') : '-' }}</dd></div>
+                <div class="flex justify-between"><dt class="text-xs text-gray-500">Agama</dt><dd class="text-xs font-medium text-slate-800">{{ $student->agama ?? '-' }}</dd></div>
+                <div class="flex justify-between"><dt class="text-xs text-gray-500">No. HP</dt><dd class="text-xs font-medium text-slate-800">{{ $student->no_hp ?? '-' }}</dd></div>
+                <div class="flex justify-between"><dt class="text-xs text-gray-500">Email</dt><dd class="text-xs font-medium text-slate-800">{{ $student->email ?? '-' }}</dd></div>
+                <div class="flex justify-between"><dt class="text-xs text-gray-500">Alamat</dt><dd class="text-xs font-medium text-slate-800 text-right max-w-[200px]">{{ $student->alamat ?? '-' }}</dd></div>
+            </dl>
+        </div>
+
+        <!-- Data Orang Tua -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Orang Tua / Wali</h3>
+            <dl class="space-y-2">
+                <div class="flex justify-between"><dt class="text-xs text-gray-500">Nama Ayah</dt><dd class="text-xs font-medium text-slate-800">{{ $student->nama_ayah ?? '-' }}</dd></div>
+                <div class="flex justify-between"><dt class="text-xs text-gray-500">Nama Ibu</dt><dd class="text-xs font-medium text-slate-800">{{ $student->nama_ibu ?? '-' }}</dd></div>
+                <div class="flex justify-between"><dt class="text-xs text-gray-500">No. HP Ortu</dt><dd class="text-xs font-medium text-slate-800">{{ $student->no_hp_ortu ?? '-' }}</dd></div>
+            </dl>
+        </div>
+    </div>
+
+    <!-- Akademik -->
+    <div class="bg-white border border-gray-200 rounded-xl p-5">
+        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Informasi Akademik</h3>
+        <dl class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="text-center p-3 bg-gray-50 rounded-lg">
+                <p class="text-lg font-bold text-slate-800">{{ $student->classRoom->nama_kelas ?? '-' }}</p>
+                <p class="text-[10px] text-gray-400 uppercase">Kelas</p>
+            </div>
+            <div class="text-center p-3 bg-gray-50 rounded-lg">
+                <p class="text-lg font-bold text-slate-800">{{ $student->classRoom->competencySkill->kode_kompetensi ?? '-' }}</p>
+                <p class="text-[10px] text-gray-400 uppercase">Jurusan</p>
+            </div>
+            <div class="text-center p-3 bg-gray-50 rounded-lg">
+                <p class="text-lg font-bold text-slate-800">{{ $student->tahun_masuk }}</p>
+                <p class="text-[10px] text-gray-400 uppercase">Tahun Masuk</p>
+            </div>
+            <div class="text-center p-3 bg-gray-50 rounded-lg">
+                <p class="text-lg font-bold text-[#1d63ed]">{{ $student->scores->count() }}</p>
+                <p class="text-[10px] text-gray-400 uppercase">Nilai Tercatat</p>
+            </div>
+        </dl>
+    </div>
+</div>
+@endsection

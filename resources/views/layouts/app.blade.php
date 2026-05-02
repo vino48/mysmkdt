@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>SIAKAD DARVIS | Integrated Ecosystem</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" />
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+        
+        .submenu-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .submenu-active .submenu-container {
+            max-height: 200px;
+            transition: max-height 0.4s ease-in;
+        }
+        .rotate-icon { transition: transform 0.3s ease; }
+        .submenu-active .rotate-icon { transform: rotate(180deg); }
+
+        .product-card {
+            transition: all 0.2s ease;
+            border: 1px solid #e5e7eb;
+        }
+        .product-card:hover {
+            border-color: #1d63ed;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .mobile-bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid #e5e7eb;
+            padding: 8px 20px 12px;
+            z-index: 60;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #9ca3af;
+            transition: color 0.2s ease;
+            font-size: 10px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .mobile-nav-item.active {
+            color: #1d63ed;
+        }
+
+        .mobile-nav-item .material-symbols-outlined {
+            font-size: 22px;
+        }
+
+        .desktop-footer {
+            transition: all 0.2s;
+        }
+
+        @media (max-width: 768px) {
+            .desktop-footer {
+                display: none !important;
+            }
+            .mobile-bottom-nav {
+                display: flex !important;
+                justify-content: space-around;
+                align-items: center;
+            }
+            .main-content-padding {
+                padding-bottom: 80px !important;
+            }
+            .sidebar-hide-mobile {
+                display: none;
+            }
+        }
+
+        .mobile-nav-item:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 768px) {
+            .md\:flex {
+                display: none !important;
+            }
+        }
+    </style>
+    @livewireStyles
+</head>
+<body class="bg-gray-50 text-slate-900 antialiased overflow-hidden h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="bg-[#1d63ed] h-12 flex items-center justify-between px-4 shrink-0 z-50 shadow-md">
+        <div class="flex items-center gap-3 text-white">
+            <span class="material-symbols-outlined !text-2xl">grid_view</span>
+            <span class="font-bold tracking-tight text-sm hidden sm:block uppercase">SISDA V2.0</span>
+        </div>
+
+        <div class="flex items-center gap-4 text-white">
+            <span class="material-symbols-outlined cursor-pointer text-xl">apps</span>
+            <div class="flex items-center gap-2 pl-3 border-l border-white/20">
+                <div class="text-right hidden lg:block">
+                    <p class="text-[11px] font-semibold leading-none">{{ auth()->user()->nama_lengkap }}</p>
+                    <p class="text-[9px] opacity-80 uppercase tracking-wider">{{ auth()->user()->jabatan ?? 'User' }}</p>
+                </div>
+                <form method="POST" action="{{ route('logout') }}" class="inline">
+                    @csrf
+                    <button type="submit" class="w-8 h-8 bg-white text-[#1d63ed] rounded flex items-center justify-center font-bold text-xs uppercase hover:bg-blue-100 transition-colors" title="Logout">
+                        {{ substr(auth()->user()->nama_lengkap, 0, 1) }}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        
+        <!-- SIDEBAR -->
+        <aside class="w-60 bg-white border-r border-gray-200 hidden md:flex flex-col shrink-0 sidebar-hide-mobile">
+            <div class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-4">
+                
+                <div>
+                    <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('dashboard') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md font-semibold text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg">hub</span> Central Hub
+                    </a>
+                </div>
+
+                <div class="space-y-1 has-submenu {{ request()->routeIs('students.*', 'teachers.*', 'competency-skills.*', 'classes.*', 'subjects.*') ? 'submenu-active' : '' }}">
+                    <p class="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Core Systems</p>
+                    <button onclick="toggleSubmenu(this)" class="w-full flex items-center justify-between px-3 py-1.5 hover:bg-gray-100 rounded-md text-xs transition-colors group">
+                        <span class="flex items-center gap-3"><span class="material-symbols-outlined !text-lg text-gray-500 group-hover:text-[#1d63ed]">database</span> Master Data</span>
+                        <span class="material-symbols-outlined !text-sm rotate-icon">expand_more</span>
+                    </button>
+                    <div class="submenu-container ml-8 border-l border-gray-200 pl-2 flex flex-col gap-1">
+                        <a href="{{ route('students.index') }}" class="text-[11px] {{ request()->routeIs('students.*') ? 'text-[#1d63ed] font-semibold' : 'text-gray-500' }} hover:text-[#1d63ed] py-1">Siswa Terintegrasi</a>
+                        <a href="{{ route('teachers.index') }}" class="text-[11px] {{ request()->routeIs('teachers.*') ? 'text-[#1d63ed] font-semibold' : 'text-gray-500' }} hover:text-[#1d63ed] py-1">SDM & Pengajar</a>
+                        <a href="{{ route('competency-skills.index') }}" class="text-[11px] {{ request()->routeIs('competency-skills.*') ? 'text-[#1d63ed] font-semibold' : 'text-gray-500' }} hover:text-[#1d63ed] py-1">Kompetensi Keahlian</a>
+                        <a href="{{ route('classes.index') }}" class="text-[11px] {{ request()->routeIs('classes.*') ? 'text-[#1d63ed] font-semibold' : 'text-gray-500' }} hover:text-[#1d63ed] py-1">Kelas & Jurusan</a>
+                        <a href="{{ route('subjects.index') }}" class="text-[11px] {{ request()->routeIs('subjects.*') ? 'text-[#1d63ed] font-semibold' : 'text-gray-500' }} hover:text-[#1d63ed] py-1">Mata Pelajaran</a>
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <p class="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Modules</p>
+                    <a href="{{ route('schedules.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('schedules.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('schedules.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">calendar_month</span> Jadwal Pelajaran
+                    </a>
+                    <a href="{{ route('attendance.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('attendance.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('attendance.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">fingerprint</span> Absensi
+                    </a>
+                    <a href="{{ route('journals.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('journals.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('journals.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">edit_note</span> Jurnal Mengajar
+                    </a>
+                    <a href="{{ route('scores.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('scores.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('scores.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">grade</span> Nilai Siswa
+                    </a>
+                    <a href="{{ route('counseling.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('counseling.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('counseling.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">psychology</span> Bimbingan BK
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-12 pb-20 relative bg-white main-content-padding" id="mainContent">
+            @yield('content')
+        </main>
+
+        <!-- DESKTOP FOOTER -->
+        <footer class="desktop-footer h-8 bg-gray-50 border-t border-gray-200 fixed bottom-0 w-full flex items-center justify-between px-4 z-50">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-1.5">
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <span class="text-[10px] font-bold text-gray-500 uppercase tracking-tighter">Central API Online</span>
+                </div>
+                <div class="h-3 border-r border-gray-300"></div>
+                <p class="text-[10px] text-gray-400">Node Cluster: <b class="text-slate-600">ID-PAS-01</b></p>
+            </div>
+            <div class="flex gap-4 text-[10px] text-gray-400">
+                <span>System Load: <b class="text-slate-600">Low</b></span>
+                <span class="text-[#1d63ed] font-bold cursor-pointer hover:underline">Support Hub</span>
+            </div>
+        </footer>
+
+        <!-- MOBILE BOTTOM NAVIGATION -->
+        <div class="mobile-bottom-nav" id="mobileBottomNav">
+            <div class="mobile-nav-item active" data-nav="dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Beranda</span>
+            </div>
+            <div class="mobile-nav-item" data-nav="master">
+                <span class="material-symbols-outlined">database</span>
+                <span>Master</span>
+            </div>
+            <div class="mobile-nav-item" data-nav="modules">
+                <span class="material-symbols-outlined">apps</span>
+                <span>Modul</span>
+            </div>
+            <div class="mobile-nav-item" data-nav="notifications">
+                <span class="material-symbols-outlined">notifications</span>
+                <span>Notif</span>
+            </div>
+            <div class="mobile-nav-item" data-nav="profile">
+                <span class="material-symbols-outlined">account_circle</span>
+                <span>Profil</span>
+            </div>
+        </div>
+    </div>
+
+    @livewireScripts
+
+    <script>
+        function toggleSubmenu(element) {
+            const parent = element.parentElement;
+            parent.classList.toggle('submenu-active');
+        }
+
+        const navItems = document.querySelectorAll('.mobile-nav-item');
+        const mainContainer = document.getElementById('mainContent');
+        
+        function showToastMessage(message) {
+            let toast = document.createElement('div');
+            toast.innerText = message;
+            toast.style.position = 'fixed';
+            toast.style.bottom = '80px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.backgroundColor = '#1d63ed';
+            toast.style.color = 'white';
+            toast.style.padding = '8px 16px';
+            toast.style.borderRadius = '40px';
+            toast.style.fontSize = '12px';
+            toast.style.fontWeight = '500';
+            toast.style.zIndex = '999';
+            toast.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            toast.style.whiteSpace = 'nowrap';
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 1500);
+        }
+        
+        function setActiveNav(activeElement) {
+            navItems.forEach(item => item.classList.remove('active'));
+            activeElement.classList.add('active');
+        }
+        
+        navItems.forEach(nav => {
+            nav.addEventListener('click', (e) => {
+                const navType = nav.getAttribute('data-nav');
+                setActiveNav(nav);
+                if (mainContainer) mainContainer.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                if (navType === 'dashboard') showToastMessage('✨ Menuju Dasbor Utama');
+                else if (navType === 'master') showToastMessage('📁 Modul Master Data tersedia');
+                else if (navType === 'modules') showToastMessage('📦 5 Modul Aktif');
+                else if (navType === 'notifications') showToastMessage('🔔 Tidak ada notifikasi baru');
+                else if (navType === 'profile') showToastMessage('👤 Fahminuddin | Super Admin');
+            });
+        });
+        
+        function adjustMobilePadding() {
+            const isMobile = window.innerWidth <= 768;
+            const mainElem = document.querySelector('main');
+            if (isMobile) {
+                mainElem.classList.add('main-content-padding');
+                mainElem.style.paddingBottom = '84px';
+            } else {
+                mainElem.classList.remove('main-content-padding');
+                mainElem.style.paddingBottom = '';
+            }
+        }
+        
+        window.addEventListener('resize', adjustMobilePadding);
+        adjustMobilePadding();
+        document.body.style.overflow = 'hidden';
+        console.log('SIAKAD Darvis ready');
+    </script>
+    @stack('scripts')
+</body>
+</html>

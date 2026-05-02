@@ -1,0 +1,146 @@
+@extends('layouts.app')
+
+@section('content')
+<!-- Welcome Header -->
+<div class="text-center mb-10">
+    <h1 class="text-2xl md:text-3xl font-medium text-slate-800 mb-2">Welcome back, {{ auth()->user()->nama_lengkap }}!</h1>
+    <p class="text-gray-500 text-sm">Akses seluruh modul ekosistem data SMK Darut Taqwa dalam satu dasbor terpadu.</p>
+</div>
+
+<!-- Stats Cards -->
+<div class="max-w-6xl mx-auto mb-10">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#1d63ed] transition-colors">
+            <span class="material-symbols-outlined text-blue-500 !text-2xl">group</span>
+            <p class="text-2xl font-bold text-slate-800 mt-1">{{ $stats['total_siswa'] }}</p>
+            <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Siswa Aktif</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#1d63ed] transition-colors">
+            <span class="material-symbols-outlined text-cyan-500 !text-2xl">school</span>
+            <p class="text-2xl font-bold text-slate-800 mt-1">{{ $stats['total_guru'] }}</p>
+            <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Guru/Pegawai</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#1d63ed] transition-colors">
+            <span class="material-symbols-outlined text-green-500 !text-2xl">meeting_room</span>
+            <p class="text-2xl font-bold text-slate-800 mt-1">{{ $stats['total_kelas'] }}</p>
+            <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Kelas</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#1d63ed] transition-colors">
+            <span class="material-symbols-outlined text-amber-500 !text-2xl">menu_book</span>
+            <p class="text-2xl font-bold text-slate-800 mt-1">{{ $stats['total_mapel'] }}</p>
+            <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Mata Pelajaran</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#1d63ed] transition-colors">
+            <span class="material-symbols-outlined text-purple-500 !text-2xl">calendar_month</span>
+            <p class="text-2xl font-bold text-slate-800 mt-1">{{ $stats['total_jadwal'] }}</p>
+            <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Jadwal</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#1d63ed] transition-colors">
+            <span class="material-symbols-outlined text-green-600 !text-2xl">fingerprint</span>
+            <p class="text-2xl font-bold text-slate-800 mt-1">{{ $stats['hadir_hari_ini'] }}</p>
+            <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Hadir Hari Ini</p>
+        </div>
+    </div>
+</div>
+
+<!-- Product Grid -->
+<div class="max-w-6xl mx-auto" id="productGridContainer">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="font-bold text-slate-700 uppercase tracking-wider text-xs">Siakad Ecosystem Products</h2>
+        <a href="#" class="text-[#1d63ed] text-xs hover:underline flex items-center gap-1">
+            System Status <span class="material-symbols-outlined text-xs">open_in_new</span>
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Card 1: Kesiswaan -->
+        <div class="product-card bg-white p-6 rounded-xl flex flex-col h-full">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="material-symbols-outlined text-blue-600 !text-3xl">group</span>
+                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Darvis Student</h3>
+            </div>
+            <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">
+                Pusat data siswa terintegrasi. Kelola biodata, mutasi, hingga rekam jejak kedisiplinan secara real-time.
+            </p>
+            <div class="mt-auto">
+                <a href="{{ route('students.index') }}" class="block w-full py-2 bg-[#1d63ed] text-white rounded font-bold text-xs hover:bg-blue-700 transition-colors text-center">Launch Module</a>
+            </div>
+        </div>
+
+        <!-- Card 2: Jadwal & Absensi -->
+        <div class="product-card bg-white p-6 rounded-xl flex flex-col h-full">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="material-symbols-outlined text-purple-600 !text-3xl">schedule</span>
+                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Darvis Schedule</h3>
+            </div>
+            <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">
+                Jadwal pelajaran & absensi kepegawaian. Check-in/out dengan GPS tracking terintegrasi payroll.
+            </p>
+            <div class="mt-auto flex items-center gap-3">
+                <a href="{{ route('schedules.index') }}" class="text-[#1d63ed] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Jadwal <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+                <a href="{{ route('attendance.index') }}" class="text-[#1d63ed] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Absensi <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+            </div>
+        </div>
+
+        <!-- Card 3: E-Rapor -->
+        <div class="product-card bg-white p-6 rounded-xl flex flex-col h-full">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="material-symbols-outlined text-cyan-600 !text-3xl">description</span>
+                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Darvis Report</h3>
+            </div>
+            <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">
+                Sistem penilaian digital. Input nilai harian, UTS, UAS dan generate rapor otomatis.
+            </p>
+            <div class="mt-auto">
+                <a href="{{ route('scores.index') }}" class="text-[#1d63ed] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Kelola Nilai <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+            </div>
+        </div>
+
+        <!-- Card 4: Jurnal Mengajar -->
+        <div class="product-card bg-white p-6 rounded-xl flex flex-col h-full">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="material-symbols-outlined text-green-600 !text-3xl">edit_note</span>
+                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Darvis Journal</h3>
+            </div>
+            <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">
+                Jurnal mengajar harian. Catat materi, kegiatan pembelajaran, dan siswa tidak hadir.
+            </p>
+            <div class="mt-auto">
+                <a href="{{ route('journals.index') }}" class="text-[#1d63ed] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Buka Jurnal <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+            </div>
+        </div>
+
+        <!-- Card 5: BK -->
+        <div class="product-card bg-white p-6 rounded-xl flex flex-col h-full">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="material-symbols-outlined text-amber-600 !text-3xl">psychology</span>
+                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Darvis Counseling</h3>
+            </div>
+            <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">
+                Bimbingan konseling digital. Rekam permasalahan, solusi, dan tindak lanjut siswa.
+            </p>
+            <div class="mt-auto">
+                <a href="{{ route('counseling.index') }}" class="text-[#1d63ed] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Buka BK <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+            </div>
+        </div>
+
+        <!-- Card 6: Master Data -->
+        <div class="product-card bg-white p-6 rounded-xl flex flex-col h-full">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="material-symbols-outlined text-slate-600 !text-3xl">database</span>
+                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Master Data</h3>
+            </div>
+            <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">
+                Kelola data inti: guru, kelas, kompetensi keahlian, dan mata pelajaran.
+            </p>
+            <div class="mt-auto flex items-center gap-3 flex-wrap">
+                <a href="{{ route('teachers.index') }}" class="text-[#1d63ed] font-bold text-xs hover:underline">Guru</a>
+                <a href="{{ route('classes.index') }}" class="text-[#1d63ed] font-bold text-xs hover:underline">Kelas</a>
+                <a href="{{ route('subjects.index') }}" class="text-[#1d63ed] font-bold text-xs hover:underline">Mapel</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+@endsection

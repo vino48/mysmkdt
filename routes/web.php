@@ -1,0 +1,71 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\CompetencySkillController;
+use App\Http\Controllers\ClassRoomController;
+use App\Http\Controllers\StudentController;
+use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\SubjectController;
+use App\Http\Controllers\ScheduleController;
+use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\TeachingJournalController;
+use App\Http\Controllers\StudentScoreController;
+use App\Http\Controllers\CounselingController;
+use App\Http\Controllers\ScheduleImportController;
+
+// ── Auth Routes ──
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [LoginController::class, 'login']);
+});
+
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
+
+// ── Protected Routes ──
+Route::middleware('auth')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    // ── Master Data (Admin, Waka, TU) ──
+    Route::middleware('role:super_admin|waka_kurikulum|tata_usaha')->group(function () {
+        Route::resource('competency-skills', CompetencySkillController::class)->except('show');
+        Route::resource('classes', ClassRoomController::class)->except('show');
+        Route::resource('teachers', TeacherController::class);
+        Route::resource('subjects', SubjectController::class)->except('show');
+    });
+
+    // ── Siswa (semua role bisa lihat, admin bisa CRUD) ──
+    Route::resource('students', StudentController::class);
+
+    // ── Jadwal (Admin, Waka) ──
+    Route::resource('schedules', ScheduleController::class)->except('show');
+    Route::middleware('role:super_admin|waka_kurikulum')->group(function () {
+        Route::get('/schedules-import', [ScheduleImportController::class, 'showForm'])->name('schedules.import.form');
+        Route::post('/schedules-import', [ScheduleImportController::class, 'import'])->name('schedules.import');
+    });
+
+    // ── Absensi (semua role) ──
+    Route::get('/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
+    Route::post('/attendance/checkin', [AttendanceController::class, 'checkin'])->name('attendance.checkin');
+    Route::post('/attendance/checkout', [AttendanceController::class, 'checkout'])->name('attendance.checkout');
+    Route::get('/attendance/report', [AttendanceController::class, 'report'])->name('attendance.report');
+
+    // ── Jurnal Mengajar (Guru, Waka, Admin) ──
+    Route::resource('journals', TeachingJournalController::class)->except('show');
+
+    // ── Nilai Siswa (Guru, Waka, Admin) ──
+    Route::get('/scores', [StudentScoreController::class, 'index'])->name('scores.index');
+    Route::get('/scores/create', [StudentScoreController::class, 'create'])->name('scores.create');
+    Route::post('/scores', [StudentScoreController::class, 'store'])->name('scores.store');
+
+    // ── Bimbingan Konseling (BK, Admin) ──
+    Route::middleware('role:super_admin|guru_bk|kepala_sekolah')->group(function () {
+        Route::resource('counseling', CounselingController::class)->except('show');
+    });
+
+    // ── PDF Export ──
+    Route::get('/pdf/attendance', [App\Http\Controllers\PdfExportController::class, 'attendanceReport'])->name('pdf.attendance');
+    Route::get('/pdf/schedule', [App\Http\Controllers\PdfExportController::class, 'scheduleReport'])->name('pdf.schedule');
+    Route::get('/pdf/student-report', [App\Http\Controllers\PdfExportController::class, 'studentReport'])->name('pdf.student-report');
+});
