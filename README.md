@@ -52,7 +52,7 @@ php artisan serve
 | **super_admin** | Semua modul + pengaturan |
 | **kepala_sekolah** | Monitoring, laporan, BK (read) |
 | **waka_kurikulum** | Akademik, monitoring guru, kenaikan kelas |
-| **guru_mapel** | Jadwal, jurnal, RPP, nilai, absensi siswa |
+| **guru_mapel** | Jadwal, jurnal, modul ajar, nilai, absensi siswa |
 | **guru_bk** | Bimbingan konseling, rekap, follow-up |
 | **tata_usaha** | Master data, surat, pembayaran, siswa |
 
@@ -62,7 +62,7 @@ php artisan serve
 - **Jadwal Pelajaran** — CRUD + import Excel + cetak PDF per kelas
 - **Jadwal Saya** — Personal schedule guru + cetak PDF
 - **Jurnal Mengajar** — Catatan harian per jadwal
-- **RPP (Lesson Plan)** — KD, tujuan, materi, metode, langkah, penilaian
+- **Modul Ajar (Kurikulum Merdeka)** — CP, TP, ATP, asesmen formatif/sumatif, P3, diferensiasi
 - **Nilai Siswa** — Input batch (tugas/UTS/UAS/praktik) per kelas per mapel
 - **E-Rapor** — Cetak rapor per siswa atau bulk per kelas (PDF)
 - **Catatan Wali Kelas** — Catatan akademik, sikap, kehadiran, rekomendasi

@@ -17,17 +17,21 @@ return new class extends Migration
             $table->foreignId('subject_id')->constrained('subjects')->cascadeOnDelete();
             $table->foreignId('class_id')->constrained('classes')->cascadeOnDelete();
             $table->foreignId('academic_year_id')->constrained('academic_years')->cascadeOnDelete();
-            $table->string('judul_rpp');
-            $table->text('kompetensi_dasar');
-            $table->text('indikator_pencapaian')->nullable();
-            $table->text('tujuan_pembelajaran');
+            // Kurikulum Merdeka - Modul Ajar
+            $table->string('judul_modul');
+            $table->text('capaian_pembelajaran');          // CP (mengganti KD)
+            $table->text('tujuan_pembelajaran');            // TP
+            $table->text('alur_tujuan_pembelajaran')->nullable(); // ATP
             $table->text('materi_pembelajaran')->nullable();
-            $table->text('metode_pembelajaran')->nullable();
-            $table->text('media_pembelajaran')->nullable();
-            $table->text('langkah_pembelajaran')->nullable();
-            $table->text('penilaian')->nullable();
-            $table->integer('alokasi_waktu');
-            $table->string('file_rpp')->nullable();
+            $table->text('metode_pembelajaran')->nullable(); // model/pendekatan
+            $table->text('media_sumber_belajar')->nullable();
+            $table->text('langkah_pembelajaran')->nullable(); // kegiatan: pembuka, inti, penutup
+            $table->text('asesmen_formatif')->nullable();     // asesmen proses
+            $table->text('asesmen_sumatif')->nullable();      // asesmen hasil
+            $table->text('profil_pelajar_pancasila')->nullable(); // dimensi P3
+            $table->text('diferensiasi')->nullable();         // pembelajaran berdiferensiasi
+            $table->integer('alokasi_waktu');                 // dalam JP
+            $table->string('fase', 10)->nullable();           // E (kelas 10), F (kelas 11-12)
             $table->string('status', 20)->default('draft');
             $table->timestamps();
             

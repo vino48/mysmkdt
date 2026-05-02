@@ -8,10 +8,12 @@ class LessonPlan extends Model
 {
     protected $fillable = [
         'teacher_id', 'subject_id', 'class_id', 'academic_year_id',
-        'judul_rpp', 'kompetensi_dasar', 'indikator_pencapaian',
-        'tujuan_pembelajaran', 'materi_pembelajaran', 'metode_pembelajaran',
-        'media_pembelajaran', 'langkah_pembelajaran', 'penilaian',
-        'alokasi_waktu', 'file_rpp', 'status',
+        'judul_modul', 'capaian_pembelajaran', 'tujuan_pembelajaran',
+        'alur_tujuan_pembelajaran', 'materi_pembelajaran', 'metode_pembelajaran',
+        'media_sumber_belajar', 'langkah_pembelajaran',
+        'asesmen_formatif', 'asesmen_sumatif',
+        'profil_pelajar_pancasila', 'diferensiasi',
+        'alokasi_waktu', 'fase', 'status',
     ];
 
     public function teacher()

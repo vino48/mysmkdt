@@ -175,7 +175,7 @@
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('journals.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">edit_note</span> Jurnal Mengajar
                     </a>
                     <a href="{{ route('lesson-plans.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('lesson-plans.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('lesson-plans.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">auto_stories</span> RPP
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('lesson-plans.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">auto_stories</span> Modul Ajar
                     </a>
                     <a href="{{ route('scores.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('scores.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('scores.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">grade</span> Nilai Siswa

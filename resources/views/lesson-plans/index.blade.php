@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
-<x-data-table title="Rencana Pelaksanaan Pembelajaran (RPP)" subtitle="Kelola RPP untuk setiap mata pelajaran">
+<x-data-table title="Modul Ajar" subtitle="Kurikulum Merdeka — Kelola modul ajar per mata pelajaran">
     <x-slot:actions>
         <a href="{{ route('lesson-plans.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
-            <span class="material-symbols-outlined !text-base">add</span> Buat RPP
+            <span class="material-symbols-outlined !text-base">add</span> Buat Modul Ajar
         </a>
     </x-slot:actions>
 
@@ -17,7 +17,7 @@
                         <span class="material-symbols-outlined !text-xl">auto_stories</span>
                     </div>
                     <div>
-                        <p class="font-bold text-sm text-slate-800">{{ $plan->judul_rpp }}</p>
+                        <p class="font-bold text-sm text-slate-800">{{ $plan->judul_modul }}</p>
                         <p class="text-[10px] text-gray-400 mt-0.5">
                             {{ $plan->subject->nama_mapel ?? '-' }} • {{ $plan->classRoom->nama_kelas ?? '-' }} • {{ $plan->alokasi_waktu }} JP
                         </p>
@@ -34,8 +34,8 @@
             </div>
             <div class="mt-3 ml-13 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                 <div>
-                    <span class="font-semibold text-gray-500">KD:</span>
-                    <span class="text-gray-600">{{ Str::limit($plan->kompetensi_dasar, 80) }}</span>
+                    <span class="font-semibold text-gray-500">CP:</span>
+                    <span class="text-gray-600">{{ Str::limit($plan->capaian_pembelajaran, 80) }}</span>
                 </div>
                 <div>
                     <span class="font-semibold text-gray-500">Tujuan:</span>
@@ -45,7 +45,7 @@
         </div>
         @empty
         <div class="bg-white border border-gray-200 rounded-xl p-8 text-center text-gray-400 text-xs">
-            Belum ada RPP. Klik "Buat RPP" untuk memulai.
+            Belum ada modul ajar. Klik "Buat Modul Ajar" untuk memulai.
         </div>
         @endforelse
     </div>

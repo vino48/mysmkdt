@@ -46,14 +46,20 @@ class LessonPlanController extends Controller
         $validated = $request->validate([
             'subject_id' => 'required|exists:subjects,id',
             'class_id' => 'required|exists:classes,id',
-            'judul_rpp' => 'required|string|max:255',
-            'kompetensi_dasar' => 'required',
+            'judul_modul' => 'required|string|max:255',
+            'capaian_pembelajaran' => 'required',
             'tujuan_pembelajaran' => 'required',
+            'alur_tujuan_pembelajaran' => 'nullable',
             'materi_pembelajaran' => 'nullable',
             'metode_pembelajaran' => 'nullable',
+            'media_sumber_belajar' => 'nullable',
             'langkah_pembelajaran' => 'nullable',
-            'penilaian' => 'nullable',
+            'asesmen_formatif' => 'nullable',
+            'asesmen_sumatif' => 'nullable',
+            'profil_pelajar_pancasila' => 'nullable',
+            'diferensiasi' => 'nullable',
             'alokasi_waktu' => 'required|integer|min:1',
+            'fase' => 'nullable|in:E,F',
         ]);
 
         $academicYear = AcademicYear::where('is_active', true)->first();
@@ -66,7 +72,7 @@ class LessonPlanController extends Controller
         $validated['status'] = 'draft';
 
         LessonPlan::create($validated);
-        return redirect()->route('lesson-plans.index')->with('success', 'RPP berhasil disimpan.');
+        return redirect()->route('lesson-plans.index')->with('success', 'Modul ajar berhasil disimpan.');
     }
 
     public function edit(LessonPlan $lessonPlan)
@@ -91,19 +97,25 @@ class LessonPlanController extends Controller
         $validated = $request->validate([
             'subject_id' => 'required|exists:subjects,id',
             'class_id' => 'required|exists:classes,id',
-            'judul_rpp' => 'required',
-            'kompetensi_dasar' => 'required',
+            'judul_modul' => 'required|string|max:255',
+            'capaian_pembelajaran' => 'required',
             'tujuan_pembelajaran' => 'required',
+            'alur_tujuan_pembelajaran' => 'nullable',
             'materi_pembelajaran' => 'nullable',
             'metode_pembelajaran' => 'nullable',
+            'media_sumber_belajar' => 'nullable',
             'langkah_pembelajaran' => 'nullable',
-            'penilaian' => 'nullable',
+            'asesmen_formatif' => 'nullable',
+            'asesmen_sumatif' => 'nullable',
+            'profil_pelajar_pancasila' => 'nullable',
+            'diferensiasi' => 'nullable',
             'alokasi_waktu' => 'required|integer|min:1',
+            'fase' => 'nullable|in:E,F',
             'status' => 'nullable|in:draft,final',
         ]);
 
         $lessonPlan->update($validated);
-        return redirect()->route('lesson-plans.index')->with('success', 'RPP berhasil diperbarui.');
+        return redirect()->route('lesson-plans.index')->with('success', 'Modul ajar berhasil diperbarui.');
     }
 
     public function destroy(LessonPlan $lessonPlan)
