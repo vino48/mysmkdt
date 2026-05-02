@@ -9,12 +9,15 @@ use App\Models\Subject;
 use App\Models\Schedule;
 use App\Models\AttendanceStructural;
 use App\Models\Announcement;
+use App\Models\AcademicYear;
 use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
     public function index()
     {
+        $user = auth()->user();
+
         $stats = [
             'total_siswa' => Student::where('status', 'aktif')->count(),
             'total_guru' => User::count(),
@@ -26,6 +29,24 @@ class DashboardController extends Controller
 
         $announcements = Announcement::active()->orderByDesc('tanggal_publish')->take(3)->get();
 
-        return view('dashboard', compact('stats', 'announcements'));
+        // Jadwal hari ini untuk guru
+        $todaySchedules = collect();
+        $hariIni = Carbon::now()->locale('id')->isoFormat('dddd'); // Senin, Selasa, dll
+        // Map hari Indonesia
+        $hariMap = ['Senin' => 'Senin', 'Selasa' => 'Selasa', 'Rabu' => 'Rabu', 'Kamis' => 'Kamis', 'Jumat' => 'Jumat', 'Sabtu' => 'Sabtu', 'Minggu' => 'Ahad'];
+        $hari = $hariMap[$hariIni] ?? $hariIni;
+
+        $academicYear = AcademicYear::where('is_active', true)->first();
+        if ($academicYear) {
+            $todaySchedules = Schedule::with(['subject', 'classRoom'])
+                ->where('teacher_id', $user->id)
+                ->where('academic_year_id', $academicYear->id)
+                ->where('hari', $hari)
+                ->where('is_active', true)
+                ->orderBy('jam_ke')
+                ->get();
+        }
+
+        return view('dashboard', compact('stats', 'announcements', 'todaySchedules'));
     }
 }

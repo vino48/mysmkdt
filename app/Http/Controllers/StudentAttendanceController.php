@@ -13,7 +13,16 @@ class StudentAttendanceController extends Controller
 {
     public function index(Request $request)
     {
-        $classes = ClassRoom::where('is_active', true)->orderBy('nama_kelas')->get();
+        $user = auth()->user();
+
+        // Guru hanya lihat kelas yang dia ajar, admin lihat semua
+        if ($user->hasAnyRole(['super_admin', 'waka_kurikulum', 'tata_usaha'])) {
+            $classes = ClassRoom::where('is_active', true)->orderBy('nama_kelas')->get();
+        } else {
+            $classIds = Schedule::where('teacher_id', $user->id)->where('is_active', true)->pluck('class_id')->unique();
+            $classes = ClassRoom::whereIn('id', $classIds)->orderBy('nama_kelas')->get();
+        }
+
         $tanggal = $request->get('tanggal', Carbon::today()->format('Y-m-d'));
         $selectedClassId = $request->get('class_id');
 

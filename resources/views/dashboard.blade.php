@@ -93,6 +93,32 @@
 </div>
 @endif
 
+<!-- Jadwal Hari Ini (untuk guru) -->
+@if($todaySchedules->count())
+<div class="max-w-6xl mx-auto mb-8">
+    <div class="flex justify-between items-center mb-3">
+        <h2 class="font-bold text-slate-700 uppercase tracking-wider text-xs">Jadwal Hari Ini — {{ now()->locale('id')->isoFormat('dddd, D MMMM Y') }}</h2>
+        <a href="{{ route('my-schedule.index') }}" class="text-[#1d63ed] text-xs hover:underline">Lihat Semua →</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        @foreach($todaySchedules as $sch)
+        <div class="bg-white border border-gray-200 rounded-xl p-4 hover:border-[#1d63ed] transition-all group">
+            <div class="flex items-center justify-between mb-2">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-50 text-[#1d63ed] font-bold text-xs">{{ $sch->jam_ke }}</span>
+                <span class="text-[10px] text-gray-400 font-mono">{{ substr($sch->jam_mulai, 0, 5) }}-{{ substr($sch->jam_selesai, 0, 5) }}</span>
+            </div>
+            <p class="font-bold text-sm text-slate-800">{{ $sch->subject->nama_mapel ?? '-' }}</p>
+            <p class="text-[10px] text-gray-400 mt-0.5">{{ $sch->classRoom->nama_kelas ?? '-' }}</p>
+            <div class="flex gap-1 mt-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                <a href="{{ route('journals.create') }}" class="px-2 py-0.5 bg-green-50 text-green-600 rounded text-[9px] font-bold hover:bg-green-100">Jurnal</a>
+                <a href="{{ route('student-attendance.index', ['class_id' => $sch->class_id, 'tanggal' => now()->format('Y-m-d')]) }}" class="px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-[9px] font-bold hover:bg-blue-100">Absensi</a>
+            </div>
+        </div>
+        @endforeach
+    </div>
+</div>
+@endif
+
 <!-- Product Grid -->
 <div class="max-w-6xl mx-auto" id="productGridContainer">
     <div class="flex justify-between items-center mb-6">

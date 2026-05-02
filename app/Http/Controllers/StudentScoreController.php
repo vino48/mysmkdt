@@ -7,14 +7,24 @@ use App\Models\Student;
 use App\Models\Subject;
 use App\Models\ClassRoom;
 use App\Models\AcademicYear;
+use App\Models\Schedule;
 use Illuminate\Http\Request;
 
 class StudentScoreController extends Controller
 {
     public function index(Request $request)
     {
-        $classes = ClassRoom::where('is_active', true)->orderBy('nama_kelas')->get();
-        $subjects = Subject::where('is_active', true)->orderBy('nama_mapel')->get();
+        $user = auth()->user();
+
+        // Guru hanya lihat kelas & mapel yang dia ajar
+        if ($user->hasAnyRole(['super_admin', 'waka_kurikulum', 'kepala_sekolah'])) {
+            $classes = ClassRoom::where('is_active', true)->orderBy('nama_kelas')->get();
+            $subjects = Subject::where('is_active', true)->orderBy('nama_mapel')->get();
+        } else {
+            $mySchedules = Schedule::where('teacher_id', $user->id)->where('is_active', true)->get();
+            $classes = ClassRoom::whereIn('id', $mySchedules->pluck('class_id')->unique())->orderBy('nama_kelas')->get();
+            $subjects = Subject::whereIn('id', $mySchedules->pluck('subject_id')->unique())->orderBy('nama_mapel')->get();
+        }
         $academicYear = AcademicYear::where('is_active', true)->first();
 
         $scores = collect();
@@ -49,8 +59,17 @@ class StudentScoreController extends Controller
 
     public function create(Request $request)
     {
-        $classes = ClassRoom::where('is_active', true)->orderBy('nama_kelas')->get();
-        $subjects = Subject::where('is_active', true)->orderBy('nama_mapel')->get();
+        $user = auth()->user();
+
+        if ($user->hasAnyRole(['super_admin', 'waka_kurikulum', 'kepala_sekolah'])) {
+            $classes = ClassRoom::where('is_active', true)->orderBy('nama_kelas')->get();
+            $subjects = Subject::where('is_active', true)->orderBy('nama_mapel')->get();
+        } else {
+            $mySchedules = Schedule::where('teacher_id', $user->id)->where('is_active', true)->get();
+            $classes = ClassRoom::whereIn('id', $mySchedules->pluck('class_id')->unique())->orderBy('nama_kelas')->get();
+            $subjects = Subject::whereIn('id', $mySchedules->pluck('subject_id')->unique())->orderBy('nama_mapel')->get();
+        }
+
         $academicYear = AcademicYear::where('is_active', true)->first();
 
         $students = collect();
