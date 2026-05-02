@@ -4,6 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Student;
 use App\Models\ClassRoom;
+use App\Models\StudentScore;
+use App\Models\StudentAttendance;
+use App\Models\AcademicYear;
+use App\Models\Subject;
 use Illuminate\Http\Request;
 
 class StudentController extends Controller
@@ -69,8 +73,25 @@ class StudentController extends Controller
 
     public function show(Student $student)
     {
-        $student->load('classRoom.competencySkill');
-        return view('master.students.show', compact('student'));
+        $student->load('classRoom.competencySkill', 'scores.subject');
+        $academicYear = AcademicYear::where('is_active', true)->first();
+
+        // Nilai per mapel
+        $scores = $student->scores()
+            ->where('academic_year_id', $academicYear?->id)
+            ->with('subject')
+            ->get()
+            ->groupBy('subject_id');
+
+        // Rekap absensi bulan ini
+        $attendanceSummary = StudentAttendance::where('student_id', $student->id)
+            ->whereMonth('tanggal', now()->month)
+            ->whereYear('tanggal', now()->year)
+            ->selectRaw("status, count(*) as total")
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        return view('master.students.show', compact('student', 'scores', 'attendanceSummary', 'academicYear'));
     }
 
     public function edit(Student $student)

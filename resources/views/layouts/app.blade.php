@@ -7,6 +7,7 @@
     <title>SIAKAD DARVIS | Integrated Ecosystem</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -118,18 +119,32 @@
         </div>
 
         <div class="flex items-center gap-4 text-white">
-            <span class="material-symbols-outlined cursor-pointer text-xl">apps</span>
-            <div class="flex items-center gap-2 pl-3 border-l border-white/20">
-                <div class="text-right hidden lg:block">
-                    <p class="text-[11px] font-semibold leading-none">{{ auth()->user()->nama_lengkap }}</p>
-                    <p class="text-[9px] opacity-80 uppercase tracking-wider">{{ auth()->user()->jabatan ?? 'User' }}</p>
-                </div>
-                <form method="POST" action="{{ route('logout') }}" class="inline">
-                    @csrf
-                    <button type="submit" class="w-8 h-8 bg-white text-[#1d63ed] rounded flex items-center justify-center font-bold text-xs uppercase hover:bg-blue-100 transition-colors" title="Logout">
+            <div class="relative" x-data="{ open: false }">
+                <button @click="open = !open" class="flex items-center gap-2 pl-3 border-l border-white/20 cursor-pointer">
+                    <div class="text-right hidden lg:block">
+                        <p class="text-[11px] font-semibold leading-none">{{ auth()->user()->nama_lengkap }}</p>
+                        <p class="text-[9px] opacity-80 uppercase tracking-wider">{{ auth()->user()->jabatan ?? 'User' }}</p>
+                    </div>
+                    <div class="w-8 h-8 bg-white text-[#1d63ed] rounded flex items-center justify-center font-bold text-xs uppercase">
                         {{ substr(auth()->user()->nama_lengkap, 0, 1) }}
-                    </button>
-                </form>
+                    </div>
+                </button>
+                <div x-show="open" @click.away="open = false" x-transition
+                    class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-200 py-1 z-50">
+                    <div class="px-4 py-2 border-b border-gray-100">
+                        <p class="text-xs font-bold text-slate-800">{{ auth()->user()->nama_lengkap }}</p>
+                        <p class="text-[10px] text-gray-400">{{ auth()->user()->email }}</p>
+                    </div>
+                    <a href="{{ route('profile.show') }}" class="flex items-center gap-2 px-4 py-2 text-xs text-gray-600 hover:bg-gray-50 transition-colors">
+                        <span class="material-symbols-outlined !text-sm text-gray-400">account_circle</span> Profil Saya
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="w-full flex items-center gap-2 px-4 py-2 text-xs text-red-500 hover:bg-red-50 transition-colors">
+                            <span class="material-symbols-outlined !text-sm">logout</span> Keluar
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
     </header>

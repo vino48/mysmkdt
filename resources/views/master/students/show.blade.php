@@ -87,5 +87,65 @@
             </div>
         </dl>
     </div>
+
+    <!-- Absensi Bulan Ini -->
+    <div class="bg-white border border-gray-200 rounded-xl p-5 mt-6">
+        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Absensi Bulan Ini ({{ now()->translatedFormat('F Y') }})</h3>
+        <div class="grid grid-cols-4 gap-3">
+            <div class="text-center p-3 bg-green-50 rounded-lg">
+                <p class="text-lg font-bold text-green-600">{{ $attendanceSummary['hadir'] ?? 0 }}</p>
+                <p class="text-[10px] text-green-500 uppercase font-semibold">Hadir</p>
+            </div>
+            <div class="text-center p-3 bg-blue-50 rounded-lg">
+                <p class="text-lg font-bold text-blue-600">{{ $attendanceSummary['izin'] ?? 0 }}</p>
+                <p class="text-[10px] text-blue-500 uppercase font-semibold">Izin</p>
+            </div>
+            <div class="text-center p-3 bg-purple-50 rounded-lg">
+                <p class="text-lg font-bold text-purple-600">{{ $attendanceSummary['sakit'] ?? 0 }}</p>
+                <p class="text-[10px] text-purple-500 uppercase font-semibold">Sakit</p>
+            </div>
+            <div class="text-center p-3 bg-red-50 rounded-lg">
+                <p class="text-lg font-bold text-red-600">{{ $attendanceSummary['alpha'] ?? 0 }}</p>
+                <p class="text-[10px] text-red-500 uppercase font-semibold">Alpha</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nilai -->
+    @if($scores->count())
+    <div class="bg-white border border-gray-200 rounded-xl p-5 mt-6">
+        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Nilai {{ $academicYear?->tahun_ajaran }} Semester {{ $academicYear?->semester }}</h3>
+        <table class="w-full text-xs">
+            <thead class="bg-gray-50 border-b border-gray-200">
+                <tr>
+                    <th class="text-left px-3 py-2 font-semibold text-gray-500">Mata Pelajaran</th>
+                    <th class="text-center px-3 py-2 font-semibold text-gray-500">Tugas</th>
+                    <th class="text-center px-3 py-2 font-semibold text-gray-500">UTS</th>
+                    <th class="text-center px-3 py-2 font-semibold text-gray-500">UAS</th>
+                    <th class="text-center px-3 py-2 font-semibold text-gray-500">Rata²</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                @foreach($scores as $subjectId => $subjectScores)
+                @php
+                    $subject = $subjectScores->first()->subject;
+                    $tugas = $subjectScores->where('jenis_penilaian', 'tugas')->first();
+                    $uts = $subjectScores->where('jenis_penilaian', 'uts')->first();
+                    $uas = $subjectScores->where('jenis_penilaian', 'uas')->first();
+                    $nilaiArr = array_filter([$tugas?->nilai, $uts?->nilai, $uas?->nilai]);
+                    $rata = count($nilaiArr) ? round(array_sum($nilaiArr) / count($nilaiArr), 1) : null;
+                @endphp
+                <tr>
+                    <td class="px-3 py-2 font-medium text-slate-800">{{ $subject->nama_mapel }}</td>
+                    <td class="px-3 py-2 text-center text-gray-600">{{ $tugas?->nilai ?? '-' }}</td>
+                    <td class="px-3 py-2 text-center text-gray-600">{{ $uts?->nilai ?? '-' }}</td>
+                    <td class="px-3 py-2 text-center text-gray-600">{{ $uas?->nilai ?? '-' }}</td>
+                    <td class="px-3 py-2 text-center font-bold {{ $rata && $rata >= 75 ? 'text-green-600' : 'text-red-500' }}">{{ $rata ?? '-' }}</td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+    @endif
 </div>
 @endsection

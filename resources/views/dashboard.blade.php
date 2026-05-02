@@ -5,6 +5,26 @@
 <div class="text-center mb-10">
     <h1 class="text-2xl md:text-3xl font-medium text-slate-800 mb-2">Welcome back, {{ auth()->user()->nama_lengkap }}!</h1>
     <p class="text-gray-500 text-sm">Akses seluruh modul ekosistem data SMK Darut Taqwa dalam satu dasbor terpadu.</p>
+    
+    <!-- Quick Actions -->
+    <div class="flex flex-wrap justify-center gap-2 mt-4">
+        <a href="{{ route('attendance.index') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-green-50 text-green-700 rounded-lg text-xs font-semibold hover:bg-green-100 transition-colors">
+            <span class="material-symbols-outlined !text-sm">fingerprint</span> Check-in Absensi
+        </a>
+        @if(auth()->user()->hasAnyRole(['guru_mapel', 'super_admin', 'waka_kurikulum']))
+        <a href="{{ route('journals.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-50 text-blue-700 rounded-lg text-xs font-semibold hover:bg-blue-100 transition-colors">
+            <span class="material-symbols-outlined !text-sm">edit_note</span> Tulis Jurnal
+        </a>
+        <a href="{{ route('scores.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-purple-50 text-purple-700 rounded-lg text-xs font-semibold hover:bg-purple-100 transition-colors">
+            <span class="material-symbols-outlined !text-sm">grade</span> Input Nilai
+        </a>
+        @endif
+        @if(auth()->user()->hasRole('guru_bk'))
+        <a href="{{ route('counseling.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-50 text-amber-700 rounded-lg text-xs font-semibold hover:bg-amber-100 transition-colors">
+            <span class="material-symbols-outlined !text-sm">psychology</span> Catat BK
+        </a>
+        @endif
+    </div>
 </div>
 
 <!-- Stats Cards -->
