@@ -101,5 +101,51 @@
             </div>
         </div>
     </div>
+
+    <!-- Pelanggaran & Prestasi -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <!-- Pelanggaran -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined !text-sm text-red-500">gavel</span> Pelanggaran ({{ $bulanIni->translatedFormat('F') }})
+            </h3>
+            <div class="grid grid-cols-2 gap-3 mb-3">
+                <div class="text-center p-3 bg-red-50 rounded-lg">
+                    <p class="text-2xl font-bold text-red-600">{{ $violationStats['total'] }}</p>
+                    <p class="text-[9px] text-red-500 uppercase font-semibold">Total Kasus</p>
+                </div>
+                <div class="text-center p-3 bg-orange-50 rounded-lg">
+                    <p class="text-2xl font-bold text-orange-600">{{ $violationStats['total_poin'] }}</p>
+                    <p class="text-[9px] text-orange-500 uppercase font-semibold">Total Poin</p>
+                </div>
+            </div>
+            <div class="flex justify-center gap-3 text-[10px]">
+                @foreach(['ringan' => 'amber', 'sedang' => 'orange', 'berat' => 'red'] as $kat => $color)
+                <span class="text-{{ $color }}-500 font-bold">{{ ucfirst($kat) }}: {{ $violationStats['per_kategori'][$kat] ?? 0 }}</span>
+                @endforeach
+            </div>
+        </div>
+
+        <!-- Prestasi -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined !text-sm text-amber-500">emoji_events</span> Prestasi ({{ $bulanIni->translatedFormat('F') }})
+            </h3>
+            <div class="text-center p-3 bg-amber-50 rounded-lg mb-3">
+                <p class="text-2xl font-bold text-amber-600">{{ $achievementStats['total'] }}</p>
+                <p class="text-[9px] text-amber-500 uppercase font-semibold">Total Prestasi</p>
+            </div>
+            <div class="flex justify-center gap-3 text-[10px] flex-wrap">
+                @foreach(['sekolah' => 'gray', 'kecamatan' => 'blue', 'kabupaten' => 'cyan', 'provinsi' => 'green', 'nasional' => 'amber', 'internasional' => 'purple'] as $tingkat => $color)
+                @if(($achievementStats['per_tingkat'][$tingkat] ?? 0) > 0)
+                <span class="text-{{ $color }}-500 font-bold">{{ ucfirst($tingkat) }}: {{ $achievementStats['per_tingkat'][$tingkat] }}</span>
+                @endif
+                @endforeach
+                @if($achievementStats['total'] == 0)
+                <span class="text-gray-400">Belum ada data</span>
+                @endif
+            </div>
+        </div>
+    </div>
 </div>
 @endsection

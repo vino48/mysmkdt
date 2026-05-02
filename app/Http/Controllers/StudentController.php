@@ -6,6 +6,8 @@ use App\Models\Student;
 use App\Models\ClassRoom;
 use App\Models\StudentScore;
 use App\Models\StudentAttendance;
+use App\Models\StudentViolation;
+use App\Models\StudentAchievement;
 use App\Models\AcademicYear;
 use App\Models\Subject;
 use Illuminate\Http\Request;
@@ -91,7 +93,16 @@ class StudentController extends Controller
             ->groupBy('status')
             ->pluck('total', 'status');
 
-        return view('master.students.show', compact('student', 'scores', 'attendanceSummary', 'academicYear'));
+        // Pelanggaran
+        $violations = StudentViolation::where('student_id', $student->id)
+            ->orderByDesc('tanggal')->take(5)->get();
+        $totalPoin = StudentViolation::where('student_id', $student->id)->sum('poin');
+
+        // Prestasi
+        $achievements = StudentAchievement::where('student_id', $student->id)
+            ->orderByDesc('tanggal')->take(5)->get();
+
+        return view('master.students.show', compact('student', 'scores', 'attendanceSummary', 'academicYear', 'violations', 'totalPoin', 'achievements'));
     }
 
     public function edit(Student $student)

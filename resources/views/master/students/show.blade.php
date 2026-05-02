@@ -147,5 +147,54 @@
         </table>
     </div>
     @endif
+
+    <!-- Pelanggaran & Prestasi -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+        <!-- Pelanggaran -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest">Pelanggaran</h3>
+                @if($totalPoin > 0)
+                <span class="px-2 py-0.5 rounded bg-red-50 text-red-600 text-[10px] font-bold">{{ $totalPoin }} poin</span>
+                @endif
+            </div>
+            @if($violations->count())
+            <div class="space-y-2">
+                @foreach($violations as $v)
+                <div class="flex items-start gap-2">
+                    @php $catColors = ['ringan' => 'text-amber-500', 'sedang' => 'text-orange-500', 'berat' => 'text-red-500']; @endphp
+                    <span class="material-symbols-outlined !text-sm {{ $catColors[$v->kategori] ?? '' }} mt-0.5">warning</span>
+                    <div>
+                        <p class="text-xs text-slate-800">{{ Str::limit($v->pelanggaran, 60) }}</p>
+                        <p class="text-[10px] text-gray-400">{{ $v->tanggal->format('d M Y') }} • {{ $v->poin }} poin</p>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+            @else
+            <p class="text-xs text-gray-400 text-center py-3">Tidak ada catatan pelanggaran 👍</p>
+            @endif
+        </div>
+
+        <!-- Prestasi -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Prestasi</h3>
+            @if($achievements->count())
+            <div class="space-y-2">
+                @foreach($achievements as $a)
+                <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined !text-sm text-amber-500 mt-0.5">emoji_events</span>
+                    <div>
+                        <p class="text-xs text-slate-800 font-medium">{{ $a->nama_prestasi }}</p>
+                        <p class="text-[10px] text-gray-400">{{ ucfirst($a->tingkat) }} • {{ $a->peringkat ?? '-' }} • {{ $a->tanggal->format('d M Y') }}</p>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+            @else
+            <p class="text-xs text-gray-400 text-center py-3">Belum ada catatan prestasi</p>
+            @endif
+        </div>
+    </div>
 </div>
 @endsection

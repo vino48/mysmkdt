@@ -10,6 +10,8 @@ use App\Models\Schedule;
 use App\Models\AttendanceStructural;
 use App\Models\StudentAttendance;
 use App\Models\StudentScore;
+use App\Models\StudentViolation;
+use App\Models\StudentAchievement;
 use App\Models\TeachingJournal;
 use App\Models\CounselingRecord;
 use App\Models\AcademicYear;
@@ -64,10 +66,28 @@ class ReportController extends Controller
             ->groupBy(fn($c) => $c->competencySkill->kode_kompetensi ?? 'Lainnya')
             ->map(fn($classes) => $classes->sum('students_count'));
 
+        // Pelanggaran & Prestasi bulan ini
+        $violationStats = [
+            'total' => StudentViolation::whereMonth('tanggal', $bulanIni->month)->whereYear('tanggal', $bulanIni->year)->count(),
+            'total_poin' => StudentViolation::whereMonth('tanggal', $bulanIni->month)->whereYear('tanggal', $bulanIni->year)->sum('poin'),
+            'per_kategori' => StudentViolation::whereMonth('tanggal', $bulanIni->month)->whereYear('tanggal', $bulanIni->year)
+                ->selectRaw("kategori, count(*) as total")
+                ->groupBy('kategori')
+                ->pluck('total', 'kategori'),
+        ];
+        $achievementStats = [
+            'total' => StudentAchievement::whereMonth('tanggal', $bulanIni->month)->whereYear('tanggal', $bulanIni->year)->count(),
+            'per_tingkat' => StudentAchievement::whereMonth('tanggal', $bulanIni->month)->whereYear('tanggal', $bulanIni->year)
+                ->selectRaw("tingkat, count(*) as total")
+                ->groupBy('tingkat')
+                ->pluck('total', 'tingkat'),
+        ];
+
         return view('reports.index', compact(
             'stats', 'academicYear', 'bulanIni',
             'staffAttendance', 'studentAttendance',
-            'journalCount', 'bkStats', 'siswaPerJurusan'
+            'journalCount', 'bkStats', 'siswaPerJurusan',
+            'violationStats', 'achievementStats'
         ));
     }
 }

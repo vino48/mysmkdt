@@ -10,6 +10,8 @@ use App\Models\Schedule;
 use App\Models\AttendanceStructural;
 use App\Models\Announcement;
 use App\Models\AcademicYear;
+use App\Models\StudentViolation;
+use App\Models\StudentAchievement;
 use Carbon\Carbon;
 
 class DashboardController extends Controller
@@ -47,6 +49,16 @@ class DashboardController extends Controller
                 ->get();
         }
 
-        return view('dashboard', compact('stats', 'announcements', 'todaySchedules'));
+        // Recent violations & achievements (for admin/kepsek/waka)
+        $recentViolations = collect();
+        $recentAchievements = collect();
+        if ($user->hasAnyRole(['super_admin', 'kepala_sekolah', 'waka_kurikulum', 'guru_bk'])) {
+            $recentViolations = StudentViolation::with('student')
+                ->orderByDesc('tanggal')->take(5)->get();
+            $recentAchievements = StudentAchievement::with('student')
+                ->orderByDesc('tanggal')->take(5)->get();
+        }
+
+        return view('dashboard', compact('stats', 'announcements', 'todaySchedules', 'recentViolations', 'recentAchievements'));
     }
 }

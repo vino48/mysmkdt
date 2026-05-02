@@ -219,4 +219,53 @@
 
     </div>
 </div>
+
+<!-- Recent Violations & Achievements -->
+@if($recentViolations->count() || $recentAchievements->count())
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+    @if($recentViolations->count())
+    <div class="bg-white border border-gray-200 rounded-xl p-5">
+        <div class="flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-red-500 !text-lg">gavel</span>
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest">Pelanggaran Terbaru</h3>
+        </div>
+        <div class="space-y-3">
+            @foreach($recentViolations as $v)
+            <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center flex-shrink-0">
+                    <span class="material-symbols-outlined !text-sm text-red-500">warning</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-xs text-slate-800 truncate">{{ $v->pelanggaran }}</p>
+                    <p class="text-[10px] text-gray-400">{{ $v->student->nama_lengkap ?? '-' }} • {{ $v->tanggal->format('d M Y') }} • {{ $v->poin }} poin</p>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
+
+    @if($recentAchievements->count())
+    <div class="bg-white border border-gray-200 rounded-xl p-5">
+        <div class="flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-amber-500 !text-lg">emoji_events</span>
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest">Prestasi Terbaru</h3>
+        </div>
+        <div class="space-y-3">
+            @foreach($recentAchievements as $a)
+            <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-amber-50 flex items-center justify-center flex-shrink-0">
+                    <span class="material-symbols-outlined !text-sm text-amber-500">emoji_events</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-xs text-slate-800 font-medium truncate">{{ $a->nama_prestasi }}</p>
+                    <p class="text-[10px] text-gray-400">{{ $a->student->nama_lengkap ?? '-' }} • {{ ucfirst($a->tingkat) }} • {{ $a->tanggal->format('d M Y') }}</p>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
+</div>
+@endif
 @endsection
