@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>SIAKAD DARVIS | Integrated Ecosystem</title>
+    <title>SIAKAD | SMK Darut Taqwa Purwosari</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,7 +114,7 @@
     <header class="bg-[#1d63ed] h-12 flex items-center justify-between px-4 shrink-0 z-50 shadow-md">
         <div class="flex items-center gap-3 text-white">
             <span class="material-symbols-outlined !text-2xl">grid_view</span>
-            <span class="font-bold tracking-tight text-sm hidden sm:block uppercase">SISDA V2.0</span>
+            <span class="font-bold tracking-tight text-sm hidden sm:block uppercase">SIAKAD SMK DT</span>
         </div>
 
         <div class="flex items-center gap-4 text-white">
@@ -372,7 +372,7 @@
         window.addEventListener('resize', adjustMobilePadding);
         adjustMobilePadding();
         document.body.style.overflow = 'hidden';
-        console.log('SIAKAD Darvis ready');
+        console.log('SIAKAD SMK Darut Taqwa ready');
     </script>
     @stack('scripts')
 </body>

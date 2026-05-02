@@ -82,7 +82,7 @@
     </div>
 
     <div class="footer">
-        Dicetak pada: {{ now()->format('d/m/Y H:i') }} | SIAKAD DARVIS — SMK Darut Taqwa Purwosari
+        Dicetak pada: {{ now()->format('d/m/Y H:i') }} | SIAKAD — SMK Darut Taqwa Purwosari
     </div>
 </body>
 </html>

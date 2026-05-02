@@ -122,9 +122,9 @@
 <!-- Product Grid -->
 <div class="max-w-6xl mx-auto" id="productGridContainer">
     <div class="flex justify-between items-center mb-6">
-        <h2 class="font-bold text-slate-700 uppercase tracking-wider text-xs">Siakad Ecosystem Products</h2>
-        <a href="#" class="text-[#1d63ed] text-xs hover:underline flex items-center gap-1">
-            System Status <span class="material-symbols-outlined text-xs">open_in_new</span>
+        <h2 class="font-bold text-slate-700 uppercase tracking-wider text-xs">Modul Sistem</h2>
+        <a href="{{ route('reports.index') }}" class="text-[#1d63ed] text-xs hover:underline flex items-center gap-1">
+            Laporan <span class="material-symbols-outlined text-xs">open_in_new</span>
         </a>
     </div>
 
@@ -134,7 +134,7 @@
         <div class="product-card bg-white p-6 rounded-xl flex flex-col h-full">
             <div class="flex items-center gap-3 mb-4">
                 <span class="material-symbols-outlined text-blue-600 !text-3xl">group</span>
-                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Darvis Student</h3>
+                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Data Kesiswaan</h3>
             </div>
             <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">
                 Pusat data siswa terintegrasi. Kelola biodata, mutasi, hingga rekam jejak kedisiplinan secara real-time.
@@ -148,7 +148,7 @@
         <div class="product-card bg-white p-6 rounded-xl flex flex-col h-full">
             <div class="flex items-center gap-3 mb-4">
                 <span class="material-symbols-outlined text-purple-600 !text-3xl">schedule</span>
-                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Darvis Schedule</h3>
+                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Jadwal & Absensi</h3>
             </div>
             <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">
                 Jadwal pelajaran & absensi kepegawaian. Check-in/out dengan GPS tracking terintegrasi payroll.
@@ -163,7 +163,7 @@
         <div class="product-card bg-white p-6 rounded-xl flex flex-col h-full">
             <div class="flex items-center gap-3 mb-4">
                 <span class="material-symbols-outlined text-cyan-600 !text-3xl">description</span>
-                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Darvis Report</h3>
+                <h3 class="font-bold text-lg text-slate-800 tracking-tight">E-Rapor & Nilai</h3>
             </div>
             <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">
                 Sistem penilaian digital. Input nilai harian, UTS, UAS dan generate rapor otomatis.
@@ -177,7 +177,7 @@
         <div class="product-card bg-white p-6 rounded-xl flex flex-col h-full">
             <div class="flex items-center gap-3 mb-4">
                 <span class="material-symbols-outlined text-green-600 !text-3xl">edit_note</span>
-                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Darvis Journal</h3>
+                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Jurnal Mengajar</h3>
             </div>
             <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">
                 Jurnal mengajar harian. Catat materi, kegiatan pembelajaran, dan siswa tidak hadir.
@@ -191,7 +191,7 @@
         <div class="product-card bg-white p-6 rounded-xl flex flex-col h-full">
             <div class="flex items-center gap-3 mb-4">
                 <span class="material-symbols-outlined text-amber-600 !text-3xl">psychology</span>
-                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Darvis Counseling</h3>
+                <h3 class="font-bold text-lg text-slate-800 tracking-tight">Bimbingan BK</h3>
             </div>
             <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">
                 Bimbingan konseling digital. Rekam permasalahan, solusi, dan tindak lanjut siswa.
