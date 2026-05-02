@@ -259,29 +259,26 @@ Route::middleware('auth')->group(function () {
         Route::delete('/sessions/{session}', [App\Http\Controllers\BkSessionController::class, 'destroy'])->name('sessions.destroy');
         
         // RPL (Rencana Pelayanan)
-        Route::get('/service-plans', [App\Http\Controllers\BkServicePlanController::class, 'index'])->name('service-plans.index');
-        Route::get('/service-plans/create', [App\Http\Controllers\BkServicePlanController::class, 'create'])->name('service-plans.create');
-        Route::post('/service-plans', [App\Http\Controllers\BkServicePlanController::class, 'store'])->name('service-plans.store');
-        Route::get('/service-plans/{servicePlan}/edit', [App\Http\Controllers\BkServicePlanController::class, 'edit'])->name('service-plans.edit');
-        Route::put('/service-plans/{servicePlan}', [App\Http\Controllers\BkServicePlanController::class, 'update'])->name('service-plans.update');
-        Route::delete('/service-plans/{servicePlan}', [App\Http\Controllers\BkServicePlanController::class, 'destroy'])->name('service-plans.destroy');
+        Route::get('/rpl', [App\Http\Controllers\BkServicePlanController::class, 'index'])->name('rpl.index');
+        Route::get('/rpl/create', [App\Http\Controllers\BkServicePlanController::class, 'create'])->name('rpl.create');
+        Route::post('/rpl', [App\Http\Controllers\BkServicePlanController::class, 'store'])->name('rpl.store');
+        Route::get('/rpl/{plan}/edit', [App\Http\Controllers\BkServicePlanController::class, 'edit'])->name('rpl.edit');
+        Route::put('/rpl/{plan}', [App\Http\Controllers\BkServicePlanController::class, 'update'])->name('rpl.update');
+        Route::delete('/rpl/{plan}', [App\Http\Controllers\BkServicePlanController::class, 'destroy'])->name('rpl.destroy');
         
         // Rujukan (Referrals)
         Route::get('/referrals', [App\Http\Controllers\BkReferralController::class, 'index'])->name('referrals.index');
         Route::get('/referrals/create', [App\Http\Controllers\BkReferralController::class, 'create'])->name('referrals.create');
         Route::post('/referrals', [App\Http\Controllers\BkReferralController::class, 'store'])->name('referrals.store');
-        Route::get('/referrals/{referral}/edit', [App\Http\Controllers\BkReferralController::class, 'edit'])->name('referrals.edit');
-        Route::put('/referrals/{referral}', [App\Http\Controllers\BkReferralController::class, 'update'])->name('referrals.update');
+        Route::post('/referrals/{referral}/update-status', [App\Http\Controllers\BkReferralController::class, 'updateStatus'])->name('referrals.update-status');
         Route::delete('/referrals/{referral}', [App\Http\Controllers\BkReferralController::class, 'destroy'])->name('referrals.destroy');
         
         // Janji Temu (Appointments)
         Route::get('/appointments', [App\Http\Controllers\BkAppointmentController::class, 'index'])->name('appointments.index');
         Route::get('/appointments/create', [App\Http\Controllers\BkAppointmentController::class, 'create'])->name('appointments.create');
         Route::post('/appointments', [App\Http\Controllers\BkAppointmentController::class, 'store'])->name('appointments.store');
-        Route::get('/appointments/{appointment}/edit', [App\Http\Controllers\BkAppointmentController::class, 'edit'])->name('appointments.edit');
-        Route::put('/appointments/{appointment}', [App\Http\Controllers\BkAppointmentController::class, 'update'])->name('appointments.update');
+        Route::post('/appointments/{appointment}/update-status', [App\Http\Controllers\BkAppointmentController::class, 'updateStatus'])->name('appointments.update-status');
         Route::delete('/appointments/{appointment}', [App\Http\Controllers\BkAppointmentController::class, 'destroy'])->name('appointments.destroy');
-        Route::post('/appointments/{appointment}/approve', [App\Http\Controllers\BkAppointmentController::class, 'approve'])->name('appointments.approve');
         
         // DMS (Document Management)
         Route::get('/documents', [App\Http\Controllers\DocumentController::class, 'index'])->name('documents.index');

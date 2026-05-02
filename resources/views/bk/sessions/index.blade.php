@@ -1,69 +1,127 @@
 @extends('layouts.app')
 
+@section('title', 'Konseling - Sesi')
+
 @section('content')
-<x-data-table title="Sesi Konseling" subtitle="Buku kasus digital — catatan setiap sesi konseling">
-    <x-slot:actions>
-        <a href="{{ route('bk.sessions.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700">
-            <span class="material-symbols-outlined !text-base">add</span> Catat Sesi
-        </a>
-    </x-slot:actions>
-
-    <form method="GET" class="flex flex-wrap gap-3 mb-4">
-        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari siswa..." class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C] w-full sm:w-auto">
-        <select name="jenis" class="px-3 py-2 border border-gray-200 rounded-lg text-xs">
-            <option value="">Semua Jenis</option>
-            @foreach(['individual','kelompok','klasikal','home_visit'] as $j)
-            <option value="{{ $j }}" {{ request('jenis') == $j ? 'selected' : '' }}>{{ ucfirst(str_replace('_',' ',$j)) }}</option>
-            @endforeach
-        </select>
-        <select name="bidang" class="px-3 py-2 border border-gray-200 rounded-lg text-xs">
-            <option value="">Semua Bidang</option>
-            @foreach(['pribadi','sosial','belajar','karir'] as $b)
-            <option value="{{ $b }}" {{ request('bidang') == $b ? 'selected' : '' }}>{{ ucfirst($b) }}</option>
-            @endforeach
-        </select>
-        <select name="status" class="px-3 py-2 border border-gray-200 rounded-lg text-xs">
-            <option value="">Semua Status</option>
-            @foreach(['selesai','lanjut','rujuk'] as $s)
-            <option value="{{ $s }}" {{ request('status') == $s ? 'selected' : '' }}>{{ ucfirst($s) }}</option>
-            @endforeach
-        </select>
-        <button type="submit" class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-xs font-semibold hover:bg-gray-200">Filter</button>
-    </form>
-
-    <div class="space-y-3">
-        @forelse($sessions as $s)
-        <div class="bg-white border border-gray-200 rounded-xl p-4 {{ $s->is_confidential ? 'border-l-4 border-l-red-400' : '' }}">
-            <div class="flex items-start justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center">
-                        <span class="material-symbols-outlined !text-xl">{{ $s->jenis == 'home_visit' ? 'home' : 'psychology' }}</span>
-                    </div>
-                    <div>
-                        <p class="font-bold text-sm text-slate-800">{{ $s->student->nama_lengkap ?? '-' }} @if($s->is_confidential)<span class="text-red-500 text-[9px]">🔒 RAHASIA</span>@endif</p>
-                        <p class="text-[10px] text-gray-400">{{ $s->tanggal->format('d M Y') }} • {{ ucfirst($s->jenis) }} • {{ ucfirst($s->bidang) }} • {{ $s->student->classRoom->nama_kelas ?? '-' }}</p>
-                        <p class="text-xs text-gray-600 mt-1">{{ Str::limit($s->permasalahan, 120) }}</p>
-                        @if($s->tindak_lanjut)<p class="text-xs text-blue-600 mt-0.5"><strong>Tindak lanjut:</strong> {{ Str::limit($s->tindak_lanjut, 80) }}</p>@endif
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    @php $stColors = ['selesai'=>'bg-green-50 text-green-600','lanjut'=>'bg-amber-50 text-amber-600','rujuk'=>'bg-red-50 text-red-600']; @endphp
-                    <span class="px-2 py-0.5 rounded text-[10px] font-bold {{ $stColors[$s->status] ?? '' }}">{{ ucfirst($s->status) }}</span>
-                    <a href="{{ route('bk.sessions.edit', $s) }}" class="p-1 text-blue-500 hover:bg-blue-50 rounded"><span class="material-symbols-outlined !text-sm">edit</span></a>
-                    <form method="POST" action="{{ route('bk.sessions.destroy', $s) }}" class="inline" onsubmit="return confirm('Yakin hapus?')">
-                        @csrf @method('DELETE')
-                        <button class="p-1 text-red-500 hover:bg-red-50 rounded"><span class="material-symbols-outlined !text-sm">delete</span></button>
-                    </form>
-                </div>
-            </div>
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <span class="material-symbols-outlined text-brand-primary">chat</span>
+                Sesi Konseling
+            </h1>
+            <p class="text-sm text-gray-600 mt-1">Catatan sesi konseling individual, kelompok & klasikal</p>
         </div>
-        @empty
-        <div class="bg-white border border-gray-200 rounded-xl p-8 text-center text-gray-400 text-xs">Belum ada sesi konseling.</div>
-        @endforelse
+        <a href="{{ route('bk.sessions.create') }}" class="px-4 py-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white text-sm font-semibold rounded-lg hover:shadow-lg transition-all flex items-center gap-2">
+            <span class="material-symbols-outlined !text-base">add</span>
+            Catat Sesi Baru
+        </a>
     </div>
 
-    @if($sessions->hasPages())
-    <div class="mt-4">{{ $sessions->withQueryString()->links() }}</div>
-    @endif
-</x-data-table>
+    <!-- Filters -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+        <form method="GET" class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama siswa..." class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-primary focus:border-transparent text-sm">
+            <select name="jenis" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-primary focus:border-transparent text-sm">
+                <option value="">Semua Jenis</option>
+                <option value="individual" {{ request('jenis') == 'individual' ? 'selected' : '' }}>Individual</option>
+                <option value="kelompok" {{ request('jenis') == 'kelompok' ? 'selected' : '' }}>Kelompok</option>
+                <option value="klasikal" {{ request('jenis') == 'klasikal' ? 'selected' : '' }}>Klasikal</option>
+                <option value="home_visit" {{ request('jenis') == 'home_visit' ? 'selected' : '' }}>Home Visit</option>
+            </select>
+            <select name="bidang" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-primary focus:border-transparent text-sm">
+                <option value="">Semua Bidang</option>
+                <option value="pribadi" {{ request('bidang') == 'pribadi' ? 'selected' : '' }}>Pribadi</option>
+                <option value="sosial" {{ request('bidang') == 'sosial' ? 'selected' : '' }}>Sosial</option>
+                <option value="belajar" {{ request('bidang') == 'belajar' ? 'selected' : '' }}>Belajar</option>
+                <option value="karir" {{ request('bidang') == 'karir' ? 'selected' : '' }}>Karir</option>
+            </select>
+            <select name="status" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-primary focus:border-transparent text-sm">
+                <option value="">Semua Status</option>
+                <option value="selesai" {{ request('status') == 'selesai' ? 'selected' : '' }}>Selesai</option>
+                <option value="lanjut" {{ request('status') == 'lanjut' ? 'selected' : '' }}>Lanjut</option>
+                <option value="rujuk" {{ request('status') == 'rujuk' ? 'selected' : '' }}>Rujuk</option>
+            </select>
+            <button type="submit" class="px-4 py-2 bg-brand-primary text-white text-sm font-semibold rounded-lg hover:bg-brand-secondary transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined !text-base">search</span>
+                Filter
+            </button>
+        </form>
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                        <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Tanggal</th>
+                        <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Siswa</th>
+                        <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Konselor</th>
+                        <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Jenis</th>
+                        <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Bidang</th>
+                        <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Permasalahan</th>
+                        <th class="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Status</th>
+                        <th class="px-4 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    @forelse($sessions as $session)
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="px-4 py-3 text-sm text-gray-600">{{ $session->tanggal->format('d/m/Y') }}</td>
+                        <td class="px-4 py-3">
+                            <p class="text-sm font-semibold text-gray-800">{{ $session->student->nama_lengkap }}</p>
+                            <p class="text-xs text-gray-500">{{ $session->student->classRoom->nama_kelas ?? '-' }}</p>
+                        </td>
+                        <td class="px-4 py-3 text-sm text-gray-600">{{ $session->counselor->nama_lengkap ?? '-' }}</td>
+                        <td class="px-4 py-3">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold
+                                @if($session->jenis == 'individual') bg-blue-100 text-blue-800
+                                @elseif($session->jenis == 'kelompok') bg-purple-100 text-purple-800
+                                @elseif($session->jenis == 'klasikal') bg-cyan-100 text-cyan-800
+                                @else bg-orange-100 text-orange-800
+                                @endif">{{ ucfirst(str_replace('_', ' ', $session->jenis)) }}</span>
+                        </td>
+                        <td class="px-4 py-3">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-800">{{ ucfirst($session->bidang) }}</span>
+                        </td>
+                        <td class="px-4 py-3 text-sm text-gray-600 max-w-[200px] truncate">{{ $session->permasalahan }}</td>
+                        <td class="px-4 py-3">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold
+                                @if($session->status == 'selesai') bg-green-100 text-green-800
+                                @elseif($session->status == 'lanjut') bg-yellow-100 text-yellow-800
+                                @else bg-red-100 text-red-800
+                                @endif">{{ ucfirst($session->status) }}</span>
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="flex items-center justify-center gap-2">
+                                <a href="{{ route('bk.sessions.edit', $session) }}" class="text-brand-primary hover:text-brand-secondary transition-colors" title="Edit">
+                                    <span class="material-symbols-outlined !text-lg">edit</span>
+                                </a>
+                                <form action="{{ route('bk.sessions.destroy', $session) }}" method="POST" class="inline" onsubmit="return confirm('Yakin ingin menghapus sesi ini?')">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="text-red-600 hover:text-red-800 transition-colors" title="Hapus">
+                                        <span class="material-symbols-outlined !text-lg">delete</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="8" class="px-4 py-8 text-center text-gray-500">
+                            <span class="material-symbols-outlined text-4xl text-gray-300">chat</span>
+                            <p class="mt-2">Belum ada data sesi konseling</p>
+                        </td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        @if($sessions->hasPages())
+        <div class="px-4 py-3 border-t border-gray-200">{{ $sessions->links() }}</div>
+        @endif
+    </div>
+</div>
 @endsection
