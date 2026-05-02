@@ -8,6 +8,9 @@ use App\Models\ClassRoom;
 use App\Models\Subject;
 use App\Models\Schedule;
 use App\Models\AttendanceStructural;
+use App\Models\StudentAttendance;
+use App\Models\Payment;
+use App\Models\CounselingRecord;
 use App\Models\Announcement;
 use App\Models\AcademicYear;
 use App\Models\StudentViolation;
@@ -59,6 +62,19 @@ class DashboardController extends Controller
                 ->orderByDesc('tanggal')->take(5)->get();
         }
 
-        return view('dashboard', compact('stats', 'announcements', 'todaySchedules', 'recentViolations', 'recentAchievements'));
+        // Additional widgets for admin/kepsek/waka
+        $additionalStats = [];
+        if ($user->hasAnyRole(['super_admin', 'kepala_sekolah', 'waka_kurikulum', 'tata_usaha'])) {
+            $additionalStats = [
+                'siswa_hadir_hari_ini' => StudentAttendance::whereDate('tanggal', Carbon::today())
+                    ->where('status', 'hadir')->count(),
+                'siswa_alpha_hari_ini' => StudentAttendance::whereDate('tanggal', Carbon::today())
+                    ->where('status', 'alpha')->count(),
+                'pembayaran_pending' => Payment::where('status', 'pending')->count(),
+                'bk_open_cases' => CounselingRecord::where('status', 'open')->count(),
+            ];
+        }
+
+        return view('dashboard', compact('stats', 'announcements', 'todaySchedules', 'recentViolations', 'recentAchievements', 'additionalStats'));
     }
 }

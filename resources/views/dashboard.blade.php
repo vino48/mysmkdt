@@ -63,6 +63,35 @@
     </div>
 </div>
 
+<!-- Additional Stats for Admin/Kepsek/Waka -->
+@if(!empty($additionalStats))
+<div class="max-w-6xl mx-auto mb-8">
+    <h2 class="font-bold text-slate-700 uppercase tracking-wider text-xs mb-3">Statistik Hari Ini</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-green-500 transition-colors">
+            <span class="material-symbols-outlined text-green-500 !text-2xl">check_circle</span>
+            <p class="text-2xl font-bold text-slate-800 mt-1">{{ $additionalStats['siswa_hadir_hari_ini'] }}</p>
+            <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Siswa Hadir</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-red-500 transition-colors">
+            <span class="material-symbols-outlined text-red-500 !text-2xl">cancel</span>
+            <p class="text-2xl font-bold text-slate-800 mt-1">{{ $additionalStats['siswa_alpha_hari_ini'] }}</p>
+            <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Siswa Alpha</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-amber-500 transition-colors">
+            <span class="material-symbols-outlined text-amber-500 !text-2xl">payments</span>
+            <p class="text-2xl font-bold text-slate-800 mt-1">{{ $additionalStats['pembayaran_pending'] }}</p>
+            <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Pembayaran Pending</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-purple-500 transition-colors">
+            <span class="material-symbols-outlined text-purple-500 !text-2xl">psychology</span>
+            <p class="text-2xl font-bold text-slate-800 mt-1">{{ $additionalStats['bk_open_cases'] }}</p>
+            <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Kasus BK Open</p>
+        </div>
+    </div>
+</div>
+@endif
+
 <!-- Pengumuman Aktif -->
 @if($announcements->count())
 <div class="max-w-6xl mx-auto mb-8">
