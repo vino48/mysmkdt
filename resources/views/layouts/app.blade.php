@@ -199,6 +199,12 @@
                     <a href="{{ route('student-attendance.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('student-attendance.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('student-attendance.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">fact_check</span> Absensi Siswa
                     </a>
+                    <a href="{{ route('reports.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('reports.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('reports.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">assessment</span> Laporan
+                    </a>
+                    <a href="{{ route('promotion.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('promotion.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('promotion.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">school</span> Kenaikan Kelas
+                    </a>
                     <a href="{{ route('profile.show') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('profile.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('profile.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">account_circle</span> Profil Saya
                     </a>

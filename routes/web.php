@@ -19,6 +19,8 @@ use App\Http\Controllers\StudentAttendanceController;
 use App\Http\Controllers\AcademicYearController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\MyScheduleController;
+use App\Http\Controllers\PromotionController;
+use App\Http\Controllers\ReportController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -81,6 +83,16 @@ Route::middleware('auth')->group(function () {
 
     // ── Jadwal Saya ──
     Route::get('/my-schedule', [MyScheduleController::class, 'index'])->name('my-schedule.index');
+
+    // ── Laporan Ringkasan ──
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+
+    // ── Kenaikan Kelas (Admin/Waka) ──
+    Route::middleware('role:super_admin|waka_kurikulum')->group(function () {
+        Route::get('/promotion', [PromotionController::class, 'index'])->name('promotion.index');
+        Route::get('/promotion/show', [PromotionController::class, 'show'])->name('promotion.show');
+        Route::post('/promotion/promote', [PromotionController::class, 'promote'])->name('promotion.promote');
+    });
 
     // ── Profil ──
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
