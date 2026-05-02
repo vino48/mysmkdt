@@ -30,6 +30,7 @@ use App\Http\Controllers\CounselingReportController;
 use App\Http\Controllers\MonitoringController;
 use App\Http\Controllers\StudentAttendanceReportController;
 use App\Http\Controllers\StudentImportController;
+use App\Http\Controllers\HomeroomNoteController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -107,6 +108,11 @@ Route::middleware('auth')->group(function () {
     // ── Jadwal Saya ──
     Route::get('/my-schedule', [MyScheduleController::class, 'index'])->name('my-schedule.index');
 
+    // ── Catatan Wali Kelas ──
+    Route::get('/homeroom', [HomeroomNoteController::class, 'index'])->name('homeroom.index');
+    Route::get('/homeroom/{student}/edit', [HomeroomNoteController::class, 'edit'])->name('homeroom.edit');
+    Route::post('/homeroom', [HomeroomNoteController::class, 'store'])->name('homeroom.store');
+
     // ── Laporan Ringkasan ──
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
 
@@ -151,4 +157,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/pdf/attendance', [App\Http\Controllers\PdfExportController::class, 'attendanceReport'])->name('pdf.attendance');
     Route::get('/pdf/schedule', [App\Http\Controllers\PdfExportController::class, 'scheduleReport'])->name('pdf.schedule');
     Route::get('/pdf/student-report', [App\Http\Controllers\PdfExportController::class, 'studentReport'])->name('pdf.student-report');
+    Route::get('/pdf/teacher-schedule', [App\Http\Controllers\PdfExportController::class, 'teacherScheduleReport'])->name('pdf.teacher-schedule');
 });

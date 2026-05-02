@@ -183,6 +183,9 @@
                     <a href="{{ route('rapor.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('rapor.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('rapor.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">description</span> E-Rapor
                     </a>
+                    <a href="{{ route('homeroom.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('homeroom.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('homeroom.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">note_alt</span> Catatan Wali Kelas
+                    </a>
                     @endif
                     @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum','kepala_sekolah']))
                     <a href="{{ route('monitoring.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('monitoring.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">

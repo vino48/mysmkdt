@@ -74,4 +74,24 @@ class PdfExportController extends Controller
 
         return $pdf->download('jadwal-' . $class->nama_kelas . '.pdf');
     }
+
+    public function teacherScheduleReport(Request $request)
+    {
+        $teacherId = $request->get('teacher_id', auth()->id());
+        $teacher = \App\Models\User::findOrFail($teacherId);
+        $academicYear = AcademicYear::where('is_active', true)->first();
+
+        $schedules = \App\Models\Schedule::with(['subject', 'classRoom'])
+            ->where('academic_year_id', $academicYear?->id)
+            ->where('teacher_id', $teacherId)
+            ->where('is_active', true)
+            ->orderByRaw("CASE hari WHEN 'Sabtu' THEN 1 WHEN 'Ahad' THEN 2 WHEN 'Senin' THEN 3 WHEN 'Selasa' THEN 4 WHEN 'Rabu' THEN 5 WHEN 'Kamis' THEN 6 END")
+            ->orderBy('jam_ke')
+            ->get();
+
+        $pdf = Pdf::loadView('pdf.teacher-schedule', compact('teacher', 'academicYear', 'schedules'));
+        $pdf->setPaper('A4', 'portrait');
+
+        return $pdf->download('jadwal-guru-' . str_replace(' ', '-', $teacher->nama_lengkap) . '.pdf');
+    }
 }
