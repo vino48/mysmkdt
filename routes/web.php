@@ -26,6 +26,8 @@ use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\LetterController;
 use App\Http\Controllers\RaporController;
 use App\Http\Controllers\LessonPlanController;
+use App\Http\Controllers\CounselingReportController;
+use App\Http\Controllers\MonitoringController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -77,6 +79,13 @@ Route::middleware('auth')->group(function () {
     // ── Bimbingan Konseling (BK, Admin) ──
     Route::middleware('role:super_admin|guru_bk|kepala_sekolah')->group(function () {
         Route::resource('counseling', CounselingController::class)->except('show');
+        Route::get('/counseling-recap', [CounselingReportController::class, 'recap'])->name('counseling.recap');
+        Route::get('/counseling-follow-up', [CounselingReportController::class, 'followUp'])->name('counseling.follow-up');
+    });
+
+    // ── Monitoring Guru (Waka, Admin, Kepsek) ──
+    Route::middleware('role:super_admin|waka_kurikulum|kepala_sekolah')->group(function () {
+        Route::get('/monitoring', [MonitoringController::class, 'index'])->name('monitoring.index');
     });
 
     // ── Absensi Siswa ──

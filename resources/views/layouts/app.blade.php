@@ -184,6 +184,11 @@
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('rapor.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">description</span> E-Rapor
                     </a>
                     @endif
+                    @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum','kepala_sekolah']))
+                    <a href="{{ route('monitoring.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('monitoring.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('monitoring.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">monitoring</span> Monitoring Guru
+                    </a>
+                    @endif
                     @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum']))
                     <a href="{{ route('promotion.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('promotion.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('promotion.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">school</span> Kenaikan Kelas
