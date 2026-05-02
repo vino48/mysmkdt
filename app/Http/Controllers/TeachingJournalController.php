@@ -55,12 +55,9 @@ class TeachingJournalController extends Controller
             'catatan' => 'nullable',
         ]);
 
-        $schedule = Schedule::findOrFail($validated['schedule_id']);
-
         TeachingJournal::create([
             ...$validated,
             'teacher_id' => auth()->id(),
-            'attendance_teaching_id' => 1, // placeholder
         ]);
 
         return redirect()->route('journals.index')->with('success', 'Jurnal mengajar berhasil disimpan.');
