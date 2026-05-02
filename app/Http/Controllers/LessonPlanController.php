@@ -1,0 +1,110 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\LessonPlan;
+use App\Models\Subject;
+use App\Models\ClassRoom;
+use App\Models\AcademicYear;
+use App\Models\Schedule;
+use Illuminate\Http\Request;
+
+class LessonPlanController extends Controller
+{
+    public function index()
+    {
+        $user = auth()->user();
+        $query = LessonPlan::with(['subject', 'classRoom', 'academicYear']);
+
+        if (!$user->hasAnyRole(['super_admin', 'waka_kurikulum', 'kepala_sekolah'])) {
+            $query->where('teacher_id', $user->id);
+        }
+
+        $plans = $query->orderByDesc('created_at')->paginate(15);
+        return view('lesson-plans.index', compact('plans'));
+    }
+
+    public function create()
+    {
+        $user = auth()->user();
+        $academicYear = AcademicYear::where('is_active', true)->first();
+
+        if ($user->hasAnyRole(['super_admin', 'waka_kurikulum'])) {
+            $subjects = Subject::where('is_active', true)->orderBy('nama_mapel')->get();
+            $classes = ClassRoom::where('is_active', true)->orderBy('nama_kelas')->get();
+        } else {
+            $mySchedules = Schedule::where('teacher_id', $user->id)->where('is_active', true)->get();
+            $subjects = Subject::whereIn('id', $mySchedules->pluck('subject_id')->unique())->orderBy('nama_mapel')->get();
+            $classes = ClassRoom::whereIn('id', $mySchedules->pluck('class_id')->unique())->orderBy('nama_kelas')->get();
+        }
+
+        return view('lesson-plans.form', compact('subjects', 'classes', 'academicYear'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'subject_id' => 'required|exists:subjects,id',
+            'class_id' => 'required|exists:classes,id',
+            'judul_rpp' => 'required',
+            'kompetensi_dasar' => 'required',
+            'tujuan_pembelajaran' => 'required',
+            'materi_pembelajaran' => 'nullable',
+            'metode_pembelajaran' => 'nullable',
+            'langkah_pembelajaran' => 'nullable',
+            'penilaian' => 'nullable',
+            'alokasi_waktu' => 'required|integer|min:1',
+        ]);
+
+        $academicYear = AcademicYear::where('is_active', true)->first();
+        $validated['teacher_id'] = auth()->id();
+        $validated['academic_year_id'] = $academicYear?->id;
+        $validated['status'] = 'draft';
+
+        LessonPlan::create($validated);
+        return redirect()->route('lesson-plans.index')->with('success', 'RPP berhasil disimpan.');
+    }
+
+    public function edit(LessonPlan $lessonPlan)
+    {
+        $user = auth()->user();
+        $academicYear = AcademicYear::where('is_active', true)->first();
+
+        if ($user->hasAnyRole(['super_admin', 'waka_kurikulum'])) {
+            $subjects = Subject::where('is_active', true)->orderBy('nama_mapel')->get();
+            $classes = ClassRoom::where('is_active', true)->orderBy('nama_kelas')->get();
+        } else {
+            $mySchedules = Schedule::where('teacher_id', $user->id)->where('is_active', true)->get();
+            $subjects = Subject::whereIn('id', $mySchedules->pluck('subject_id')->unique())->orderBy('nama_mapel')->get();
+            $classes = ClassRoom::whereIn('id', $mySchedules->pluck('class_id')->unique())->orderBy('nama_kelas')->get();
+        }
+
+        return view('lesson-plans.form', compact('lessonPlan', 'subjects', 'classes', 'academicYear'));
+    }
+
+    public function update(Request $request, LessonPlan $lessonPlan)
+    {
+        $validated = $request->validate([
+            'subject_id' => 'required|exists:subjects,id',
+            'class_id' => 'required|exists:classes,id',
+            'judul_rpp' => 'required',
+            'kompetensi_dasar' => 'required',
+            'tujuan_pembelajaran' => 'required',
+            'materi_pembelajaran' => 'nullable',
+            'metode_pembelajaran' => 'nullable',
+            'langkah_pembelajaran' => 'nullable',
+            'penilaian' => 'nullable',
+            'alokasi_waktu' => 'required|integer|min:1',
+            'status' => 'nullable|in:draft,final',
+        ]);
+
+        $lessonPlan->update($validated);
+        return redirect()->route('lesson-plans.index')->with('success', 'RPP berhasil diperbarui.');
+    }
+
+    public function destroy(LessonPlan $lessonPlan)
+    {
+        $lessonPlan->delete();
+        return redirect()->route('lesson-plans.index')->with('success', 'RPP berhasil dihapus.');
+    }
+}

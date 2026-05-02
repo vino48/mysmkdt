@@ -25,6 +25,7 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\LetterController;
 use App\Http\Controllers\RaporController;
+use App\Http\Controllers\LessonPlanController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -64,6 +65,9 @@ Route::middleware('auth')->group(function () {
 
     // ── Jurnal Mengajar (Guru, Waka, Admin) ──
     Route::resource('journals', TeachingJournalController::class)->except('show');
+
+    // ── RPP / Lesson Plans ──
+    Route::resource('lesson-plans', LessonPlanController::class)->except('show');
 
     // ── Nilai Siswa (Guru, Waka, Admin) ──
     Route::get('/scores', [StudentScoreController::class, 'index'])->name('scores.index');
