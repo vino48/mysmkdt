@@ -9,7 +9,7 @@
         <a href="{{ route('export.students', request()->only('class_id')) }}" class="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">
             <span class="material-symbols-outlined !text-base">download</span> Excel
         </a>
-        <a href="{{ route('students.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+        <a href="{{ route('students.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
             <span class="material-symbols-outlined !text-base">add</span> Tambah Siswa
         </a>
     </x-slot:actions>
@@ -17,14 +17,14 @@
     {{-- Filters --}}
     <form method="GET" class="flex flex-wrap gap-3 mb-4">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama/NIS/NISN..."
-            class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed] w-full sm:w-auto">
-        <select name="class_id" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]">
+            class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C] w-full sm:w-auto">
+        <select name="class_id" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
             <option value="">Semua Kelas</option>
             @foreach($classes as $class)
             <option value="{{ $class->id }}" {{ request('class_id') == $class->id ? 'selected' : '' }}>{{ $class->nama_kelas }}</option>
             @endforeach
         </select>
-        <select name="status" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]">
+        <select name="status" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
             <option value="">Semua Status</option>
             <option value="aktif" {{ request('status') == 'aktif' ? 'selected' : '' }}>Aktif</option>
             <option value="lulus" {{ request('status') == 'lulus' ? 'selected' : '' }}>Lulus</option>

@@ -3,7 +3,7 @@
 @section('content')
 <x-data-table title="Surat Keterangan" subtitle="Generate dan kelola surat keterangan siswa">
     <x-slot:actions>
-        <a href="{{ route('letters.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+        <a href="{{ route('letters.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
             <span class="material-symbols-outlined !text-base">add</span> Buat Surat
         </a>
     </x-slot:actions>
@@ -25,7 +25,7 @@
                     <td class="px-4 py-3 font-mono text-xs text-slate-800">{{ $letter->nomor_surat }}</td>
                     <td class="px-4 py-3">
                         @php $jenisLabel = ['keterangan_aktif' => 'Ket. Aktif', 'keterangan_lulus' => 'Ket. Lulus', 'izin' => 'Izin', 'pindah' => 'Pindah']; @endphp
-                        <span class="px-2 py-0.5 rounded bg-blue-50 text-[#1d63ed] font-bold text-[10px]">{{ $jenisLabel[$letter->jenis] ?? $letter->jenis }}</span>
+                        <span class="px-2 py-0.5 rounded bg-blue-50 text-[#033E8C] font-bold text-[10px]">{{ $jenisLabel[$letter->jenis] ?? $letter->jenis }}</span>
                     </td>
                     <td class="px-4 py-3">
                         <p class="font-medium text-slate-800">{{ $letter->student->nama_lengkap }}</p>
@@ -35,7 +35,7 @@
                     <td class="px-4 py-3 text-right">
                         <div class="flex items-center justify-end gap-1">
                             <button onclick="openPrintPreview('{{ route('letters.print', $letter) }}')" class="p-1.5 hover:bg-blue-50 rounded-md" title="Cetak PDF">
-                                <span class="material-symbols-outlined !text-base text-[#1d63ed]">picture_as_pdf</span>
+                                <span class="material-symbols-outlined !text-base text-[#033E8C]">picture_as_pdf</span>
                             </button>
                             <form method="POST" action="{{ route('letters.destroy', $letter) }}" onsubmit="return confirm('Hapus surat ini?')">
                                 @csrf @method('DELETE')

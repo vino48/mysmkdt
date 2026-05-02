@@ -5,8 +5,8 @@
     <title>{{ $letter->nomor_surat }}</title>
     <style>
         body { font-family: 'DejaVu Sans', sans-serif; font-size: 11px; color: #333; line-height: 1.6; }
-        .header { text-align: center; border-bottom: 3px double #1d63ed; padding-bottom: 15px; margin-bottom: 25px; }
-        .header h1 { font-size: 16px; margin: 0; color: #1d63ed; }
+        .header { text-align: center; border-bottom: 3px double #033E8C; padding-bottom: 15px; margin-bottom: 25px; }
+        .header h1 { font-size: 16px; margin: 0; color: #033E8C; }
         .header p { margin: 2px 0; font-size: 10px; color: #666; }
         .title { text-align: center; margin: 30px 0; }
         .title h2 { font-size: 14px; text-decoration: underline; margin: 0; }

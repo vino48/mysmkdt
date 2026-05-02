@@ -6,7 +6,7 @@
         <a href="{{ route('assets.categories') }}" class="inline-flex items-center gap-1.5 px-3 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50">
             <span class="material-symbols-outlined !text-base">category</span> Kategori
         </a>
-        <a href="{{ route('assets.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700">
+        <a href="{{ route('assets.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700">
             <span class="material-symbols-outlined !text-base">add</span> Tambah Aset
         </a>
     </x-slot:actions>
@@ -38,7 +38,7 @@
     <!-- Filter -->
     <form method="GET" class="flex flex-wrap gap-3 mb-4">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari aset..."
-            class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed] w-full sm:w-auto">
+            class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C] w-full sm:w-auto">
         <select name="category_id" class="px-3 py-2 border border-gray-200 rounded-lg text-xs">
             <option value="">Semua Kategori</option>
             @foreach($categories as $cat)
@@ -73,7 +73,7 @@
             <tbody class="divide-y divide-gray-100">
                 @forelse($assets as $asset)
                 <tr class="hover:bg-gray-50">
-                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-blue-50 text-[#1d63ed] font-bold text-[10px]">{{ $asset->kode_aset }}</span></td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-blue-50 text-[#033E8C] font-bold text-[10px]">{{ $asset->kode_aset }}</span></td>
                     <td class="px-4 py-3">
                         <p class="font-medium text-slate-800">{{ $asset->nama_aset }}</p>
                         <p class="text-[10px] text-gray-400">{{ $asset->merk }} {{ $asset->tipe }}</p>

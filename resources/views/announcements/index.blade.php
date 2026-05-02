@@ -4,7 +4,7 @@
 <x-data-table title="Pengumuman" subtitle="Informasi dan pengumuman sekolah">
     <x-slot:actions>
         @if(auth()->user()->hasAnyRole(['super_admin', 'kepala_sekolah', 'waka_kurikulum']))
-        <a href="{{ route('announcements.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+        <a href="{{ route('announcements.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
             <span class="material-symbols-outlined !text-base">add</span> Buat Pengumuman
         </a>
         @endif
@@ -12,7 +12,7 @@
 
     <div class="space-y-3">
         @forelse($announcements as $ann)
-        <div class="bg-white border border-gray-200 rounded-xl p-5 hover:border-[#1d63ed] transition-colors">
+        <div class="bg-white border border-gray-200 rounded-xl p-5 hover:border-[#033E8C] transition-colors">
             <div class="flex items-start justify-between mb-2">
                 <div class="flex items-center gap-3">
                     @php

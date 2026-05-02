@@ -7,7 +7,7 @@
             <h1 class="text-xl font-bold text-slate-800 tracking-tight">Pelanggaran & Tata Tertib</h1>
             <p class="text-gray-400 text-xs mt-1">Catatan pelanggaran siswa dan sistem poin</p>
         </div>
-        <a href="{{ route('violations.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+        <a href="{{ route('violations.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
             <span class="material-symbols-outlined !text-base">add</span> Catat Pelanggaran
         </a>
     </div>
@@ -34,8 +34,8 @@
     @endif
 
     <form method="GET" class="flex flex-wrap gap-3 mb-4">
-        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama siswa..." class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed] w-full sm:w-auto">
-        <select name="kategori" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama siswa..." class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C] w-full sm:w-auto">
+        <select name="kategori" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C]">
             <option value="">Semua Kategori</option>
             <option value="ringan" {{ request('kategori') == 'ringan' ? 'selected' : '' }}>Ringan</option>
             <option value="sedang" {{ request('kategori') == 'sedang' ? 'selected' : '' }}>Sedang</option>

@@ -21,7 +21,7 @@
 
     @if($classes->count() > 1)
     <form method="GET" class="mb-6">
-        <select name="class_id" onchange="this.form.submit()" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
+        <select name="class_id" onchange="this.form.submit()" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C]">
             @foreach($classes as $class)
             <option value="{{ $class->id }}" {{ ($classId ?? '') == $class->id ? 'selected' : '' }}>
                 {{ $class->nama_kelas }}
@@ -69,7 +69,7 @@
                         @endif
                     </td>
                     <td class="px-4 py-2.5 text-right">
-                        <a href="{{ route('homeroom.edit', $student) }}" class="px-2 py-1 bg-[#1d63ed] text-white rounded text-[10px] font-bold hover:bg-blue-700">
+                        <a href="{{ route('homeroom.edit', $student) }}" class="px-2 py-1 bg-[#033E8C] text-white rounded text-[10px] font-bold hover:bg-blue-700">
                             {{ $myNote ? 'Edit' : 'Tulis' }}
                         </a>
                     </td>

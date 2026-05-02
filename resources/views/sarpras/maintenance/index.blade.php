@@ -3,7 +3,7 @@
 @section('content')
 <x-data-table title="Maintenance & Perbaikan" subtitle="Kelola laporan kerusakan dan perawatan aset">
     <x-slot:actions>
-        <a href="{{ route('maintenance.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700">
+        <a href="{{ route('maintenance.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700">
             <span class="material-symbols-outlined !text-base">add</span> Lapor Kerusakan
         </a>
     </x-slot:actions>
@@ -29,7 +29,7 @@
 
     <form method="GET" class="flex flex-wrap gap-3 mb-4">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari aset..."
-            class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed] w-full sm:w-auto">
+            class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C] w-full sm:w-auto">
         <select name="status" class="px-3 py-2 border border-gray-200 rounded-lg text-xs">
             <option value="">Semua Status</option>
             @foreach(['pending', 'proses', 'selesai', 'batal'] as $s)
@@ -84,7 +84,7 @@
                     </select>
                     <input type="text" name="tindakan" placeholder="Tindakan..." class="px-2 py-1.5 border border-gray-200 rounded-lg text-xs flex-1">
                     <input type="number" name="biaya" placeholder="Biaya" class="px-2 py-1.5 border border-gray-200 rounded-lg text-xs w-28">
-                    <button type="submit" class="px-3 py-1.5 bg-[#1d63ed] text-white rounded-lg text-xs font-bold">Simpan</button>
+                    <button type="submit" class="px-3 py-1.5 bg-[#033E8C] text-white rounded-lg text-xs font-bold">Simpan</button>
                 </form>
             </div>
         </div>

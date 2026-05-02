@@ -3,13 +3,13 @@
 @section('content')
 <x-data-table title="Mata Pelajaran" subtitle="Kelola data mata pelajaran kurikulum">
     <x-slot:actions>
-        <a href="{{ route('subjects.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+        <a href="{{ route('subjects.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
             <span class="material-symbols-outlined !text-base">add</span> Tambah Mapel
         </a>
     </x-slot:actions>
 
     <form method="GET" class="flex flex-wrap gap-3 mb-4">
-        <select name="kategori" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]">
+        <select name="kategori" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
             <option value="">Semua Kategori</option>
             <option value="normatif" {{ request('kategori') == 'normatif' ? 'selected' : '' }}>Normatif</option>
             <option value="adaptif" {{ request('kategori') == 'adaptif' ? 'selected' : '' }}>Adaptif</option>
@@ -34,7 +34,7 @@
             <tbody class="divide-y divide-gray-100">
                 @forelse($subjects as $subject)
                 <tr class="hover:bg-gray-50 transition-colors">
-                    <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded bg-blue-50 text-[#1d63ed] font-bold text-[10px]">{{ $subject->kode_mapel }}</span></td>
+                    <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded bg-blue-50 text-[#033E8C] font-bold text-[10px]">{{ $subject->kode_mapel }}</span></td>
                     <td class="px-4 py-3 font-medium text-slate-800">{{ $subject->nama_mapel }}</td>
                     <td class="px-4 py-3 hidden md:table-cell">
                         @php $colors = ['normatif' => 'bg-green-50 text-green-600', 'adaptif' => 'bg-amber-50 text-amber-600', 'produktif' => 'bg-purple-50 text-purple-600']; @endphp

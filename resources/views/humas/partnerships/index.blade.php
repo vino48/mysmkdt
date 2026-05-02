@@ -3,7 +3,7 @@
 @section('content')
 <x-data-table title="Kerjasama & MoU" subtitle="Kelola data mitra dan perjanjian kerjasama">
     <x-slot:actions>
-        <a href="{{ route('partnerships.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700">
+        <a href="{{ route('partnerships.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700">
             <span class="material-symbols-outlined !text-base">add</span> Tambah Mitra
         </a>
     </x-slot:actions>
@@ -28,7 +28,7 @@
     </div>
 
     <form method="GET" class="flex flex-wrap gap-3 mb-4">
-        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari mitra..." class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed] w-full sm:w-auto">
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari mitra..." class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C] w-full sm:w-auto">
         <select name="jenis" class="px-3 py-2 border border-gray-200 rounded-lg text-xs">
             <option value="">Semua Jenis</option>
             @foreach(['du_di'=>'DU/DI','perguruan_tinggi'=>'Perguruan Tinggi','pemerintah'=>'Pemerintah','ngo'=>'NGO','lainnya'=>'Lainnya'] as $v => $l)
@@ -46,7 +46,7 @@
 
     <div class="space-y-3">
         @forelse($partnerships as $p)
-        <div class="bg-white border border-gray-200 rounded-xl p-4 hover:border-[#1d63ed] transition-colors">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 hover:border-[#033E8C] transition-colors">
             <div class="flex items-start justify-between">
                 <div class="flex items-center gap-3">
                     @php $jenisColors = ['du_di'=>'bg-blue-50 text-blue-600','perguruan_tinggi'=>'bg-purple-50 text-purple-600','pemerintah'=>'bg-green-50 text-green-600','ngo'=>'bg-amber-50 text-amber-600','lainnya'=>'bg-gray-100 text-gray-500']; @endphp

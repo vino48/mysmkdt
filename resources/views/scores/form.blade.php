@@ -3,7 +3,7 @@
 @section('content')
 <div class="max-w-4xl mx-auto">
     <div class="mb-6">
-        <a href="{{ route('scores.index') }}" class="text-xs text-gray-400 hover:text-[#1d63ed] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali</a>
+        <a href="{{ route('scores.index') }}" class="text-xs text-gray-400 hover:text-[#033E8C] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali</a>
         <h1 class="text-xl font-bold text-slate-800 mt-2">Input Nilai Siswa</h1>
     </div>
 
@@ -18,7 +18,7 @@
         <form method="GET" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 pb-6 border-b border-gray-200">
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1">Kelas</label>
-                <select name="class_id" onchange="this.form.submit()" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]">
+                <select name="class_id" onchange="this.form.submit()" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
                     <option value="">-- Pilih Kelas --</option>
                     @foreach($classes as $class)
                     <option value="{{ $class->id }}" {{ request('class_id') == $class->id ? 'selected' : '' }}>{{ $class->nama_kelas }}</option>
@@ -37,7 +37,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1">Mata Pelajaran *</label>
-                    <select name="subject_id" required class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]">
+                    <select name="subject_id" required class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
                         @foreach($subjects as $subject)
                         <option value="{{ $subject->id }}" {{ request('subject_id') == $subject->id ? 'selected' : '' }}>{{ $subject->nama_mapel }}</option>
                         @endforeach
@@ -45,7 +45,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1">Jenis Penilaian *</label>
-                    <select name="jenis_penilaian" required class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]">
+                    <select name="jenis_penilaian" required class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
                         <option value="tugas">Tugas Harian</option>
                         <option value="uts">UTS (Ujian Tengah Semester)</option>
                         <option value="uas">UAS (Ujian Akhir Semester)</option>
@@ -72,7 +72,7 @@
                                 <input type="hidden" name="scores[{{ $i }}][student_id]" value="{{ $student->id }}">
                             </td>
                             <td class="py-2 text-center">
-                                <input type="number" name="scores[{{ $i }}][nilai]" min="0" max="100" class="w-20 px-2 py-1 border border-gray-200 rounded text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]">
+                                <input type="number" name="scores[{{ $i }}][nilai]" min="0" max="100" class="w-20 px-2 py-1 border border-gray-200 rounded text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
                             </td>
                         </tr>
                         @endforeach
@@ -81,7 +81,7 @@
             </div>
 
             <div class="flex gap-3 mt-6">
-                <button type="submit" class="px-6 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">Simpan Nilai</button>
+                <button type="submit" class="px-6 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">Simpan Nilai</button>
                 <a href="{{ route('scores.index') }}" class="px-6 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">Batal</a>
             </div>
         </form>

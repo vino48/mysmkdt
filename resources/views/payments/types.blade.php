@@ -3,7 +3,7 @@
 @section('content')
 <div class="max-w-3xl mx-auto">
     <div class="mb-6">
-        <a href="{{ route('payments.index') }}" class="text-xs text-gray-400 hover:text-[#1d63ed] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali</a>
+        <a href="{{ route('payments.index') }}" class="text-xs text-gray-400 hover:text-[#033E8C] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali</a>
         <h1 class="text-xl font-bold text-slate-800 mt-2">Jenis Pembayaran</h1>
     </div>
 
@@ -21,16 +21,16 @@
         <form method="POST" action="{{ isset($paymentType) ? route('payments.update-type', $paymentType) : route('payments.store-type') }}" class="grid grid-cols-1 md:grid-cols-4 gap-3">
             @csrf
             @if(isset($paymentType)) @method('PUT') @endif
-            <input type="text" name="kode" placeholder="SPP" required value="{{ old('kode', $paymentType->kode ?? '') }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
-            <input type="text" name="nama" placeholder="SPP Bulanan" required value="{{ old('nama', $paymentType->nama ?? '') }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
-            <input type="number" name="nominal" placeholder="500000" required value="{{ old('nominal', $paymentType->nominal ?? '') }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
-            <select name="periode" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
+            <input type="text" name="kode" placeholder="SPP" required value="{{ old('kode', $paymentType->kode ?? '') }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C]">
+            <input type="text" name="nama" placeholder="SPP Bulanan" required value="{{ old('nama', $paymentType->nama ?? '') }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C]">
+            <input type="number" name="nominal" placeholder="500000" required value="{{ old('nominal', $paymentType->nominal ?? '') }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C]">
+            <select name="periode" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C]">
                 <option value="bulanan" {{ (old('periode', $paymentType->periode ?? '') == 'bulanan') ? 'selected' : '' }}>Bulanan</option>
                 <option value="tahunan" {{ (old('periode', $paymentType->periode ?? '') == 'tahunan') ? 'selected' : '' }}>Tahunan</option>
                 <option value="sekali" {{ (old('periode', $paymentType->periode ?? '') == 'sekali') ? 'selected' : '' }}>Sekali Bayar</option>
             </select>
             <div class="md:col-span-4 flex gap-2">
-                <button type="submit" class="px-4 py-2 bg-[#1d63ed] text-white rounded-lg text-xs font-bold hover:bg-blue-700">
+                <button type="submit" class="px-4 py-2 bg-[#033E8C] text-white rounded-lg text-xs font-bold hover:bg-blue-700">
                     {{ isset($paymentType) ? 'Perbarui' : 'Tambah' }}
                 </button>
                 @if(isset($paymentType))
@@ -56,7 +56,7 @@
             <tbody class="divide-y divide-gray-100">
                 @foreach($types as $type)
                 <tr class="hover:bg-gray-50">
-                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-blue-50 text-[#1d63ed] font-bold text-[10px]">{{ $type->kode }}</span></td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-blue-50 text-[#033E8C] font-bold text-[10px]">{{ $type->kode }}</span></td>
                     <td class="px-4 py-3 font-medium text-slate-800">{{ $type->nama }}</td>
                     <td class="px-4 py-3 text-right font-mono">Rp {{ number_format($type->nominal, 0, ',', '.') }}</td>
                     <td class="px-4 py-3 text-center text-gray-500">{{ $type->periode }}</td>

@@ -3,7 +3,7 @@
 @section('content')
 <div class="max-w-3xl mx-auto">
     <div class="mb-6">
-        <a href="{{ route('assets.index') }}" class="text-xs text-gray-400 hover:text-[#1d63ed] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali ke Inventaris</a>
+        <a href="{{ route('assets.index') }}" class="text-xs text-gray-400 hover:text-[#033E8C] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali ke Inventaris</a>
         <h1 class="text-xl font-bold text-slate-800 mt-2">Kategori Aset</h1>
     </div>
 
@@ -22,11 +22,11 @@
         <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Tambah Kategori</h3>
         <form method="POST" action="{{ route('assets.store-category') }}" class="grid grid-cols-1 md:grid-cols-3 gap-3">
             @csrf
-            <input type="text" name="kode" placeholder="ELK" required class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
-            <input type="text" name="nama_kategori" placeholder="Elektronik" required class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
+            <input type="text" name="kode" placeholder="ELK" required class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C]">
+            <input type="text" name="nama_kategori" placeholder="Elektronik" required class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C]">
             <div class="flex gap-2">
-                <input type="text" name="deskripsi" placeholder="Deskripsi (opsional)" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed] flex-1">
-                <button type="submit" class="px-4 py-2 bg-[#1d63ed] text-white rounded-lg text-xs font-bold hover:bg-blue-700">Tambah</button>
+                <input type="text" name="deskripsi" placeholder="Deskripsi (opsional)" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C] flex-1">
+                <button type="submit" class="px-4 py-2 bg-[#033E8C] text-white rounded-lg text-xs font-bold hover:bg-blue-700">Tambah</button>
             </div>
         </form>
     </div>
@@ -45,7 +45,7 @@
             <tbody class="divide-y divide-gray-100">
                 @forelse($categories as $cat)
                 <tr class="hover:bg-gray-50">
-                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-blue-50 text-[#1d63ed] font-bold text-[10px]">{{ $cat->kode }}</span></td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-blue-50 text-[#033E8C] font-bold text-[10px]">{{ $cat->kode }}</span></td>
                     <td class="px-4 py-3 font-medium text-slate-800">{{ $cat->nama_kategori }}</td>
                     <td class="px-4 py-3 text-gray-500">{{ $cat->deskripsi ?? '-' }}</td>
                     <td class="px-4 py-3 text-center font-bold">{{ $cat->assets_count }}</td>

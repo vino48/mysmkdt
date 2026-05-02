@@ -13,7 +13,7 @@
     <!-- Stats -->
     <div class="grid grid-cols-3 gap-4 mb-6">
         <div class="bg-white border border-gray-200 rounded-xl p-4 text-center">
-            <p class="text-2xl font-bold text-[#1d63ed]">{{ $totalJam }}</p>
+            <p class="text-2xl font-bold text-[#033E8C]">{{ $totalJam }}</p>
             <p class="text-[10px] text-gray-400 uppercase font-semibold">Total Jam/Minggu</p>
         </div>
         <div class="bg-white border border-gray-200 rounded-xl p-4 text-center">
@@ -44,7 +44,7 @@
                 <tr class="hover:bg-gray-50 transition-colors {{ $schedule->hari != $prevDay && $prevDay != '' ? 'border-t-2 border-gray-200' : '' }}">
                     <td class="px-4 py-2.5 font-medium text-slate-800">
                         @if($schedule->hari != $prevDay)
-                        <span class="inline-flex px-2 py-0.5 rounded bg-blue-50 text-[#1d63ed] font-bold text-[10px]">{{ $schedule->hari }}</span>
+                        <span class="inline-flex px-2 py-0.5 rounded bg-blue-50 text-[#033E8C] font-bold text-[10px]">{{ $schedule->hari }}</span>
                         @endif
                     </td>
                     <td class="px-4 py-2.5 text-center">

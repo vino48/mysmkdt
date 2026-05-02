@@ -3,7 +3,7 @@
 @section('content')
 <div class="max-w-5xl mx-auto">
     <div class="mb-6">
-        <a href="{{ route('monitoring.index') }}" class="text-xs text-gray-400 hover:text-[#1d63ed] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali</a>
+        <a href="{{ route('monitoring.index') }}" class="text-xs text-gray-400 hover:text-[#033E8C] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali</a>
         <h1 class="text-xl font-bold text-slate-800 mt-2">Detail Monitoring: {{ $teacher->nama_lengkap }}</h1>
         <p class="text-xs text-gray-400 mt-1">{{ $teacher->jabatan ?? 'Guru' }} • NIP: {{ $teacher->nip ?? '-' }}</p>
     </div>

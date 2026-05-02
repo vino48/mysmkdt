@@ -3,7 +3,7 @@
 @section('content')
 <x-data-table title="Database Alumni" subtitle="Data alumni dan tracer study">
     <x-slot:actions>
-        <a href="{{ route('alumni.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700">
+        <a href="{{ route('alumni.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700">
             <span class="material-symbols-outlined !text-base">add</span> Tambah Alumni
         </a>
     </x-slot:actions>
@@ -28,8 +28,8 @@
     </div>
 
     <form method="GET" class="flex flex-wrap gap-3 mb-4">
-        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama/NIS/institusi..." class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed] w-full sm:w-auto">
-        <input type="number" name="tahun_lulus" value="{{ request('tahun_lulus') }}" placeholder="Tahun lulus" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed] w-28">
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama/NIS/institusi..." class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C] w-full sm:w-auto">
+        <input type="number" name="tahun_lulus" value="{{ request('tahun_lulus') }}" placeholder="Tahun lulus" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C] w-28">
         <select name="status_setelah_lulus" class="px-3 py-2 border border-gray-200 rounded-lg text-xs">
             <option value="">Semua Status</option>
             @foreach(['kuliah'=>'Kuliah','bekerja'=>'Bekerja','wirausaha'=>'Wirausaha','belum_diketahui'=>'Belum Diketahui'] as $v => $l)

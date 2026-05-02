@@ -3,7 +3,7 @@
 @section('content')
 <div class="max-w-5xl mx-auto">
     <div class="mb-6">
-        <a href="{{ route('promotion.index') }}" class="text-xs text-gray-400 hover:text-[#1d63ed] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali</a>
+        <a href="{{ route('promotion.index') }}" class="text-xs text-gray-400 hover:text-[#033E8C] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali</a>
         <h1 class="text-xl font-bold text-slate-800 mt-2">
             {{ $class->tingkat == 12 ? 'Proses Kelulusan' : 'Kenaikan Kelas' }} — {{ $class->nama_kelas }}
         </h1>
@@ -36,7 +36,7 @@
                         </td>
                         <td class="px-4 py-2.5 text-gray-500 font-mono">{{ $student->nis }}</td>
                         <td class="px-4 py-2.5 text-center">
-                            <select name="promotions[{{ $i }}][action]" class="px-2 py-1 border border-gray-200 rounded text-[10px] focus:outline-none focus:border-[#1d63ed]">
+                            <select name="promotions[{{ $i }}][action]" class="px-2 py-1 border border-gray-200 rounded text-[10px] focus:outline-none focus:border-[#033E8C]">
                                 @if($class->tingkat < 12)
                                 <option value="naik" selected>✅ Naik Kelas</option>
                                 <option value="tinggal">🔄 Tinggal Kelas</option>
@@ -49,7 +49,7 @@
                         </td>
                         @if($class->tingkat < 12 && $targetClasses->count())
                         <td class="px-4 py-2.5">
-                            <select name="promotions[{{ $i }}][target_class_id]" class="px-2 py-1 border border-gray-200 rounded text-[10px] focus:outline-none focus:border-[#1d63ed]">
+                            <select name="promotions[{{ $i }}][target_class_id]" class="px-2 py-1 border border-gray-200 rounded text-[10px] focus:outline-none focus:border-[#033E8C]">
                                 @foreach($targetClasses as $tc)
                                 <option value="{{ $tc->id }}">{{ $tc->nama_kelas }}</option>
                                 @endforeach
@@ -63,7 +63,7 @@
 
             <div class="px-4 py-3 bg-gray-50 border-t border-gray-200 flex items-center justify-between">
                 <p class="text-[10px] text-gray-400">⚠️ Pastikan data sudah benar sebelum memproses.</p>
-                <button type="submit" class="px-6 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors" onclick="return confirm('Proses kenaikan kelas? Aksi ini tidak bisa dibatalkan.')">
+                <button type="submit" class="px-6 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors" onclick="return confirm('Proses kenaikan kelas? Aksi ini tidak bisa dibatalkan.')">
                     Proses {{ $class->tingkat == 12 ? 'Kelulusan' : 'Kenaikan Kelas' }}
                 </button>
             </div>

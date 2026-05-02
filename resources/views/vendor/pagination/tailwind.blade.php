@@ -17,7 +17,7 @@
             @if (is_array($element))
                 @foreach ($element as $page => $url)
                     @if ($page == $paginator->currentPage())
-                        <span class="px-2.5 py-1.5 text-xs font-bold bg-[#1d63ed] text-white rounded-lg">{{ $page }}</span>
+                        <span class="px-2.5 py-1.5 text-xs font-bold bg-[#033E8C] text-white rounded-lg">{{ $page }}</span>
                     @else
                         <a href="{{ $url }}" class="px-2.5 py-1.5 text-xs text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">{{ $page }}</a>
                     @endif

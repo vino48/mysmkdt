@@ -11,7 +11,7 @@
             <a href="{{ route('export.student-attendance', request()->query()) }}" class="inline-flex items-center gap-1.5 px-3 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">
                 <span class="material-symbols-outlined !text-base">download</span> Excel
             </a>
-            <a href="{{ route('student-attendance.report') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+            <a href="{{ route('student-attendance.report') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
                 <span class="material-symbols-outlined !text-base">assessment</span> Rekap Bulanan
             </a>
         </div>
@@ -25,14 +25,14 @@
 
     {{-- Filter --}}
     <form method="GET" class="flex flex-wrap gap-3 mb-6">
-        <select name="class_id" onchange="this.form.submit()" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]">
+        <select name="class_id" onchange="this.form.submit()" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
             <option value="">Pilih Kelas</option>
             @foreach($classes as $class)
             <option value="{{ $class->id }}" {{ $selectedClassId == $class->id ? 'selected' : '' }}>{{ $class->nama_kelas }}</option>
             @endforeach
         </select>
-        <input type="date" name="tanggal" value="{{ $tanggal }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]">
-        <button type="submit" class="px-4 py-2 bg-[#1d63ed] text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors">Tampilkan</button>
+        <input type="date" name="tanggal" value="{{ $tanggal }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
+        <button type="submit" class="px-4 py-2 bg-[#033E8C] text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors">Tampilkan</button>
     </form>
 
     @if($selectedClass && $students->count())
@@ -90,7 +90,7 @@
                         @endforeach
                         <td class="px-4 py-2 hidden md:table-cell">
                             <input type="text" name="attendance[{{ $i }}][keterangan]" value="{{ $att?->keterangan }}" placeholder="-"
-                                class="w-full px-2 py-1 border border-gray-100 rounded text-[10px] focus:outline-none focus:border-[#1d63ed]">
+                                class="w-full px-2 py-1 border border-gray-100 rounded text-[10px] focus:outline-none focus:border-[#033E8C]">
                         </td>
                     </tr>
                     @endforeach
@@ -98,7 +98,7 @@
             </table>
 
             <div class="px-4 py-3 bg-gray-50 border-t border-gray-200">
-                <button type="submit" class="px-6 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+                <button type="submit" class="px-6 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
                     Simpan Absensi
                 </button>
             </div>

@@ -9,7 +9,7 @@
         </div>
         <form method="GET" class="flex gap-2">
             <input type="month" name="bulan" value="{{ $bulan }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs">
-            <button type="submit" class="px-4 py-2 bg-[#1d63ed] text-white rounded-lg text-xs font-semibold hover:bg-blue-700">Filter</button>
+            <button type="submit" class="px-4 py-2 bg-[#033E8C] text-white rounded-lg text-xs font-semibold hover:bg-blue-700">Filter</button>
         </form>
     </div>
 
@@ -38,7 +38,7 @@
                 <tr class="hover:bg-gray-50 transition-colors">
                     <td class="px-4 py-3">
                         <div class="flex items-center gap-2">
-                            <div class="w-7 h-7 bg-blue-50 text-[#1d63ed] rounded-full flex items-center justify-center font-bold text-[10px]">{{ substr($teacher->nama_lengkap, 0, 1) }}</div>
+                            <div class="w-7 h-7 bg-blue-50 text-[#033E8C] rounded-full flex items-center justify-center font-bold text-[10px]">{{ substr($teacher->nama_lengkap, 0, 1) }}</div>
                             <div>
                                 <p class="font-medium text-slate-800">{{ $teacher->nama_lengkap }}</p>
                                 <p class="text-[10px] text-gray-400">{{ $teacher->jabatan ?? 'Guru Mapel' }}</p>

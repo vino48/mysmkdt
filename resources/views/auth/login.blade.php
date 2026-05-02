@@ -16,7 +16,7 @@
     <div class="w-full max-w-md">
         <!-- Logo -->
         <div class="text-center mb-8">
-            <div class="inline-flex items-center justify-center w-14 h-14 bg-[#1d63ed] rounded-xl mb-4 shadow-lg">
+            <div class="inline-flex items-center justify-center w-14 h-14 bg-[#033E8C] rounded-xl mb-4 shadow-lg">
                 <span class="material-symbols-outlined text-white !text-3xl">grid_view</span>
             </div>
             <h1 class="text-xl font-bold text-slate-800 tracking-tight">My SMK DATA</h1>
@@ -44,7 +44,7 @@
                     <div class="relative">
                         <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 !text-lg">mail</span>
                         <input type="email" name="email" value="{{ old('email') }}" required autofocus
-                            class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed] transition-all"
+                            class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C] transition-all"
                             placeholder="nama@smkdaruttaqwa.sch.id">
                     </div>
                 </div>
@@ -54,19 +54,19 @@
                     <div class="relative">
                         <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 !text-lg">lock</span>
                         <input type="password" name="password" required
-                            class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed] transition-all"
+                            class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C] transition-all"
                             placeholder="••••••••">
                     </div>
                 </div>
 
                 <div class="flex items-center justify-between mb-6">
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" name="remember" class="w-3.5 h-3.5 rounded border-gray-300 text-[#1d63ed] focus:ring-[#1d63ed]">
+                        <input type="checkbox" name="remember" class="w-3.5 h-3.5 rounded border-gray-300 text-[#033E8C] focus:ring-[#033E8C]">
                         <span class="text-xs text-gray-500">Ingat saya</span>
                     </label>
                 </div>
 
-                <button type="submit" class="w-full py-2.5 bg-[#1d63ed] text-white rounded-lg font-bold text-sm hover:bg-blue-700 transition-colors shadow-sm">
+                <button type="submit" class="w-full py-2.5 bg-[#033E8C] text-white rounded-lg font-bold text-sm hover:bg-blue-700 transition-colors shadow-sm">
                     Masuk
                 </button>
             </form>

@@ -9,10 +9,10 @@
         </div>
         <div class="flex gap-2">
             <form method="GET" class="flex gap-2">
-                <input type="date" name="tanggal" value="{{ $tanggal }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]">
+                <input type="date" name="tanggal" value="{{ $tanggal }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
                 <button type="submit" class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-xs font-semibold hover:bg-gray-200 transition-colors">Lihat</button>
             </form>
-            <a href="{{ route('attendance.report') }}" class="px-4 py-2 bg-[#1d63ed] text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors flex items-center gap-1">
+            <a href="{{ route('attendance.report') }}" class="px-4 py-2 bg-[#033E8C] text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors flex items-center gap-1">
                 <span class="material-symbols-outlined !text-sm">assessment</span> Rekap Bulanan
             </a>
         </div>
@@ -88,7 +88,7 @@
                 <tr class="hover:bg-gray-50 transition-colors">
                     <td class="px-4 py-3">
                         <div class="flex items-center gap-2">
-                            <div class="w-7 h-7 bg-blue-50 text-[#1d63ed] rounded-full flex items-center justify-center font-bold text-[10px]">{{ substr($att->user->nama_lengkap, 0, 1) }}</div>
+                            <div class="w-7 h-7 bg-blue-50 text-[#033E8C] rounded-full flex items-center justify-center font-bold text-[10px]">{{ substr($att->user->nama_lengkap, 0, 1) }}</div>
                             <span class="font-medium text-slate-800">{{ $att->user->nama_lengkap }}</span>
                         </div>
                     </td>

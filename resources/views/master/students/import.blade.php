@@ -3,7 +3,7 @@
 @section('content')
 <div class="max-w-2xl mx-auto">
     <div class="mb-6">
-        <a href="{{ route('students.index') }}" class="text-xs text-gray-400 hover:text-[#1d63ed] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali</a>
+        <a href="{{ route('students.index') }}" class="text-xs text-gray-400 hover:text-[#033E8C] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali</a>
         <h1 class="text-xl font-bold text-slate-800 mt-2">Import Data Siswa</h1>
         <p class="text-gray-400 text-xs mt-1">Upload file Excel untuk menambahkan data siswa secara massal.</p>
     </div>
@@ -17,20 +17,20 @@
             @csrf
             <div class="mb-6">
                 <label class="block text-xs font-semibold text-gray-600 mb-2">File Excel (.xlsx, .xls, .csv)</label>
-                <div class="border-2 border-dashed border-gray-200 rounded-xl p-8 text-center hover:border-[#1d63ed] transition-colors">
+                <div class="border-2 border-dashed border-gray-200 rounded-xl p-8 text-center hover:border-[#033E8C] transition-colors">
                     <span class="material-symbols-outlined text-gray-300 !text-4xl mb-2">upload_file</span>
                     <p class="text-xs text-gray-500 mb-3">Pilih file Excel</p>
-                    <input type="file" name="file" accept=".xlsx,.xls,.csv" required class="text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#1d63ed] file:text-white hover:file:bg-blue-700 file:cursor-pointer">
+                    <input type="file" name="file" accept=".xlsx,.xls,.csv" required class="text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#033E8C] file:text-white hover:file:bg-blue-700 file:cursor-pointer">
                 </div>
                 @error('file')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
             </div>
-            <button type="submit" class="w-full py-2.5 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">Import Siswa</button>
+            <button type="submit" class="w-full py-2.5 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">Import Siswa</button>
         </form>
     </div>
 
     <div class="bg-gray-50 border border-gray-200 rounded-xl p-6">
         <h3 class="font-bold text-sm text-slate-800 mb-3 flex items-center gap-2">
-            <span class="material-symbols-outlined !text-lg text-[#1d63ed]">info</span> Format Excel
+            <span class="material-symbols-outlined !text-lg text-[#033E8C]">info</span> Format Excel
         </h3>
         <div class="overflow-x-auto">
             <table class="w-full text-[10px] border border-gray-200 rounded">

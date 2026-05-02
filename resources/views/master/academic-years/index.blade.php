@@ -3,7 +3,7 @@
 @section('content')
 <x-data-table title="Tahun Ajaran" subtitle="Kelola periode akademik">
     <x-slot:actions>
-        <a href="{{ route('academic-years.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+        <a href="{{ route('academic-years.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
             <span class="material-symbols-outlined !text-base">add</span> Tambah
         </a>
     </x-slot:actions>

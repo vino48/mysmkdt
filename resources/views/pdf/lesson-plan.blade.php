@@ -5,15 +5,15 @@
     <title>Modul Ajar — {{ $lessonPlan->judul_modul }}</title>
     <style>
         body { font-family: 'DejaVu Sans', sans-serif; font-size: 10px; color: #333; line-height: 1.6; }
-        .header { text-align: center; margin-bottom: 20px; border-bottom: 3px double #1d63ed; padding-bottom: 10px; }
-        .header h1 { font-size: 14px; margin: 0; color: #1d63ed; }
+        .header { text-align: center; margin-bottom: 20px; border-bottom: 3px double #033E8C; padding-bottom: 10px; }
+        .header h1 { font-size: 14px; margin: 0; color: #033E8C; }
         .header h2 { font-size: 12px; margin: 5px 0 0; }
         .header p { margin: 2px 0; color: #666; font-size: 9px; }
         .info-table { width: 100%; border: none; margin-bottom: 15px; }
         .info-table td { border: none; padding: 3px 8px; font-size: 10px; vertical-align: top; }
         .info-table .label { font-weight: bold; width: 160px; background: #f8f9fa; }
         .section { margin-bottom: 12px; }
-        .section h3 { font-size: 11px; font-weight: bold; color: #1d63ed; margin: 0 0 5px; padding: 4px 8px; background: #f0f4ff; border-left: 3px solid #1d63ed; }
+        .section h3 { font-size: 11px; font-weight: bold; color: #033E8C; margin: 0 0 5px; padding: 4px 8px; background: #f0f4ff; border-left: 3px solid #033E8C; }
         .section .content { padding: 5px 8px; font-size: 10px; }
         .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 9px; font-weight: bold; }
         .badge-draft { background: #fef3c7; color: #92400e; }

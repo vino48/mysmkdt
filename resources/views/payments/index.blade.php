@@ -51,7 +51,7 @@
             @csrf
             <div>
                 <label class="block text-[10px] font-semibold text-blue-600 mb-1">Jenis Pembayaran</label>
-                <select name="payment_type_id" required class="px-3 py-1.5 border border-blue-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
+                <select name="payment_type_id" required class="px-3 py-1.5 border border-blue-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C]">
                     @foreach($paymentTypes as $type)
                     <option value="{{ $type->id }}">{{ $type->nama }} (Rp {{ number_format($type->nominal, 0, ',', '.') }})</option>
                     @endforeach
@@ -59,18 +59,18 @@
             </div>
             <div>
                 <label class="block text-[10px] font-semibold text-blue-600 mb-1">Bulan</label>
-                <input type="month" name="bulan" value="{{ $bulan }}" class="px-3 py-1.5 border border-blue-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
+                <input type="month" name="bulan" value="{{ $bulan }}" class="px-3 py-1.5 border border-blue-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C]">
             </div>
             <div>
                 <label class="block text-[10px] font-semibold text-blue-600 mb-1">Kelas (opsional)</label>
-                <select name="class_id" class="px-3 py-1.5 border border-blue-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
+                <select name="class_id" class="px-3 py-1.5 border border-blue-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C]">
                     <option value="">Semua Kelas</option>
                     @foreach($classes as $class)
                     <option value="{{ $class->id }}">{{ $class->nama_kelas }}</option>
                     @endforeach
                 </select>
             </div>
-            <button type="submit" class="px-4 py-1.5 bg-[#1d63ed] text-white rounded-lg text-xs font-bold hover:bg-blue-700 transition-colors">Generate Tagihan</button>
+            <button type="submit" class="px-4 py-1.5 bg-[#033E8C] text-white rounded-lg text-xs font-bold hover:bg-blue-700 transition-colors">Generate Tagihan</button>
         </form>
     </div>
 

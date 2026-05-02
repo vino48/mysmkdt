@@ -8,8 +8,8 @@
             <p class="text-gray-400 text-xs mt-1">{{ $hari }}, {{ \Carbon\Carbon::parse($tanggal)->translatedFormat('d F Y') }}</p>
         </div>
         <form method="GET" class="flex gap-2">
-            <input type="date" name="tanggal" value="{{ $tanggal }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
-            <button type="submit" class="px-4 py-2 bg-[#1d63ed] text-white rounded-lg text-xs font-semibold hover:bg-blue-700">Lihat</button>
+            <input type="date" name="tanggal" value="{{ $tanggal }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C]">
+            <button type="submit" class="px-4 py-2 bg-[#033E8C] text-white rounded-lg text-xs font-semibold hover:bg-blue-700">Lihat</button>
         </form>
     </div>
 
@@ -107,13 +107,13 @@
                     @csrf
                     <input type="hidden" name="schedule_id" value="{{ $schedule->id }}">
                     <input type="hidden" name="tanggal" value="{{ $tanggal }}">
-                    <select name="status" class="px-2 py-1 border border-gray-200 rounded text-[10px] focus:outline-none focus:border-[#1d63ed]">
+                    <select name="status" class="px-2 py-1 border border-gray-200 rounded text-[10px] focus:outline-none focus:border-[#033E8C]">
                         <option value="hadir">Hadir</option>
                         <option value="izin">Izin</option>
                         <option value="sakit">Sakit</option>
                         <option value="kosong">Kosong/Tidak Hadir</option>
                     </select>
-                    <input type="text" name="keterangan" placeholder="Keterangan..." class="px-2 py-1 border border-gray-200 rounded text-[10px] focus:outline-none focus:border-[#1d63ed] flex-1">
+                    <input type="text" name="keterangan" placeholder="Keterangan..." class="px-2 py-1 border border-gray-200 rounded text-[10px] focus:outline-none focus:border-[#033E8C] flex-1">
                     <button class="px-3 py-1 bg-gray-100 text-gray-600 rounded text-[10px] font-bold hover:bg-gray-200">Set</button>
                 </form>
             </div>

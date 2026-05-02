@@ -8,25 +8,25 @@
             <span class="material-symbols-outlined !text-base">download</span> Excel
         </a>
         @endif
-        <a href="{{ route('scores.create', request()->only('class_id', 'subject_id')) }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+        <a href="{{ route('scores.create', request()->only('class_id', 'subject_id')) }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
             <span class="material-symbols-outlined !text-base">add</span> Input Nilai
         </a>
     </x-slot:actions>
 
     <form method="GET" class="flex flex-wrap gap-3 mb-6">
-        <select name="class_id" required class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]">
+        <select name="class_id" required class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
             <option value="">Pilih Kelas</option>
             @foreach($classes as $class)
             <option value="{{ $class->id }}" {{ request('class_id') == $class->id ? 'selected' : '' }}>{{ $class->nama_kelas }}</option>
             @endforeach
         </select>
-        <select name="subject_id" required class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]">
+        <select name="subject_id" required class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
             <option value="">Pilih Mapel</option>
             @foreach($subjects as $subject)
             <option value="{{ $subject->id }}" {{ request('subject_id') == $subject->id ? 'selected' : '' }}>{{ $subject->nama_mapel }}</option>
             @endforeach
         </select>
-        <button type="submit" class="px-4 py-2 bg-[#1d63ed] text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors">Tampilkan</button>
+        <button type="submit" class="px-4 py-2 bg-[#033E8C] text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors">Tampilkan</button>
     </form>
 
     @if($selectedClass && $selectedSubject)

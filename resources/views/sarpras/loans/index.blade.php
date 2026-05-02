@@ -3,7 +3,7 @@
 @section('content')
 <x-data-table title="Peminjaman Aset" subtitle="Kelola peminjaman ruang, alat, dan barang">
     <x-slot:actions>
-        <a href="{{ route('asset-loans.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700">
+        <a href="{{ route('asset-loans.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700">
             <span class="material-symbols-outlined !text-base">add</span> Pinjam Aset
         </a>
     </x-slot:actions>
@@ -25,7 +25,7 @@
 
     <form method="GET" class="flex flex-wrap gap-3 mb-4">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari aset/peminjam..."
-            class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed] w-full sm:w-auto">
+            class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C] w-full sm:w-auto">
         <select name="status" class="px-3 py-2 border border-gray-200 rounded-lg text-xs">
             <option value="">Semua Status</option>
             <option value="dipinjam" {{ request('status') == 'dipinjam' ? 'selected' : '' }}>Dipinjam</option>

@@ -3,14 +3,14 @@
 @section('content')
 <x-data-table title="SDM & Pengajar" subtitle="Kelola data guru dan tenaga kependidikan">
     <x-slot:actions>
-        <a href="{{ route('teachers.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+        <a href="{{ route('teachers.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
             <span class="material-symbols-outlined !text-base">add</span> Tambah Guru
         </a>
     </x-slot:actions>
 
     <form method="GET" class="flex flex-wrap gap-3 mb-4">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama/NIP/email..."
-            class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed] w-full sm:w-auto">
+            class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C] w-full sm:w-auto">
         <button type="submit" class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-xs font-semibold hover:bg-gray-200 transition-colors">Cari</button>
     </form>
 
@@ -30,7 +30,7 @@
                 <tr class="hover:bg-gray-50 transition-colors">
                     <td class="px-4 py-3">
                         <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 bg-blue-50 text-[#1d63ed] rounded-full flex items-center justify-center font-bold text-xs">
+                            <div class="w-8 h-8 bg-blue-50 text-[#033E8C] rounded-full flex items-center justify-center font-bold text-xs">
                                 {{ substr($teacher->nama_lengkap, 0, 1) }}
                             </div>
                             <div>

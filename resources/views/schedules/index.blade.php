@@ -9,7 +9,7 @@
         @if($selectedClassId)
         <x-print-preview :url="route('pdf.schedule', ['class_id' => $selectedClassId])" buttonText="PDF" />
         @endif
-        <a href="{{ route('schedules.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+        <a href="{{ route('schedules.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
             <span class="material-symbols-outlined !text-base">add</span> Tambah Jadwal
         </a>
     </x-slot:actions>
@@ -20,7 +20,7 @@
             @foreach($classes as $class)
             <a href="{{ route('schedules.index', ['class_id' => $class->id]) }}"
                 class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors
-                {{ $selectedClassId == $class->id ? 'bg-[#1d63ed] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
+                {{ $selectedClassId == $class->id ? 'bg-[#033E8C] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
                 {{ $class->nama_kelas }}
             </a>
             @endforeach
@@ -59,7 +59,7 @@
                         @endif
                     </td>
                     <td class="px-4 py-2.5 text-center">
-                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-50 text-[#1d63ed] font-bold text-[10px]">{{ $schedule->jam_ke }}</span>
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-50 text-[#033E8C] font-bold text-[10px]">{{ $schedule->jam_ke }}</span>
                     </td>
                     <td class="px-4 py-2.5 text-gray-500 hidden sm:table-cell font-mono">{{ substr($schedule->jam_mulai, 0, 5) }}-{{ substr($schedule->jam_selesai, 0, 5) }}</td>
                     <td class="px-4 py-2.5 font-medium text-slate-800">{{ $schedule->subject->nama_mapel ?? '-' }}</td>

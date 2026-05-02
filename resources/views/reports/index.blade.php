@@ -35,7 +35,7 @@
         <!-- Absensi Pegawai -->
         <div class="bg-white border border-gray-200 rounded-xl p-5">
             <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                <span class="material-symbols-outlined !text-sm text-[#1d63ed]">fingerprint</span> Absensi Pegawai ({{ $bulanIni->translatedFormat('F') }})
+                <span class="material-symbols-outlined !text-sm text-[#033E8C]">fingerprint</span> Absensi Pegawai ({{ $bulanIni->translatedFormat('F') }})
             </h3>
             <div class="grid grid-cols-4 gap-3">
                 @foreach(['hadir' => ['Hadir', 'green'], 'terlambat' => ['Terlambat', 'amber'], 'izin' => ['Izin', 'blue'], 'alpha' => ['Alpha', 'red']] as $key => [$label, $color])
@@ -50,7 +50,7 @@
         <!-- Absensi Siswa -->
         <div class="bg-white border border-gray-200 rounded-xl p-5">
             <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                <span class="material-symbols-outlined !text-sm text-[#1d63ed]">fact_check</span> Absensi Siswa ({{ $bulanIni->translatedFormat('F') }})
+                <span class="material-symbols-outlined !text-sm text-[#033E8C]">fact_check</span> Absensi Siswa ({{ $bulanIni->translatedFormat('F') }})
             </h3>
             <div class="grid grid-cols-4 gap-3">
                 @foreach(['hadir' => ['Hadir', 'green'], 'izin' => ['Izin', 'blue'], 'sakit' => ['Sakit', 'purple'], 'alpha' => ['Alpha', 'red']] as $key => [$label, $color])
@@ -92,7 +92,7 @@
                     <span class="text-xs font-medium text-slate-800">{{ $jurusan }}</span>
                     <div class="flex items-center gap-2">
                         <div class="w-24 h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                            <div class="h-full bg-[#1d63ed] rounded-full" style="width: {{ $stats['total_siswa'] > 0 ? ($count / $stats['total_siswa'] * 100) : 0 }}%"></div>
+                            <div class="h-full bg-[#033E8C] rounded-full" style="width: {{ $stats['total_siswa'] > 0 ? ($count / $stats['total_siswa'] * 100) : 0 }}%"></div>
                         </div>
                         <span class="text-xs font-bold text-slate-800 w-6 text-right">{{ $count }}</span>
                     </div>

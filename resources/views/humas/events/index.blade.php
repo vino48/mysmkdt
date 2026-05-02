@@ -3,7 +3,7 @@
 @section('content')
 <x-data-table title="Event & Kegiatan" subtitle="Kelola event, kegiatan, dan dokumentasi sekolah">
     <x-slot:actions>
-        <a href="{{ route('events.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700">
+        <a href="{{ route('events.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700">
             <span class="material-symbols-outlined !text-base">add</span> Tambah Event
         </a>
     </x-slot:actions>
@@ -28,7 +28,7 @@
     </div>
 
     <form method="GET" class="flex flex-wrap gap-3 mb-4">
-        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari event..." class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed] w-full sm:w-auto">
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari event..." class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#033E8C] w-full sm:w-auto">
         <select name="kategori" class="px-3 py-2 border border-gray-200 rounded-lg text-xs">
             <option value="">Semua Kategori</option>
             @foreach(['akademik','kesiswaan','keagamaan','olahraga','seni','lainnya'] as $k)
@@ -46,7 +46,7 @@
 
     <div class="space-y-3">
         @forelse($events as $event)
-        <div class="bg-white border border-gray-200 rounded-xl p-4 hover:border-[#1d63ed] transition-colors">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 hover:border-[#033E8C] transition-colors">
             <div class="flex items-start justify-between">
                 <div class="flex items-center gap-3">
                     @php $katColors = ['akademik'=>'bg-blue-50 text-blue-600','kesiswaan'=>'bg-green-50 text-green-600','keagamaan'=>'bg-purple-50 text-purple-600','olahraga'=>'bg-amber-50 text-amber-600','seni'=>'bg-pink-50 text-pink-600','lainnya'=>'bg-gray-100 text-gray-500']; @endphp

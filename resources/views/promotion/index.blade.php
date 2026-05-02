@@ -40,13 +40,13 @@
                 <tr class="hover:bg-gray-50 transition-colors">
                     <td class="px-4 py-3 font-medium text-slate-800">{{ $class->nama_kelas }}</td>
                     <td class="px-4 py-3 text-center">
-                        <span class="inline-flex px-2 py-0.5 rounded bg-blue-50 text-[#1d63ed] font-bold text-[10px]">
+                        <span class="inline-flex px-2 py-0.5 rounded bg-blue-50 text-[#033E8C] font-bold text-[10px]">
                             {{ ['10' => 'X', '11' => 'XI', '12' => 'XII'][$class->tingkat] ?? $class->tingkat }}
                         </span>
                     </td>
                     <td class="px-4 py-3 text-center font-bold text-slate-800">{{ $class->students_count }}</td>
                     <td class="px-4 py-3 text-right">
-                        <a href="{{ route('promotion.show', ['class_id' => $class->id]) }}" class="inline-flex items-center gap-1 px-3 py-1 bg-[#1d63ed] text-white rounded-lg text-[10px] font-bold hover:bg-blue-700 transition-colors">
+                        <a href="{{ route('promotion.show', ['class_id' => $class->id]) }}" class="inline-flex items-center gap-1 px-3 py-1 bg-[#033E8C] text-white rounded-lg text-[10px] font-bold hover:bg-blue-700 transition-colors">
                             {{ $class->tingkat == 12 ? 'Proses Kelulusan' : 'Proses Kenaikan' }}
                             <span class="material-symbols-outlined !text-xs">arrow_forward</span>
                         </a>

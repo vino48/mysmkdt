@@ -5,14 +5,14 @@
     <title>Jadwal Mengajar {{ $teacher->nama_lengkap }}</title>
     <style>
         body { font-family: 'DejaVu Sans', sans-serif; font-size: 10px; color: #333; }
-        .header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #1d63ed; padding-bottom: 10px; }
-        .header h1 { font-size: 16px; margin: 0; color: #1d63ed; }
+        .header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #033E8C; padding-bottom: 10px; }
+        .header h1 { font-size: 16px; margin: 0; color: #033E8C; }
         .header p { margin: 2px 0; color: #666; font-size: 9px; }
         .info { margin-bottom: 15px; }
         .info p { margin: 2px 0; font-size: 10px; }
         table { width: 100%; border-collapse: collapse; }
         th, td { border: 1px solid #ddd; padding: 5px 8px; }
-        th { background: #1d63ed; color: white; font-size: 9px; text-transform: uppercase; text-align: center; }
+        th { background: #033E8C; color: white; font-size: 9px; text-transform: uppercase; text-align: center; }
         td { font-size: 9px; }
         .day-header { background: #f0f4ff; font-weight: bold; }
         .footer { margin-top: 20px; font-size: 8px; color: #999; text-align: right; }

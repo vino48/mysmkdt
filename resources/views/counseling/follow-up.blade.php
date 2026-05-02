@@ -26,7 +26,7 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase {{ $case->status == 'open' ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-600' }}">{{ str_replace('_', ' ', $case->status) }}</span>
-                    <a href="{{ route('counseling.edit', $case) }}" class="px-2 py-1 bg-[#1d63ed] text-white rounded text-[10px] font-bold hover:bg-blue-700">Update</a>
+                    <a href="{{ route('counseling.edit', $case) }}" class="px-2 py-1 bg-[#033E8C] text-white rounded text-[10px] font-bold hover:bg-blue-700">Update</a>
                 </div>
             </div>
             <div class="mt-2 ml-12">

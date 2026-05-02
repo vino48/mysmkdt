@@ -9,7 +9,7 @@
         </div>
         <form method="GET" class="flex gap-2">
             <input type="month" name="bulan" value="{{ $bulan }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs">
-            <button type="submit" class="px-4 py-2 bg-[#1d63ed] text-white rounded-lg text-xs font-semibold hover:bg-blue-700">Tampilkan</button>
+            <button type="submit" class="px-4 py-2 bg-[#033E8C] text-white rounded-lg text-xs font-semibold hover:bg-blue-700">Tampilkan</button>
             <a href="{{ route('counseling.follow-up') }}" class="px-4 py-2 border border-amber-200 text-amber-600 rounded-lg text-xs font-semibold hover:bg-amber-50">Follow-Up</a>
         </form>
     </div>
@@ -42,7 +42,7 @@
                 @foreach(['pribadi' => 'Pribadi', 'sosial' => 'Sosial', 'belajar' => 'Belajar', 'karir' => 'Karir'] as $key => $label)
                 <div class="flex items-center justify-between">
                     <span class="text-xs text-slate-800">{{ $label }}</span>
-                    <span class="text-xs font-bold text-[#1d63ed]">{{ $byJenis[$key] ?? 0 }}</span>
+                    <span class="text-xs font-bold text-[#033E8C]">{{ $byJenis[$key] ?? 0 }}</span>
                 </div>
                 @endforeach
             </div>

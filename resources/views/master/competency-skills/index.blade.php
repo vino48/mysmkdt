@@ -3,7 +3,7 @@
 @section('content')
 <x-data-table title="Kompetensi Keahlian" subtitle="Kelola data kompetensi keahlian SMK">
     <x-slot:actions>
-        <a href="{{ route('competency-skills.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+        <a href="{{ route('competency-skills.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
             <span class="material-symbols-outlined !text-base">add</span> Tambah
         </a>
     </x-slot:actions>
@@ -23,7 +23,7 @@
                 @forelse($skills as $skill)
                 <tr class="hover:bg-gray-50 transition-colors">
                     <td class="px-4 py-3">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded bg-blue-50 text-[#1d63ed] font-bold text-[10px]">{{ $skill->kode_kompetensi }}</span>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded bg-blue-50 text-[#033E8C] font-bold text-[10px]">{{ $skill->kode_kompetensi }}</span>
                     </td>
                     <td class="px-4 py-3 font-medium text-slate-800">{{ $skill->nama_kompetensi }}</td>
                     <td class="px-4 py-3 text-gray-500 hidden md:table-cell">{{ $skill->bidang_keahlian ?? '-' }}</td>

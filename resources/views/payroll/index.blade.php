@@ -50,7 +50,7 @@
         <form method="POST" action="{{ route('payroll.generate') }}" class="flex gap-2">
             @csrf
             <input type="hidden" name="periode" value="{{ $periode }}">
-            <button type="submit" class="px-4 py-2 bg-[#1d63ed] text-white rounded-lg text-xs font-semibold hover:bg-blue-700" onclick="return confirm('Generate slip gaji untuk semua pegawai?')">Generate Slip Gaji</button>
+            <button type="submit" class="px-4 py-2 bg-[#033E8C] text-white rounded-lg text-xs font-semibold hover:bg-blue-700" onclick="return confirm('Generate slip gaji untuk semua pegawai?')">Generate Slip Gaji</button>
         </form>
         @if($summary['draft'] > 0)
         <form method="POST" action="{{ route('payroll.approve') }}">

@@ -5,8 +5,8 @@
     <title>Rapor Kelas</title>
     <style>
         body { font-family: 'DejaVu Sans', sans-serif; font-size: 10px; color: #333; }
-        .header { text-align: center; margin-bottom: 15px; border-bottom: 3px double #1d63ed; padding-bottom: 10px; }
-        .header h1 { font-size: 14px; margin: 0; color: #1d63ed; }
+        .header { text-align: center; margin-bottom: 15px; border-bottom: 3px double #033E8C; padding-bottom: 10px; }
+        .header h1 { font-size: 14px; margin: 0; color: #033E8C; }
         .header h2 { font-size: 12px; margin: 5px 0 0; }
         .header p { margin: 2px 0; color: #666; font-size: 9px; }
         .student-info { margin-bottom: 15px; }

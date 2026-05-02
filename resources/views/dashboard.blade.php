@@ -30,32 +30,32 @@
 <!-- Stats Cards -->
 <div class="max-w-6xl mx-auto mb-10">
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#1d63ed] transition-colors">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#033E8C] transition-colors">
             <span class="material-symbols-outlined text-blue-500 !text-2xl">group</span>
             <p class="text-2xl font-bold text-slate-800 mt-1">{{ $stats['total_siswa'] }}</p>
             <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Siswa Aktif</p>
         </div>
-        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#1d63ed] transition-colors">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#033E8C] transition-colors">
             <span class="material-symbols-outlined text-cyan-500 !text-2xl">school</span>
             <p class="text-2xl font-bold text-slate-800 mt-1">{{ $stats['total_guru'] }}</p>
             <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Guru/Pegawai</p>
         </div>
-        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#1d63ed] transition-colors">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#033E8C] transition-colors">
             <span class="material-symbols-outlined text-green-500 !text-2xl">meeting_room</span>
             <p class="text-2xl font-bold text-slate-800 mt-1">{{ $stats['total_kelas'] }}</p>
             <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Kelas</p>
         </div>
-        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#1d63ed] transition-colors">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#033E8C] transition-colors">
             <span class="material-symbols-outlined text-amber-500 !text-2xl">menu_book</span>
             <p class="text-2xl font-bold text-slate-800 mt-1">{{ $stats['total_mapel'] }}</p>
             <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Mata Pelajaran</p>
         </div>
-        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#1d63ed] transition-colors">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#033E8C] transition-colors">
             <span class="material-symbols-outlined text-purple-500 !text-2xl">calendar_month</span>
             <p class="text-2xl font-bold text-slate-800 mt-1">{{ $stats['total_jadwal'] }}</p>
             <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Jadwal</p>
         </div>
-        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#1d63ed] transition-colors">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-center hover:border-[#033E8C] transition-colors">
             <span class="material-symbols-outlined text-green-600 !text-2xl">fingerprint</span>
             <p class="text-2xl font-bold text-slate-800 mt-1">{{ $stats['hadir_hari_ini'] }}</p>
             <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wider">Hadir Hari Ini</p>
@@ -141,11 +141,11 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="max-w-6xl mx-auto mb-8">
     <div class="flex justify-between items-center mb-3">
         <h2 class="font-bold text-slate-700 uppercase tracking-wider text-xs">Pengumuman Terbaru</h2>
-        <a href="{{ route('announcements.index') }}" class="text-[#1d63ed] text-xs hover:underline">Lihat Semua →</a>
+        <a href="{{ route('announcements.index') }}" class="text-[#033E8C] text-xs hover:underline">Lihat Semua →</a>
     </div>
     <div class="space-y-2">
         @foreach($announcements as $ann)
-        <div class="bg-white border border-gray-200 rounded-xl p-4 flex items-start gap-3 hover:border-[#1d63ed] transition-colors">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 flex items-start gap-3 hover:border-[#033E8C] transition-colors">
             @php $colors = ['umum' => 'blue', 'akademik' => 'green', 'keuangan' => 'amber', 'kegiatan' => 'purple']; $c = $colors[$ann->kategori] ?? 'gray'; @endphp
             <div class="w-8 h-8 bg-{{ $c }}-50 text-{{ $c }}-600 rounded-lg flex items-center justify-center shrink-0">
                 <span class="material-symbols-outlined !text-base">{{ $ann->prioritas == 'urgent' ? 'priority_high' : 'campaign' }}</span>
@@ -171,13 +171,13 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="max-w-6xl mx-auto mb-8">
     <div class="flex justify-between items-center mb-3">
         <h2 class="font-bold text-slate-700 uppercase tracking-wider text-xs">Jadwal Hari Ini — {{ now()->locale('id')->isoFormat('dddd, D MMMM Y') }}</h2>
-        <a href="{{ route('my-schedule.index') }}" class="text-[#1d63ed] text-xs hover:underline">Lihat Semua →</a>
+        <a href="{{ route('my-schedule.index') }}" class="text-[#033E8C] text-xs hover:underline">Lihat Semua →</a>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         @foreach($todaySchedules as $sch)
-        <div class="bg-white border border-gray-200 rounded-xl p-4 hover:border-[#1d63ed] transition-all group">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 hover:border-[#033E8C] transition-all group">
             <div class="flex items-center justify-between mb-2">
-                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-50 text-[#1d63ed] font-bold text-xs">{{ $sch->jam_ke }}</span>
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-50 text-[#033E8C] font-bold text-xs">{{ $sch->jam_ke }}</span>
                 <span class="text-[10px] text-gray-400 font-mono">{{ substr($sch->jam_mulai, 0, 5) }}-{{ substr($sch->jam_selesai, 0, 5) }}</span>
             </div>
             <p class="font-bold text-sm text-slate-800">{{ $sch->subject->nama_mapel ?? '-' }}</p>
@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="max-w-6xl mx-auto" id="productGridContainer">
     <div class="flex justify-between items-center mb-6">
         <h2 class="font-bold text-slate-700 uppercase tracking-wider text-xs">Modul Sistem</h2>
-        <a href="{{ route('reports.index') }}" class="text-[#1d63ed] text-xs hover:underline flex items-center gap-1">
+        <a href="{{ route('reports.index') }}" class="text-[#033E8C] text-xs hover:underline flex items-center gap-1">
             Laporan <span class="material-symbols-outlined text-xs">open_in_new</span>
         </a>
     </div>
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 Pusat data siswa terintegrasi. Kelola biodata, mutasi, hingga rekam jejak kedisiplinan secara real-time.
             </p>
             <div class="mt-auto">
-                <a href="{{ route('students.index') }}" class="block w-full py-2 bg-[#1d63ed] text-white rounded font-bold text-xs hover:bg-blue-700 transition-colors text-center">Launch Module</a>
+                <a href="{{ route('students.index') }}" class="block w-full py-2 bg-[#033E8C] text-white rounded font-bold text-xs hover:bg-blue-700 transition-colors text-center">Launch Module</a>
             </div>
         </div>
 
@@ -227,8 +227,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 Jadwal pelajaran & absensi kepegawaian. Check-in/out dengan GPS tracking terintegrasi payroll.
             </p>
             <div class="mt-auto flex items-center gap-3">
-                <a href="{{ route('schedules.index') }}" class="text-[#1d63ed] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Jadwal <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
-                <a href="{{ route('attendance.index') }}" class="text-[#1d63ed] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Absensi <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+                <a href="{{ route('schedules.index') }}" class="text-[#033E8C] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Jadwal <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+                <a href="{{ route('attendance.index') }}" class="text-[#033E8C] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Absensi <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
             </div>
         </div>
 
@@ -242,7 +242,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 Sistem penilaian digital. Input nilai harian, UTS, UAS dan generate rapor otomatis.
             </p>
             <div class="mt-auto">
-                <a href="{{ route('scores.index') }}" class="text-[#1d63ed] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Kelola Nilai <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+                <a href="{{ route('scores.index') }}" class="text-[#033E8C] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Kelola Nilai <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
             </div>
         </div>
 
@@ -256,7 +256,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 Jurnal mengajar harian. Catat materi, kegiatan pembelajaran, dan siswa tidak hadir.
             </p>
             <div class="mt-auto">
-                <a href="{{ route('journals.index') }}" class="text-[#1d63ed] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Buka Jurnal <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+                <a href="{{ route('journals.index') }}" class="text-[#033E8C] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Buka Jurnal <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
             </div>
         </div>
 
@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 Bimbingan konseling digital. Rekam permasalahan, solusi, dan tindak lanjut siswa.
             </p>
             <div class="mt-auto">
-                <a href="{{ route('counseling.index') }}" class="text-[#1d63ed] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Buka BK <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+                <a href="{{ route('counseling.index') }}" class="text-[#033E8C] font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">Buka BK <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
             </div>
         </div>
 
@@ -284,9 +284,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 Kelola data inti: guru, kelas, kompetensi keahlian, dan mata pelajaran.
             </p>
             <div class="mt-auto flex items-center gap-3 flex-wrap">
-                <a href="{{ route('teachers.index') }}" class="text-[#1d63ed] font-bold text-xs hover:underline">Guru</a>
-                <a href="{{ route('classes.index') }}" class="text-[#1d63ed] font-bold text-xs hover:underline">Kelas</a>
-                <a href="{{ route('subjects.index') }}" class="text-[#1d63ed] font-bold text-xs hover:underline">Mapel</a>
+                <a href="{{ route('teachers.index') }}" class="text-[#033E8C] font-bold text-xs hover:underline">Guru</a>
+                <a href="{{ route('classes.index') }}" class="text-[#033E8C] font-bold text-xs hover:underline">Kelas</a>
+                <a href="{{ route('subjects.index') }}" class="text-[#033E8C] font-bold text-xs hover:underline">Mapel</a>
             </div>
         </div>
 

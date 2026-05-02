@@ -3,13 +3,13 @@
 @section('content')
 <div class="max-w-4xl mx-auto">
     <div class="mb-6">
-        <a href="{{ route('students.index') }}" class="text-xs text-gray-400 hover:text-[#1d63ed] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali</a>
+        <a href="{{ route('students.index') }}" class="text-xs text-gray-400 hover:text-[#033E8C] flex items-center gap-1"><span class="material-symbols-outlined !text-sm">arrow_back</span> Kembali</a>
     </div>
 
     <!-- Profile Header -->
     <div class="bg-white border border-gray-200 rounded-xl p-6 mb-6">
         <div class="flex items-start gap-4">
-            <div class="w-16 h-16 bg-blue-50 text-[#1d63ed] rounded-xl flex items-center justify-center font-bold text-2xl">
+            <div class="w-16 h-16 bg-blue-50 text-[#033E8C] rounded-xl flex items-center justify-center font-bold text-2xl">
                 {{ substr($student->nama_lengkap, 0, 1) }}
             </div>
             <div class="flex-1">
@@ -26,7 +26,7 @@
                         <a href="{{ route('students.edit', $student) }}" class="inline-flex items-center gap-1 px-3 py-1 border border-gray-200 rounded-lg text-xs font-semibold text-gray-600 hover:bg-gray-50">
                             <span class="material-symbols-outlined !text-sm">edit</span> Edit
                         </a>
-                        <x-print-preview id="rapor-{{ $student->id }}" title="Cetak Rapor — {{ $student->nama_lengkap }}" :url="route('pdf.student-report', ['student_id' => $student->id])" class="px-3 py-1 bg-[#1d63ed] text-white rounded-lg text-xs font-semibold hover:bg-blue-700 border-0">
+                        <x-print-preview id="rapor-{{ $student->id }}" title="Cetak Rapor — {{ $student->nama_lengkap }}" :url="route('pdf.student-report', ['student_id' => $student->id])" class="px-3 py-1 bg-[#033E8C] text-white rounded-lg text-xs font-semibold hover:bg-blue-700 border-0">
                             <span class="material-symbols-outlined !text-sm">picture_as_pdf</span> Cetak Rapor
                         </x-print-preview>
                     </div>
@@ -82,7 +82,7 @@
                 <p class="text-[10px] text-gray-400 uppercase">Tahun Masuk</p>
             </div>
             <div class="text-center p-3 bg-gray-50 rounded-lg">
-                <p class="text-lg font-bold text-[#1d63ed]">{{ $student->scores->count() }}</p>
+                <p class="text-lg font-bold text-[#033E8C]">{{ $student->scores->count() }}</p>
                 <p class="text-[10px] text-gray-400 uppercase">Nilai Tercatat</p>
             </div>
         </dl>

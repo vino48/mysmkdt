@@ -5,8 +5,8 @@
     <title>Rekap Absensi {{ \Carbon\Carbon::parse($bulan)->translatedFormat('F Y') }}</title>
     <style>
         body { font-family: 'DejaVu Sans', sans-serif; font-size: 10px; color: #333; }
-        .header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #1d63ed; padding-bottom: 10px; }
-        .header h1 { font-size: 16px; margin: 0; color: #1d63ed; }
+        .header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #033E8C; padding-bottom: 10px; }
+        .header h1 { font-size: 16px; margin: 0; color: #033E8C; }
         .header p { margin: 2px 0; color: #666; font-size: 9px; }
         table { width: 100%; border-collapse: collapse; margin-top: 10px; }
         th, td { border: 1px solid #ddd; padding: 5px 8px; text-align: center; }

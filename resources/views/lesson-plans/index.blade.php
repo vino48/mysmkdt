@@ -3,14 +3,14 @@
 @section('content')
 <x-data-table title="Modul Ajar" subtitle="Kurikulum Merdeka — Kelola modul ajar per mata pelajaran">
     <x-slot:actions>
-        <a href="{{ route('lesson-plans.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+        <a href="{{ route('lesson-plans.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
             <span class="material-symbols-outlined !text-base">add</span> Buat Modul Ajar
         </a>
     </x-slot:actions>
 
     <div class="space-y-3">
         @forelse($plans as $plan)
-        <div class="bg-white border border-gray-200 rounded-xl p-4 hover:border-[#1d63ed] transition-colors">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 hover:border-[#033E8C] transition-colors">
             <div class="flex items-start justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center">
