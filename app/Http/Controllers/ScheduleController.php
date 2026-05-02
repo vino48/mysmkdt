@@ -54,8 +54,8 @@ class ScheduleController extends Controller
             'teacher_id' => 'required|exists:users,id',
             'hari' => 'required|in:Sabtu,Ahad,Senin,Selasa,Rabu,Kamis',
             'jam_ke' => 'required|integer|min:1|max:8',
-            'jam_mulai' => 'required',
-            'jam_selesai' => 'required',
+            'jam_mulai' => 'required|date_format:H:i',
+            'jam_selesai' => 'required|date_format:H:i|after:jam_mulai',
         ]);
 
         Schedule::create($validated);
@@ -81,8 +81,8 @@ class ScheduleController extends Controller
             'teacher_id' => 'required|exists:users,id',
             'hari' => 'required|in:Sabtu,Ahad,Senin,Selasa,Rabu,Kamis',
             'jam_ke' => 'required|integer|min:1|max:8',
-            'jam_mulai' => 'required',
-            'jam_selesai' => 'required',
+            'jam_mulai' => 'required|date_format:H:i',
+            'jam_selesai' => 'required|date_format:H:i|after:jam_mulai',
         ]);
 
         $schedule->update($validated);

@@ -21,7 +21,7 @@ return new class extends Migration
             $table->text('kompetensi_dasar');
             $table->text('indikator_pencapaian')->nullable();
             $table->text('tujuan_pembelajaran');
-            $table->text('materi_pembelajaran');
+            $table->text('materi_pembelajaran')->nullable();
             $table->text('metode_pembelajaran')->nullable();
             $table->text('media_pembelajaran')->nullable();
             $table->text('langkah_pembelajaran')->nullable();

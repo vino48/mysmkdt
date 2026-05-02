@@ -51,7 +51,7 @@ class AnnouncementController extends Controller
             'kategori' => 'required|in:umum,akademik,keuangan,kegiatan',
             'prioritas' => 'required|in:normal,penting,urgent',
             'tanggal_publish' => 'required|date',
-            'tanggal_expired' => 'nullable|date',
+            'tanggal_expired' => 'nullable|date|after:tanggal_publish',
             'is_active' => 'boolean',
         ]);
 

@@ -51,6 +51,7 @@ class StudentAttendanceController extends Controller
         $request->validate([
             'class_id' => 'required|exists:classes,id',
             'tanggal' => 'required|date',
+            'schedule_id' => 'nullable|exists:schedules,id',
             'attendance' => 'required|array',
             'attendance.*.student_id' => 'required|exists:students,id',
             'attendance.*.status' => 'required|in:hadir,izin,sakit,alpha',
@@ -62,7 +63,7 @@ class StudentAttendanceController extends Controller
                     'student_id' => $data['student_id'],
                     'class_id' => $request->class_id,
                     'tanggal' => $request->tanggal,
-                    'schedule_id' => $request->schedule_id,
+                    'schedule_id' => $request->schedule_id ?? null,
                 ],
                 [
                     'status' => $data['status'],

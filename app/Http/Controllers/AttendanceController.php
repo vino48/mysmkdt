@@ -31,6 +31,11 @@ class AttendanceController extends Controller
 
     public function checkin(Request $request)
     {
+        $request->validate([
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
+        ]);
+
         $user = auth()->user();
         $today = Carbon::today()->format('Y-m-d');
 

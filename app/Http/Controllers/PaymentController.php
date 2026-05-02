@@ -82,8 +82,12 @@ class PaymentController extends Controller
 
     public function pay(Request $request, Payment $payment)
     {
+        if ($payment->status === 'lunas') {
+            return back()->with('error', 'Pembayaran sudah lunas.');
+        }
+
         $request->validate([
-            'jumlah_bayar' => 'required|numeric|min:0',
+            'jumlah_bayar' => 'required|numeric|min:1',
             'metode_bayar' => 'required|in:tunai,transfer',
         ]);
 

@@ -46,7 +46,7 @@ class LessonPlanController extends Controller
         $validated = $request->validate([
             'subject_id' => 'required|exists:subjects,id',
             'class_id' => 'required|exists:classes,id',
-            'judul_rpp' => 'required',
+            'judul_rpp' => 'required|string|max:255',
             'kompetensi_dasar' => 'required',
             'tujuan_pembelajaran' => 'required',
             'materi_pembelajaran' => 'nullable',
@@ -57,8 +57,12 @@ class LessonPlanController extends Controller
         ]);
 
         $academicYear = AcademicYear::where('is_active', true)->first();
+        if (!$academicYear) {
+            return back()->with('error', 'Tidak ada tahun ajaran aktif. Silakan aktifkan terlebih dahulu.');
+        }
+
         $validated['teacher_id'] = auth()->id();
-        $validated['academic_year_id'] = $academicYear?->id;
+        $validated['academic_year_id'] = $academicYear->id;
         $validated['status'] = 'draft';
 
         LessonPlan::create($validated);
