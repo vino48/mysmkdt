@@ -33,12 +33,14 @@ class TeachingJournalController extends Controller
     public function create()
     {
         $user = auth()->user();
-        $schedules = Schedule::with(['subject', 'classRoom'])
-            ->where('teacher_id', $user->id)
-            ->where('is_active', true)
-            ->orderBy('hari')
-            ->orderBy('jam_ke')
-            ->get();
+        $query = Schedule::with(['subject', 'classRoom'])->where('is_active', true);
+
+        // Admin/Waka bisa lihat semua jadwal, guru hanya miliknya
+        if (!$user->hasAnyRole(['super_admin', 'waka_kurikulum'])) {
+            $query->where('teacher_id', $user->id);
+        }
+
+        $schedules = $query->orderBy('hari')->orderBy('jam_ke')->get();
 
         return view('journals.form', compact('schedules'));
     }
@@ -67,10 +69,13 @@ class TeachingJournalController extends Controller
     public function edit(TeachingJournal $journal)
     {
         $user = auth()->user();
-        $schedules = Schedule::with(['subject', 'classRoom'])
-            ->where('teacher_id', $user->id)
-            ->where('is_active', true)
-            ->get();
+        $query = Schedule::with(['subject', 'classRoom'])->where('is_active', true);
+
+        if (!$user->hasAnyRole(['super_admin', 'waka_kurikulum'])) {
+            $query->where('teacher_id', $user->id);
+        }
+
+        $schedules = $query->get();
 
         return view('journals.form', compact('journal', 'schedules'));
     }
