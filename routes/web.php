@@ -14,6 +14,9 @@ use App\Http\Controllers\TeachingJournalController;
 use App\Http\Controllers\StudentScoreController;
 use App\Http\Controllers\CounselingController;
 use App\Http\Controllers\ScheduleImportController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StudentAttendanceController;
+use App\Http\Controllers\AcademicYearController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -63,6 +66,20 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:super_admin|guru_bk|kepala_sekolah')->group(function () {
         Route::resource('counseling', CounselingController::class)->except('show');
     });
+
+    // ── Absensi Siswa ──
+    Route::get('/student-attendance', [StudentAttendanceController::class, 'index'])->name('student-attendance.index');
+    Route::post('/student-attendance', [StudentAttendanceController::class, 'store'])->name('student-attendance.store');
+
+    // ── Tahun Ajaran (Admin only) ──
+    Route::middleware('role:super_admin|waka_kurikulum')->group(function () {
+        Route::resource('academic-years', AcademicYearController::class)->only(['index', 'create', 'store', 'destroy']);
+        Route::post('/academic-years/{academicYear}/activate', [AcademicYearController::class, 'activate'])->name('academic-years.activate');
+    });
+
+    // ── Profil ──
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 
     // ── PDF Export ──
     Route::get('/pdf/attendance', [App\Http\Controllers\PdfExportController::class, 'attendanceReport'])->name('pdf.attendance');

@@ -158,6 +158,7 @@
                         <a href="{{ route('competency-skills.index') }}" class="text-[11px] {{ request()->routeIs('competency-skills.*') ? 'text-[#1d63ed] font-semibold' : 'text-gray-500' }} hover:text-[#1d63ed] py-1">Kompetensi Keahlian</a>
                         <a href="{{ route('classes.index') }}" class="text-[11px] {{ request()->routeIs('classes.*') ? 'text-[#1d63ed] font-semibold' : 'text-gray-500' }} hover:text-[#1d63ed] py-1">Kelas & Jurusan</a>
                         <a href="{{ route('subjects.index') }}" class="text-[11px] {{ request()->routeIs('subjects.*') ? 'text-[#1d63ed] font-semibold' : 'text-gray-500' }} hover:text-[#1d63ed] py-1">Mata Pelajaran</a>
+                        <a href="{{ route('academic-years.index') }}" class="text-[11px] {{ request()->routeIs('academic-years.*') ? 'text-[#1d63ed] font-semibold' : 'text-gray-500' }} hover:text-[#1d63ed] py-1">Tahun Ajaran</a>
                     </div>
                 </div>
 
@@ -177,6 +178,12 @@
                     </a>
                     <a href="{{ route('counseling.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('counseling.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('counseling.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">psychology</span> Bimbingan BK
+                    </a>
+                    <a href="{{ route('student-attendance.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('student-attendance.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('student-attendance.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">fact_check</span> Absensi Siswa
+                    </a>
+                    <a href="{{ route('profile.show') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('profile.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('profile.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">account_circle</span> Profil Saya
                     </a>
                 </div>
             </div>
