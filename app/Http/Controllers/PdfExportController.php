@@ -58,12 +58,20 @@ class PdfExportController extends Controller
 
     public function scheduleReport(Request $request)
     {
+        $request->validate([
+            'class_id' => 'required|exists:classes,id',
+        ]);
+
         $classId = $request->get('class_id');
         $class = ClassRoom::with('competencySkill')->findOrFail($classId);
         $academicYear = AcademicYear::where('is_active', true)->first();
 
+        if (!$academicYear) {
+            abort(404, 'Tahun ajaran aktif tidak ditemukan');
+        }
+
         $schedules = \App\Models\Schedule::with(['subject', 'teacher'])
-            ->where('academic_year_id', $academicYear?->id)
+            ->where('academic_year_id', $academicYear->id)
             ->where('class_id', $classId)
             ->orderByRaw("CASE hari WHEN 'Sabtu' THEN 1 WHEN 'Ahad' THEN 2 WHEN 'Senin' THEN 3 WHEN 'Selasa' THEN 4 WHEN 'Rabu' THEN 5 WHEN 'Kamis' THEN 6 END")
             ->orderBy('jam_ke')
