@@ -7,9 +7,14 @@
             <h1 class="text-xl font-bold text-slate-800 tracking-tight">Absensi Siswa</h1>
             <p class="text-gray-400 text-xs mt-1">Input kehadiran siswa per kelas per hari</p>
         </div>
-        <a href="{{ route('student-attendance.report') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
-            <span class="material-symbols-outlined !text-base">assessment</span> Rekap Bulanan
-        </a>
+        <div class="flex gap-2">
+            <a href="{{ route('export.student-attendance', request()->query()) }}" class="inline-flex items-center gap-1.5 px-3 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">
+                <span class="material-symbols-outlined !text-base">download</span> Excel
+            </a>
+            <a href="{{ route('student-attendance.report') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+                <span class="material-symbols-outlined !text-base">assessment</span> Rekap Bulanan
+            </a>
+        </div>
     </div>
 
     @if(session('success'))

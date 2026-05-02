@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             StudentSeeder::class,
             ScheduleSeeder::class,
             PaymentTypeSeeder::class,
+            SampleDataSeeder::class,
         ]);
     }
 }

@@ -198,6 +198,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/export/teachers', [ExportController::class, 'teachers'])->name('export.teachers');
     Route::get('/export/violations', [ExportController::class, 'violations'])->name('export.violations');
     Route::get('/export/achievements', [ExportController::class, 'achievements'])->name('export.achievements');
+    Route::get('/export/counseling', [ExportController::class, 'counseling'])->name('export.counseling');
+    Route::get('/export/journals', [ExportController::class, 'journals'])->name('export.journals');
+    Route::get('/export/payments', [ExportController::class, 'payments'])->name('export.payments');
+    Route::get('/export/payroll', [ExportController::class, 'payroll'])->name('export.payroll');
+    Route::get('/export/student-attendance', [ExportController::class, 'studentAttendance'])->name('export.student-attendance');
 
     // ── PDF Export ──
     Route::get('/pdf/attendance', [App\Http\Controllers\PdfExportController::class, 'attendanceReport'])->name('pdf.attendance');

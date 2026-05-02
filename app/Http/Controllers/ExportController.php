@@ -7,6 +7,11 @@ use App\Exports\ScoresExport;
 use App\Exports\TeachersExport;
 use App\Exports\ViolationsExport;
 use App\Exports\AchievementsExport;
+use App\Exports\CounselingExport;
+use App\Exports\JournalsExport;
+use App\Exports\PaymentsExport;
+use App\Exports\PayrollExport;
+use App\Exports\StudentAttendanceExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 
@@ -48,5 +53,35 @@ class ExportController extends Controller
     {
         $filters = $request->only(['jenis', 'tingkat']);
         return Excel::download(new AchievementsExport($filters), 'data-prestasi-' . now()->format('Y-m-d') . '.xlsx');
+    }
+
+    public function counseling(Request $request)
+    {
+        $filters = $request->only(['status']);
+        return Excel::download(new CounselingExport($filters), 'data-bk-' . now()->format('Y-m-d') . '.xlsx');
+    }
+
+    public function journals(Request $request)
+    {
+        $filters = $request->only(['teacher_id']);
+        return Excel::download(new JournalsExport($filters), 'jurnal-mengajar-' . now()->format('Y-m-d') . '.xlsx');
+    }
+
+    public function payments(Request $request)
+    {
+        $filters = $request->only(['bulan', 'status', 'class_id']);
+        return Excel::download(new PaymentsExport($filters), 'pembayaran-' . now()->format('Y-m-d') . '.xlsx');
+    }
+
+    public function payroll(Request $request)
+    {
+        $periode = $request->get('periode', now()->format('Y-m'));
+        return Excel::download(new PayrollExport($periode), 'penggajian-' . $periode . '.xlsx');
+    }
+
+    public function studentAttendance(Request $request)
+    {
+        $filters = $request->only(['tanggal', 'class_id']);
+        return Excel::download(new StudentAttendanceExport($filters), 'absensi-siswa-' . now()->format('Y-m-d') . '.xlsx');
     }
 }

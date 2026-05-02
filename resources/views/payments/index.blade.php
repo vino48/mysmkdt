@@ -8,6 +8,9 @@
             <p class="text-gray-400 text-xs mt-1">Kelola tagihan dan pembayaran siswa</p>
         </div>
         <div class="flex gap-2">
+            <a href="{{ route('export.payments', request()->query()) }}" class="inline-flex items-center gap-1.5 px-3 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">
+                <span class="material-symbols-outlined !text-base">download</span> Excel
+            </a>
             <a href="{{ route('payments.types') }}" class="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">
                 <span class="material-symbols-outlined !text-base">settings</span> Jenis Bayar
             </a>

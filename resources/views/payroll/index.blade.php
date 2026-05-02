@@ -8,6 +8,9 @@
             <p class="text-gray-400 text-xs mt-1">Periode: {{ \Carbon\Carbon::parse($periode)->translatedFormat('F Y') }}</p>
         </div>
         <div class="flex gap-2">
+            <a href="{{ route('export.payroll', ['periode' => $periode]) }}" class="inline-flex items-center gap-1.5 px-3 py-2 border border-gray-200 text-gray-600 rounded-lg text-xs font-semibold hover:bg-gray-50">
+                <span class="material-symbols-outlined !text-base">download</span> Excel
+            </a>
             <a href="{{ route('payroll.components') }}" class="px-4 py-2 border border-gray-200 text-gray-600 rounded-lg text-xs font-semibold hover:bg-gray-50">Komponen Gaji</a>
         </div>
     </div>

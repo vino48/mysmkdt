@@ -50,11 +50,11 @@
             </div>
             <div class="mb-4">
                 <label class="block text-xs font-semibold text-gray-600 mb-1">Sanksi</label>
-                <textarea name="sanksi" rows="2" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]" placeholder="Sanksi yang diberikan..."></textarea>
+                <textarea name="sanksi" rows="2" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]" placeholder="Sanksi yang diberikan...">{{ old('sanksi', isset($violation) ? $violation->sanksi : '') }}</textarea>
             </div>
             <div class="mb-6">
                 <label class="block text-xs font-semibold text-gray-600 mb-1">Tindak Lanjut</label>
-                <textarea name="tindak_lanjut" rows="2" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]" placeholder="Rencana tindak lanjut..."></textarea>
+                <textarea name="tindak_lanjut" rows="2" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1d63ed]/20 focus:border-[#1d63ed]" placeholder="Rencana tindak lanjut...">{{ old('tindak_lanjut', isset($violation) ? $violation->tindak_lanjut : '') }}</textarea>
             </div>
             <div class="flex gap-3">
                 <button type="submit" class="px-6 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">Simpan</button>
