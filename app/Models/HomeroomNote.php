@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class HomeroomNote extends Model
 {
     protected $fillable = [
-        'student_id', 'academic_year_id', 'teacher_id',
+        'student_id', 'academic_year_id', 'teacher_id', 'tipe',
         'catatan_akademik', 'catatan_sikap', 'catatan_kehadiran', 'rekomendasi',
     ];
 

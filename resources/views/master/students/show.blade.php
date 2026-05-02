@@ -26,9 +26,9 @@
                         <a href="{{ route('students.edit', $student) }}" class="inline-flex items-center gap-1 px-3 py-1 border border-gray-200 rounded-lg text-xs font-semibold text-gray-600 hover:bg-gray-50">
                             <span class="material-symbols-outlined !text-sm">edit</span> Edit
                         </a>
-                        <a href="{{ route('pdf.student-report', ['student_id' => $student->id]) }}" class="inline-flex items-center gap-1 px-3 py-1 bg-[#1d63ed] text-white rounded-lg text-xs font-semibold hover:bg-blue-700">
+                        <x-print-preview id="rapor-{{ $student->id }}" title="Cetak Rapor — {{ $student->nama_lengkap }}" :url="route('pdf.student-report', ['student_id' => $student->id])" class="px-3 py-1 bg-[#1d63ed] text-white rounded-lg text-xs font-semibold hover:bg-blue-700 border-0">
                             <span class="material-symbols-outlined !text-sm">picture_as_pdf</span> Cetak Rapor
-                        </a>
+                        </x-print-preview>
                     </div>
                 </div>
                 <div class="flex flex-wrap gap-4 mt-3">
