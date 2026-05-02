@@ -9,9 +9,7 @@
         </div>
         <div class="flex gap-2">
             @if($selectedClassId)
-            <a href="{{ route('student-attendance.report.pdf', ['class_id' => $selectedClassId, 'bulan' => $bulan]) }}" class="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">
-                <span class="material-symbols-outlined !text-base">picture_as_pdf</span> PDF
-            </a>
+            <x-print-preview :url="route('student-attendance.report.pdf', ['class_id' => $selectedClassId, 'bulan' => $bulan])" buttonText="PDF" />
             @endif
             <a href="{{ route('student-attendance.index') }}" class="px-4 py-2 border border-gray-200 text-gray-600 rounded-lg text-xs font-semibold hover:bg-gray-50">← Input Harian</a>
         </div>

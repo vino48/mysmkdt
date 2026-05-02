@@ -7,9 +7,7 @@
             <h1 class="text-xl font-bold text-slate-800 tracking-tight">Jadwal Mengajar Saya</h1>
             <p class="text-gray-400 text-xs mt-1">{{ $academicYear ? $academicYear->tahun_ajaran . ' Semester ' . $academicYear->semester : '-' }}</p>
         </div>
-        <a href="{{ route('pdf.teacher-schedule') }}" class="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">
-            <span class="material-symbols-outlined !text-base">picture_as_pdf</span> Cetak Jadwal
-        </a>
+        <x-print-preview :url="route('pdf.teacher-schedule')" buttonText="Cetak Jadwal" />
     </div>
 
     <!-- Stats -->

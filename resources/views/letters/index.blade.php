@@ -34,9 +34,9 @@
                     <td class="px-4 py-3 text-gray-500 hidden md:table-cell">{{ $letter->tanggal_terbit->format('d M Y') }}</td>
                     <td class="px-4 py-3 text-right">
                         <div class="flex items-center justify-end gap-1">
-                            <a href="{{ route('letters.print', $letter) }}" class="p-1.5 hover:bg-blue-50 rounded-md" title="Cetak PDF">
+                            <button onclick="openPrintPreview('{{ route('letters.print', $letter) }}')" class="p-1.5 hover:bg-blue-50 rounded-md" title="Cetak PDF">
                                 <span class="material-symbols-outlined !text-base text-[#1d63ed]">picture_as_pdf</span>
-                            </a>
+                            </button>
                             <form method="POST" action="{{ route('letters.destroy', $letter) }}" onsubmit="return confirm('Hapus surat ini?')">
                                 @csrf @method('DELETE')
                                 <button class="p-1.5 hover:bg-red-50 rounded-md"><span class="material-symbols-outlined !text-base text-gray-400">delete</span></button>

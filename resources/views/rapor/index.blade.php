@@ -8,9 +8,7 @@
             <p class="text-gray-400 text-xs mt-1">{{ $academicYear ? $academicYear->tahun_ajaran . ' Semester ' . $academicYear->semester : '-' }}</p>
         </div>
         @if($selectedClassId)
-        <a href="{{ route('rapor.print-bulk', ['class_id' => $selectedClassId]) }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
-            <span class="material-symbols-outlined !text-base">picture_as_pdf</span> Cetak Semua Rapor
-        </a>
+        <x-print-preview :url="route('rapor.print-bulk', ['class_id' => $selectedClassId])" buttonText="Cetak Semua Rapor" buttonClass="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors" />
         @endif
     </div>
 
@@ -47,9 +45,9 @@
                     <td class="px-4 py-2.5 font-medium text-slate-800">{{ $student->nama_lengkap }}</td>
                     <td class="px-4 py-2.5 text-center text-gray-500 hidden md:table-cell">{{ $student->jenis_kelamin }}</td>
                     <td class="px-4 py-2.5 text-right">
-                        <a href="{{ route('rapor.print', ['student_id' => $student->id]) }}" class="inline-flex items-center gap-1 px-2 py-1 bg-blue-50 text-[#1d63ed] rounded text-[10px] font-bold hover:bg-blue-100 transition-colors">
+                        <button onclick="openPrintPreview('{{ route('rapor.print', ['student_id' => $student->id]) }}')" class="inline-flex items-center gap-1 px-2 py-1 bg-blue-50 text-[#1d63ed] rounded text-[10px] font-bold hover:bg-blue-100 transition-colors">
                             <span class="material-symbols-outlined !text-xs">picture_as_pdf</span> Cetak
-                        </a>
+                        </button>
                     </td>
                 </tr>
                 @endforeach

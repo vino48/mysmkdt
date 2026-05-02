@@ -1,15 +1,18 @@
 {{-- 
     Reusable Print Preview Modal
-    Usage: <x-print-preview id="unique-id" title="Cetak Rapor" :url="route('pdf.student-report', ['student_id' => 1])">
-               <p>Trigger button content</p>
-           </x-print-preview>
+    Usage: <x-print-preview :url="route('pdf.schedule')" buttonText="Cetak PDF" />
+    Or with slot: <x-print-preview :url="route('pdf.schedule')"><span>Custom Button</span></x-print-preview>
 --}}
-@props(['id', 'title' => 'Cetak Dokumen', 'url'])
+@props(['id' => uniqid(), 'title' => 'Cetak Dokumen', 'url', 'buttonText' => null, 'buttonClass' => null])
 
 <div x-data="{ open: false }">
     {{-- Trigger --}}
-    <button @click="open = true" {{ $attributes->merge(['class' => 'inline-flex items-center gap-1.5 px-4 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors cursor-pointer']) }}>
-        {{ $slot }}
+    <button @click="open = true" class="{{ $buttonClass ?? 'inline-flex items-center gap-1.5 px-4 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors cursor-pointer' }}">
+        @if($buttonText)
+            <span class="material-symbols-outlined !text-base">picture_as_pdf</span> {{ $buttonText }}
+        @else
+            {{ $slot }}
+        @endif
     </button>
 
     {{-- Modal --}}

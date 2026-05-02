@@ -390,6 +390,30 @@
         adjustMobilePadding();
         document.body.style.overflow = 'hidden';
         console.log('SIAKAD SMK Darut Taqwa ready');
+
+        // Global function for print preview modal (for onclick buttons)
+        window.openPrintPreview = function(url, method = 'GET', data = {}) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4';
+            modal.innerHTML = `
+                <div class="bg-white rounded-xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col">
+                    <div class="flex items-center justify-between p-4 border-b border-gray-200">
+                        <h3 class="text-sm font-bold text-slate-800">Preview PDF</h3>
+                        <button onclick="this.closest('.fixed').remove()" class="p-1 hover:bg-gray-100 rounded">
+                            <span class="material-symbols-outlined !text-lg text-gray-500">close</span>
+                        </button>
+                    </div>
+                    <div class="flex-1 overflow-hidden">
+                        <iframe src="${url}" class="w-full h-full border-0"></iframe>
+                    </div>
+                    <div class="flex items-center justify-end gap-2 p-4 border-t border-gray-200">
+                        <button onclick="this.closest('.fixed').remove()" class="px-4 py-2 border border-gray-200 text-gray-600 rounded-lg text-xs font-semibold hover:bg-gray-50">Tutup</button>
+                        <a href="${url}" download class="px-4 py-2 bg-[#1d63ed] text-white rounded-lg text-xs font-semibold hover:bg-blue-700">Download PDF</a>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        };
     </script>
     @stack('scripts')
 </body>

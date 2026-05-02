@@ -7,9 +7,7 @@
             <span class="material-symbols-outlined !text-base">upload_file</span> Import Excel
         </a>
         @if($selectedClassId)
-        <a href="{{ route('pdf.schedule', ['class_id' => $selectedClassId]) }}" class="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">
-            <span class="material-symbols-outlined !text-base">picture_as_pdf</span> PDF
-        </a>
+        <x-print-preview :url="route('pdf.schedule', ['class_id' => $selectedClassId])" buttonText="PDF" />
         @endif
         <a href="{{ route('schedules.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
             <span class="material-symbols-outlined !text-base">add</span> Tambah Jadwal
