@@ -65,7 +65,7 @@ php artisan serve
 | **guru_bk** | Bimbingan konseling, rekap, follow-up |
 | **tata_usaha** | Master data, surat, pembayaran, siswa |
 
-## Modul Sistem (7 Modul Utama)
+## Modul Sistem (8 Modul Utama)
 
 ### 📖 Akademik
 - **Jadwal Pelajaran** — CRUD + import Excel + cetak PDF per kelas
@@ -104,6 +104,14 @@ php artisan serve
 - **Database Alumni** — Tracer study (kuliah/bekerja/wirausaha) + search/filter
 - **Kerjasama & MoU** — Data mitra (DU/DI, PT, Pemerintah) + tracking MoU
 
+### 🧠 BK & DMS (Bimbingan Konseling + Document Management)
+- **Dashboard BK** — 6 stat cards, quick actions, recent sessions, pending appointments, siswa perlu perhatian
+- **Konseling** — Sesi individual/kelompok/klasikal/home visit + bidang (pribadi/sosial/belajar/karir) + status workflow + Excel + PDF
+- **RPL (Rencana Pelayanan)** — 9 jenis layanan + semester/tahun ajaran + sasaran + evaluasi
+- **Rujukan** — Rujuk ke psikolog/psikiater/dokter/lembaga sosial + tracking status + hasil + Excel
+- **Janji Temu** — Scheduling + approve/decline/selesai/tidak hadir workflow
+- **Arsip Dokumen (DMS)** — Upload file + folder management + kategori + visibility (public/private/restricted) + search
+
 ### ⚙️ Pengaturan
 - **Master Data** — Kompetensi keahlian, kelas, mata pelajaran, tahun ajaran
 - **Pengumuman** — CRUD dengan kategori & prioritas
@@ -133,7 +141,9 @@ php artisan serve
 | Export Guru | .xlsx | Data lengkap guru/pegawai |
 | Export Pelanggaran | .xlsx | Filter by kategori/status |
 | Export Prestasi | .xlsx | Filter by jenis/tingkat |
-| Export BK | .xlsx | Data konseling |
+| Export BK (lama) | .xlsx | Data konseling |
+| Export BK Sessions | .xlsx | Sesi konseling BK (filter jenis/bidang/status) |
+| Export BK Referrals | .xlsx | Data rujukan BK (filter status) |
 | Export Jurnal | .xlsx | Jurnal mengajar |
 | Export Pembayaran | .xlsx | Filter by bulan/kelas/status |
 | Export Payroll | .xlsx | Per periode |
@@ -146,8 +156,9 @@ php artisan serve
 | PDF Surat | A4 Portrait | 4 jenis surat keterangan |
 | PDF Modul Ajar | A4 Portrait | Format Kurikulum Merdeka |
 | PDF Slip Gaji | A4 Portrait | Per pegawai per periode |
+| PDF Laporan BK | A4 Landscape | Rekap sesi konseling + ringkasan statistik |
 
-## Database (35 Tables)
+## Database (41 Tables)
 
 ```
 users, sessions, password_reset_tokens, cache, jobs, job_batches, failed_jobs
@@ -159,6 +170,8 @@ payment_types, payments, payroll_components, payroll_records
 announcements, letters, student_violations, student_achievements
 asset_categories, assets, asset_loans, asset_maintenances, procurements
 events, alumni, partnerships
+bk_sessions, bk_service_plans, bk_referrals, bk_appointments
+document_folders, documents
 permissions, roles, model_has_permissions, model_has_roles, role_has_permissions
 ```
 
@@ -166,13 +179,13 @@ permissions, roles, model_has_permissions, model_has_roles, role_has_permissions
 
 ```
 app/
-├── Http/Controllers/ (42 controllers)
-├── Models/ (31 models)
+├── Http/Controllers/ (48 controllers)
+├── Models/ (37 models)
 ├── Imports/ (2: ScheduleImport, StudentsImport)
-├── Exports/ (10: Students, Scores, Teachers, Violations, Achievements, Counseling, Journals, Payments, Payroll, StudentAttendance)
+├── Exports/ (12: Students, Scores, Teachers, Violations, Achievements, Counseling, Journals, Payments, Payroll, StudentAttendance, BkSessions, BkReferrals)
 database/
-├── migrations/ (35 files)
-├── seeders/ (12 seeders)
+├── migrations/ (41 files)
+├── seeders/ (13 seeders)
 resources/views/
 ├── layouts/ (app.blade.php — sidebar accordion, global flash)
 ├── auth/ (login)
@@ -201,7 +214,8 @@ resources/views/
 ├── my-schedule/ (index)
 ├── sarpras/ (assets, categories, loans, maintenance, procurement)
 ├── humas/ (events, alumni, partnerships)
-├── pdf/ (9 templates)
+├── bk/ (dashboard, sessions, rpl, referrals, appointments, documents)
+├── pdf/ (10 templates)
 ├── errors/ (403)
 ├── components/ (data-table, print-preview)
 ```

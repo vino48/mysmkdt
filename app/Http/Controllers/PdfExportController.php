@@ -102,4 +102,27 @@ class PdfExportController extends Controller
 
         return $pdf->download('jadwal-guru-' . str_replace(' ', '-', $teacher->nama_lengkap) . '.pdf');
     }
+
+    public function bkSessionsReport(Request $request)
+    {
+        $query = \App\Models\BkSession::with(['student.classRoom', 'counselor']);
+
+        if ($request->filled('jenis')) $query->where('jenis', $request->jenis);
+        if ($request->filled('bidang')) $query->where('bidang', $request->bidang);
+        if ($request->filled('status')) $query->where('status', $request->status);
+
+        $sessions = $query->orderByDesc('tanggal')->get();
+        $periode = 'Semua Periode';
+
+        if ($request->filled('bulan')) {
+            $bulan = \Carbon\Carbon::parse($request->bulan . '-01');
+            $query->whereMonth('tanggal', $bulan->month)->whereYear('tanggal', $bulan->year);
+            $periode = $bulan->translatedFormat('F Y');
+        }
+
+        $pdf = Pdf::loadView('pdf.bk-sessions-report', compact('sessions', 'periode'));
+        $pdf->setPaper('A4', 'landscape');
+
+        return $pdf->download('laporan-konseling-bk-' . now()->format('Y-m-d') . '.pdf');
+    }
 }

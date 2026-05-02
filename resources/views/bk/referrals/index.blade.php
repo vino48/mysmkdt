@@ -13,10 +13,16 @@
             </h1>
             <p class="text-sm text-gray-600 mt-1">Kelola rujukan siswa ke profesional eksternal</p>
         </div>
-        <a href="{{ route('bk.referrals.create') }}" class="px-4 py-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white text-sm font-semibold rounded-lg hover:shadow-lg transition-all flex items-center gap-2">
-            <span class="material-symbols-outlined !text-base">add</span>
-            Tambah Rujukan
-        </a>
+        <div class="flex items-center gap-2">
+            <a href="{{ route('export.bk-referrals', request()->query()) }}" class="px-3 py-2 bg-green-600 text-white text-sm font-semibold rounded-lg hover:bg-green-700 transition-colors flex items-center gap-1" title="Export Excel">
+                <span class="material-symbols-outlined !text-base">table_chart</span>
+                Excel
+            </a>
+            <a href="{{ route('bk.referrals.create') }}" class="px-4 py-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white text-sm font-semibold rounded-lg hover:shadow-lg transition-all flex items-center gap-2">
+                <span class="material-symbols-outlined !text-base">add</span>
+                Tambah Rujukan
+            </a>
+        </div>
     </div>
 
     <!-- Filters -->

@@ -12,6 +12,8 @@ use App\Exports\JournalsExport;
 use App\Exports\PaymentsExport;
 use App\Exports\PayrollExport;
 use App\Exports\StudentAttendanceExport;
+use App\Exports\BkSessionsExport;
+use App\Exports\BkReferralsExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 
@@ -83,5 +85,17 @@ class ExportController extends Controller
     {
         $filters = $request->only(['tanggal', 'class_id']);
         return Excel::download(new StudentAttendanceExport($filters), 'absensi-siswa-' . now()->format('Y-m-d') . '.xlsx');
+    }
+
+    public function bkSessions(Request $request)
+    {
+        $filters = $request->only(['jenis', 'bidang', 'status']);
+        return Excel::download(new BkSessionsExport($filters), 'sesi-konseling-' . now()->format('Y-m-d') . '.xlsx');
+    }
+
+    public function bkReferrals(Request $request)
+    {
+        $filters = $request->only(['status']);
+        return Excel::download(new BkReferralsExport($filters), 'rujukan-bk-' . now()->format('Y-m-d') . '.xlsx');
     }
 }

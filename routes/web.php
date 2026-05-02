@@ -302,10 +302,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/export/payments', [ExportController::class, 'payments'])->name('export.payments');
     Route::get('/export/payroll', [ExportController::class, 'payroll'])->name('export.payroll');
     Route::get('/export/student-attendance', [ExportController::class, 'studentAttendance'])->name('export.student-attendance');
+    Route::get('/export/bk-sessions', [ExportController::class, 'bkSessions'])->name('export.bk-sessions');
+    Route::get('/export/bk-referrals', [ExportController::class, 'bkReferrals'])->name('export.bk-referrals');
 
     // ── PDF Export ──
     Route::get('/pdf/attendance', [App\Http\Controllers\PdfExportController::class, 'attendanceReport'])->name('pdf.attendance');
     Route::get('/pdf/schedule', [App\Http\Controllers\PdfExportController::class, 'scheduleReport'])->name('pdf.schedule');
     Route::get('/pdf/student-report', [App\Http\Controllers\PdfExportController::class, 'studentReport'])->name('pdf.student-report');
     Route::get('/pdf/teacher-schedule', [App\Http\Controllers\PdfExportController::class, 'teacherScheduleReport'])->name('pdf.teacher-schedule');
+    Route::get('/pdf/bk-sessions', [App\Http\Controllers\PdfExportController::class, 'bkSessionsReport'])->name('pdf.bk-sessions');
 });

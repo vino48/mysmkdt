@@ -13,10 +13,20 @@
             </h1>
             <p class="text-sm text-gray-600 mt-1">Catatan sesi konseling individual, kelompok & klasikal</p>
         </div>
-        <a href="{{ route('bk.sessions.create') }}" class="px-4 py-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white text-sm font-semibold rounded-lg hover:shadow-lg transition-all flex items-center gap-2">
-            <span class="material-symbols-outlined !text-base">add</span>
-            Catat Sesi Baru
-        </a>
+        <div class="flex items-center gap-2">
+            <a href="{{ route('export.bk-sessions', request()->query()) }}" class="px-3 py-2 bg-green-600 text-white text-sm font-semibold rounded-lg hover:bg-green-700 transition-colors flex items-center gap-1" title="Export Excel">
+                <span class="material-symbols-outlined !text-base">table_chart</span>
+                Excel
+            </a>
+            <a href="{{ route('pdf.bk-sessions', request()->query()) }}" class="px-3 py-2 bg-red-600 text-white text-sm font-semibold rounded-lg hover:bg-red-700 transition-colors flex items-center gap-1" title="Export PDF">
+                <span class="material-symbols-outlined !text-base">picture_as_pdf</span>
+                PDF
+            </a>
+            <a href="{{ route('bk.sessions.create') }}" class="px-4 py-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white text-sm font-semibold rounded-lg hover:shadow-lg transition-all flex items-center gap-2">
+                <span class="material-symbols-outlined !text-base">add</span>
+                Catat Sesi Baru
+            </a>
+        </div>
     </div>
 
     <!-- Filters -->
