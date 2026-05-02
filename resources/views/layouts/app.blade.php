@@ -100,6 +100,10 @@
             transform: scale(0.95);
         }
 
+        [x-cloak] {
+            display: none !important;
+        }
+
         @media (max-width: 768px) {
             .md\:flex {
                 display: none !important;
@@ -152,124 +156,152 @@
         
         <!-- SIDEBAR -->
         <aside class="w-60 bg-white border-r border-gray-200 hidden md:flex flex-col shrink-0 sidebar-hide-mobile">
-            <div class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-4">
+            <div class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-2" x-data="{ 
+                akademik: {{ request()->routeIs('schedules.*', 'attendance-teaching.*', 'journals.*', 'lesson-plans.*', 'scores.*', 'rapor.*', 'homeroom.*', 'monitoring.*', 'promotion.*') ? 'true' : 'false' }},
+                kesiswaan: {{ request()->routeIs('students.*', 'student-attendance.*', 'violations.*', 'achievements.*', 'counseling.*', 'letters.*', 'payments.*') ? 'true' : 'false' }},
+                kepegawaian: {{ request()->routeIs('teachers.*', 'attendance.*', 'payroll.*') ? 'true' : 'false' }},
+                pengaturan: {{ request()->routeIs('academic-years.*', 'competency-skills.*', 'classes.*', 'subjects.*', 'announcements.*', 'reports.*') ? 'true' : 'false' }}
+            }" x-cloak>
                 
                 {{-- Dashboard --}}
                 <div>
-                    <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('dashboard') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md font-semibold text-xs transition-colors">
+                    <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('dashboard') ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-cyan-50' }} rounded-lg font-semibold text-xs transition-all duration-200">
                         <span class="material-symbols-outlined !text-lg">hub</span> Dashboard
                     </a>
-                    <a href="{{ route('my-schedule.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('my-schedule.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('my-schedule.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">today</span> Jadwal Saya
+                    <a href="{{ route('my-schedule.index') }}" class="flex items-center gap-3 px-3 py-2 mt-1 {{ request()->routeIs('my-schedule.*') ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-cyan-50' }} rounded-lg text-xs transition-all duration-200">
+                        <span class="material-symbols-outlined !text-lg">today</span> Jadwal Saya
                     </a>
                 </div>
 
                 {{-- AKADEMIK --}}
                 <div class="space-y-1">
-                    <p class="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Akademik</p>
-                    <a href="{{ route('schedules.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('schedules.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('schedules.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">calendar_month</span> Jadwal Pelajaran
-                    </a>
-                    @if(auth()->user()->hasAnyRole(['super_admin','guru_mapel','waka_kurikulum']))
-                    <a href="{{ route('attendance-teaching.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('attendance-teaching.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('attendance-teaching.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">how_to_reg</span> Absensi Mengajar
-                    </a>
-                    <a href="{{ route('journals.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('journals.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('journals.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">edit_note</span> Jurnal Mengajar
-                    </a>
-                    <a href="{{ route('lesson-plans.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('lesson-plans.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('lesson-plans.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">auto_stories</span> Modul Ajar
-                    </a>
-                    <a href="{{ route('scores.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('scores.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('scores.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">grade</span> Nilai Siswa
-                    </a>
-                    <a href="{{ route('rapor.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('rapor.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('rapor.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">description</span> E-Rapor
-                    </a>
-                    <a href="{{ route('homeroom.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('homeroom.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('homeroom.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">note_alt</span> Catatan Wali Kelas
-                    </a>
-                    @endif
-                    @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum','kepala_sekolah']))
-                    <a href="{{ route('monitoring.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('monitoring.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('monitoring.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">monitoring</span> Monitoring Guru
-                    </a>
-                    @endif
-                    @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum']))
-                    <a href="{{ route('promotion.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('promotion.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('promotion.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">school</span> Kenaikan Kelas
+                    <button @click="akademik = !akademik" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#1d63ed] transition-colors rounded-lg hover:bg-gray-50">
+                        <span>📚 Akademik</span>
+                        <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="akademik ? 'rotate-180' : ''">expand_more</span>
+                    </button>
+                    <div x-show="akademik" x-transition.collapse class="space-y-0.5 pl-2">
+                        <a href="{{ route('schedules.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('schedules.*') ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-cyan-50 hover:text-blue-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">calendar_month</span> Jadwal Pelajaran
+                        </a>
+                        @if(auth()->user()->hasAnyRole(['super_admin','guru_mapel','waka_kurikulum']))
+                        <a href="{{ route('attendance-teaching.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('attendance-teaching.*') ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-cyan-50 hover:text-blue-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">how_to_reg</span> Absensi Mengajar
+                        </a>
+                        <a href="{{ route('journals.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('journals.*') ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-cyan-50 hover:text-blue-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">edit_note</span> Jurnal Mengajar
+                        </a>
+                        <a href="{{ route('lesson-plans.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('lesson-plans.*') ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-cyan-50 hover:text-blue-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">auto_stories</span> Modul Ajar
+                        </a>
+                        <a href="{{ route('scores.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('scores.*') ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-cyan-50 hover:text-blue-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">grade</span> Nilai Siswa
+                        </a>
+                        <a href="{{ route('rapor.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('rapor.*') ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-cyan-50 hover:text-blue-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">description</span> E-Rapor
+                        </a>
+                        <a href="{{ route('homeroom.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('homeroom.*') ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-cyan-50 hover:text-blue-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">note_alt</span> Catatan Wali Kelas
+                        </a>
+                        @endif
+                        @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum','kepala_sekolah']))
+                        <a href="{{ route('monitoring.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('monitoring.*') ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-cyan-50 hover:text-blue-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">monitoring</span> Monitoring Guru
+                        </a>
+                        @endif
+                        @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum']))
+                        <a href="{{ route('promotion.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('promotion.*') ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-cyan-50 hover:text-blue-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">school</span> Kenaikan Kelas
                     </a>
                     @endif
                 </div>
 
                 {{-- KESISWAAN --}}
                 <div class="space-y-1">
-                    <p class="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Kesiswaan</p>
-                    <a href="{{ route('students.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('students.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('students.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">group</span> Data Siswa
-                    </a>
-                    <a href="{{ route('student-attendance.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('student-attendance.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('student-attendance.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">fact_check</span> Absensi Siswa
-                    </a>
-                    <a href="{{ route('violations.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('violations.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('violations.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">gavel</span> Pelanggaran
-                    </a>
-                    <a href="{{ route('achievements.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('achievements.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('achievements.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">emoji_events</span> Prestasi
-                    </a>
-                    @if(auth()->user()->hasAnyRole(['super_admin','guru_bk','kepala_sekolah']))
-                    <a href="{{ route('counseling.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('counseling.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('counseling.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">psychology</span> Bimbingan BK
-                    </a>
-                    @endif
-                    @if(auth()->user()->hasAnyRole(['super_admin','tata_usaha','kepala_sekolah']))
-                    <a href="{{ route('letters.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('letters.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('letters.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">mail</span> Surat Keterangan
-                    </a>
-                    <a href="{{ route('payments.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('payments.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('payments.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">payments</span> Pembayaran SPP
-                    </a>
-                    @endif
+                    <button @click="kesiswaan = !kesiswaan" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#1d63ed] transition-colors rounded-lg hover:bg-gray-50">
+                        <span>👥 Kesiswaan</span>
+                        <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="kesiswaan ? 'rotate-180' : ''">expand_more</span>
+                    </button>
+                    <div x-show="kesiswaan" x-transition.collapse class="space-y-0.5 pl-2">
+                        <a href="{{ route('students.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('students.*') ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">group</span> Data Siswa
+                        </a>
+                        <a href="{{ route('student-attendance.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('student-attendance.*') ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">fact_check</span> Absensi Siswa
+                        </a>
+                        <a href="{{ route('violations.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('violations.*') ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">gavel</span> Pelanggaran
+                        </a>
+                        <a href="{{ route('achievements.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('achievements.*') ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">emoji_events</span> Prestasi
+                        </a>
+                        @if(auth()->user()->hasAnyRole(['super_admin','guru_bk','kepala_sekolah']))
+                        <a href="{{ route('counseling.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('counseling.*') ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">psychology</span> Bimbingan BK
+                        </a>
+                        @endif
+                        @if(auth()->user()->hasAnyRole(['super_admin','tata_usaha','kepala_sekolah']))
+                        <a href="{{ route('letters.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('letters.*') ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">mail</span> Surat Keterangan
+                        </a>
+                        <a href="{{ route('payments.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('payments.*') ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">payments</span> Pembayaran SPP
+                        </a>
+                        @endif
+                    </div>
                 </div>
 
                 {{-- KEPEGAWAIAN --}}
                 <div class="space-y-1">
-                    <p class="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Kepegawaian</p>
-                    @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum','tata_usaha','kepala_sekolah']))
-                    <a href="{{ route('teachers.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('teachers.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('teachers.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">badge</span> SDM & Pengajar
-                    </a>
-                    @endif
-                    <a href="{{ route('attendance.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('attendance.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('attendance.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">fingerprint</span> Absensi Pegawai
-                    </a>
-                    @if(auth()->user()->hasAnyRole(['super_admin','tata_usaha']))
-                    <a href="{{ route('payroll.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('payroll.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('payroll.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">account_balance_wallet</span> Penggajian
-                    </a>
-                    @endif
+                    <button @click="kepegawaian = !kepegawaian" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#1d63ed] transition-colors rounded-lg hover:bg-gray-50">
+                        <span>👔 Kepegawaian</span>
+                        <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="kepegawaian ? 'rotate-180' : ''">expand_more</span>
+                    </button>
+                    <div x-show="kepegawaian" x-transition.collapse class="space-y-0.5 pl-2">
+                        @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum','tata_usaha','kepala_sekolah']))
+                        <a href="{{ route('teachers.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('teachers.*') ? 'bg-gradient-to-r from-purple-500 to-violet-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-purple-50 hover:to-violet-50 hover:text-purple-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">badge</span> SDM & Pengajar
+                        </a>
+                        @endif
+                        <a href="{{ route('attendance.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('attendance.*') ? 'bg-gradient-to-r from-purple-500 to-violet-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-purple-50 hover:to-violet-50 hover:text-purple-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">fingerprint</span> Absensi Pegawai
+                        </a>
+                        @if(auth()->user()->hasAnyRole(['super_admin','tata_usaha']))
+                        <a href="{{ route('payroll.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('payroll.*') ? 'bg-gradient-to-r from-purple-500 to-violet-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-purple-50 hover:to-violet-50 hover:text-purple-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">account_balance_wallet</span> Penggajian
+                        </a>
+                        @endif
+                    </div>
                 </div>
 
-                {{-- PENGATURAN (Admin/Waka/TU only) --}}
+                {{-- PENGATURAN --}}
                 @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum','tata_usaha','kepala_sekolah']))
-                <div class="space-y-1 has-submenu {{ request()->routeIs('competency-skills.*', 'classes.*', 'subjects.*', 'academic-years.*') ? 'submenu-active' : '' }}">
-                    <p class="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Pengaturan</p>
-                    <button onclick="toggleSubmenu(this)" class="w-full flex items-center justify-between px-3 py-1.5 hover:bg-gray-100 rounded-md text-xs transition-colors group">
-                        <span class="flex items-center gap-3"><span class="material-symbols-outlined !text-lg text-gray-500 group-hover:text-[#1d63ed]">database</span> Master Data</span>
-                        <span class="material-symbols-outlined !text-sm rotate-icon">expand_more</span>
+                <div class="space-y-1">
+                    <button @click="pengaturan = !pengaturan" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#1d63ed] transition-colors rounded-lg hover:bg-gray-50">
+                        <span>⚙️ Pengaturan</span>
+                        <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="pengaturan ? 'rotate-180' : ''">expand_more</span>
                     </button>
-                    <div class="submenu-container ml-8 border-l border-gray-200 pl-2 flex flex-col gap-1">
-                        <a href="{{ route('competency-skills.index') }}" class="text-[11px] {{ request()->routeIs('competency-skills.*') ? 'text-[#1d63ed] font-semibold' : 'text-gray-500' }} hover:text-[#1d63ed] py-1">Kompetensi Keahlian</a>
-                        <a href="{{ route('classes.index') }}" class="text-[11px] {{ request()->routeIs('classes.*') ? 'text-[#1d63ed] font-semibold' : 'text-gray-500' }} hover:text-[#1d63ed] py-1">Kelas & Jurusan</a>
-                        <a href="{{ route('subjects.index') }}" class="text-[11px] {{ request()->routeIs('subjects.*') ? 'text-[#1d63ed] font-semibold' : 'text-gray-500' }} hover:text-[#1d63ed] py-1">Mata Pelajaran</a>
-                        <a href="{{ route('academic-years.index') }}" class="text-[11px] {{ request()->routeIs('academic-years.*') ? 'text-[#1d63ed] font-semibold' : 'text-gray-500' }} hover:text-[#1d63ed] py-1">Tahun Ajaran</a>
+                    <div x-show="pengaturan" x-transition.collapse class="space-y-0.5 pl-2">
+                        <div x-data="{ masterData: false }" class="space-y-0.5">
+                            <button @click="masterData = !masterData" class="w-full flex items-center justify-between px-3 py-1.5 text-gray-600 hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 hover:text-orange-700 rounded-md text-xs transition-all duration-200">
+                                <span class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined !text-base">database</span> Master Data
+                                </span>
+                                <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="masterData ? 'rotate-180' : ''">expand_more</span>
+                            </button>
+                            <div x-show="masterData" x-transition.collapse class="ml-6 border-l-2 border-gray-200 pl-3 space-y-0.5">
+                                <a href="{{ route('competency-skills.index') }}" class="block px-2 py-1 text-[11px] {{ request()->routeIs('competency-skills.*') ? 'text-orange-600 font-semibold' : 'text-gray-500 hover:text-orange-600' }} transition-colors">Kompetensi Keahlian</a>
+                                <a href="{{ route('classes.index') }}" class="block px-2 py-1 text-[11px] {{ request()->routeIs('classes.*') ? 'text-orange-600 font-semibold' : 'text-gray-500 hover:text-orange-600' }} transition-colors">Kelas & Jurusan</a>
+                                <a href="{{ route('subjects.index') }}" class="block px-2 py-1 text-[11px] {{ request()->routeIs('subjects.*') ? 'text-orange-600 font-semibold' : 'text-gray-500 hover:text-orange-600' }} transition-colors">Mata Pelajaran</a>
+                                <a href="{{ route('academic-years.index') }}" class="block px-2 py-1 text-[11px] {{ request()->routeIs('academic-years.*') ? 'text-orange-600 font-semibold' : 'text-gray-500 hover:text-orange-600' }} transition-colors">Tahun Ajaran</a>
+                            </div>
+                        </div>
+                        <a href="{{ route('announcements.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('announcements.*') ? 'bg-gradient-to-r from-orange-500 to-amber-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 hover:text-orange-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">campaign</span> Pengumuman
+                        </a>
+                        <a href="{{ route('reports.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('reports.*') ? 'bg-gradient-to-r from-orange-500 to-amber-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 hover:text-orange-700' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">assessment</span> Laporan
+                        </a>
                     </div>
-                    <a href="{{ route('announcements.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('announcements.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('announcements.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">campaign</span> Pengumuman
-                    </a>
-                    <a href="{{ route('reports.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('reports.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
-                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('reports.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">assessment</span> Laporan
-                    </a>
                 </div>
                 @endif
             </div>
