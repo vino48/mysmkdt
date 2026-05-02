@@ -44,6 +44,29 @@ class AchievementController extends Controller
         return redirect()->route('achievements.index')->with('success', 'Prestasi berhasil dicatat.');
     }
 
+    public function edit(StudentAchievement $achievement)
+    {
+        $students = Student::where('status', 'aktif')->orderBy('nama_lengkap')->get();
+        return view('achievements.form', compact('achievement', 'students'));
+    }
+
+    public function update(Request $request, StudentAchievement $achievement)
+    {
+        $validated = $request->validate([
+            'student_id' => 'required|exists:students,id',
+            'tanggal' => 'required|date',
+            'jenis' => 'required|in:akademik,non_akademik,keagamaan',
+            'nama_prestasi' => 'required|string|max:255',
+            'tingkat' => 'required|in:sekolah,kecamatan,kabupaten,provinsi,nasional,internasional',
+            'peringkat' => 'nullable|string|max:50',
+            'keterangan' => 'nullable',
+        ]);
+
+        $achievement->update($validated);
+
+        return redirect()->route('achievements.index')->with('success', 'Prestasi berhasil diperbarui.');
+    }
+
     public function destroy(StudentAchievement $achievement)
     {
         $achievement->delete();

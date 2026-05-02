@@ -61,4 +61,34 @@ class ViolationController extends Controller
         $violation->update(['status' => 'resolved']);
         return back()->with('success', 'Pelanggaran ditandai selesai.');
     }
+
+    public function edit(StudentViolation $violation)
+    {
+        $students = Student::where('status', 'aktif')->orderBy('nama_lengkap')->get();
+        return view('violations.form', compact('violation', 'students'));
+    }
+
+    public function update(Request $request, StudentViolation $violation)
+    {
+        $validated = $request->validate([
+            'student_id' => 'required|exists:students,id',
+            'tanggal' => 'required|date',
+            'kategori' => 'required|in:ringan,sedang,berat',
+            'pelanggaran' => 'required',
+            'poin' => 'required|integer|min:1',
+            'sanksi' => 'nullable',
+            'tindak_lanjut' => 'nullable',
+            'status' => 'nullable|in:open,resolved',
+        ]);
+
+        $violation->update($validated);
+
+        return redirect()->route('violations.index')->with('success', 'Pelanggaran berhasil diperbarui.');
+    }
+
+    public function destroy(StudentViolation $violation)
+    {
+        $violation->delete();
+        return back()->with('success', 'Pelanggaran berhasil dihapus.');
+    }
 }
