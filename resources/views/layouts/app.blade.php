@@ -237,6 +237,11 @@
                     <a href="{{ route('attendance.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('attendance.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('attendance.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">fingerprint</span> Absensi Pegawai
                     </a>
+                    @if(auth()->user()->hasAnyRole(['super_admin','tata_usaha']))
+                    <a href="{{ route('payroll.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('payroll.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('payroll.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">account_balance_wallet</span> Penggajian
+                    </a>
+                    @endif
                 </div>
 
                 {{-- PENGATURAN (Admin/Waka/TU only) --}}

@@ -32,6 +32,7 @@ use App\Http\Controllers\StudentAttendanceReportController;
 use App\Http\Controllers\StudentImportController;
 use App\Http\Controllers\HomeroomNoteController;
 use App\Http\Controllers\AttendanceTeachingController;
+use App\Http\Controllers\PayrollController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -154,6 +155,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/rapor', [RaporController::class, 'index'])->name('rapor.index');
     Route::get('/rapor/print', [RaporController::class, 'print'])->name('rapor.print');
     Route::get('/rapor/print-bulk', [RaporController::class, 'printBulk'])->name('rapor.print-bulk');
+
+    // ── Penggajian (Admin only) ──
+    Route::middleware('role:super_admin|tata_usaha')->group(function () {
+        Route::get('/payroll', [PayrollController::class, 'index'])->name('payroll.index');
+        Route::post('/payroll/generate', [PayrollController::class, 'generate'])->name('payroll.generate');
+        Route::post('/payroll/approve', [PayrollController::class, 'approve'])->name('payroll.approve');
+        Route::get('/payroll/components', [PayrollController::class, 'components'])->name('payroll.components');
+        Route::post('/payroll/components', [PayrollController::class, 'storeComponent'])->name('payroll.store-component');
+    });
 
     // ── Excel Export ──
     Route::get('/export/students', [ExportController::class, 'students'])->name('export.students');
