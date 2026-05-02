@@ -77,4 +77,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(PayrollRecord::class);
     }
+
+    public function teachingJournals()
+    {
+        return $this->hasMany(TeachingJournal::class, 'teacher_id');
+    }
+
+    public function lessonPlans()
+    {
+        return $this->hasMany(LessonPlan::class, 'teacher_id');
+    }
 }

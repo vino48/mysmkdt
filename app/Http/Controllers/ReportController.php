@@ -15,6 +15,8 @@ use App\Models\StudentAchievement;
 use App\Models\TeachingJournal;
 use App\Models\CounselingRecord;
 use App\Models\AcademicYear;
+use App\Models\Payment;
+use App\Models\LessonPlan;
 use Carbon\Carbon;
 
 class ReportController extends Controller
@@ -83,11 +85,76 @@ class ReportController extends Controller
                 ->pluck('total', 'tingkat'),
         ];
 
+        // Pembayaran SPP bulan ini
+        $paymentStats = [
+            'total_tagihan' => Payment::where('bulan', $bulanIni->format('Y-m'))->sum('nominal'),
+            'total_terbayar' => Payment::where('bulan', $bulanIni->format('Y-m'))->sum('jumlah_bayar'),
+            'lunas' => Payment::where('bulan', $bulanIni->format('Y-m'))->where('status', 'lunas')->count(),
+            'belum' => Payment::where('bulan', $bulanIni->format('Y-m'))->where('status', 'belum_bayar')->count(),
+        ];
+
+        // Nilai rata-rata per kelas
+        $nilaiPerKelas = ClassRoom::where('is_active', true)
+            ->withCount('students')
+            ->get()
+            ->map(function ($kelas) {
+                $avg = StudentScore::whereHas('student', fn($q) => $q->where('class_id', $kelas->id))
+                    ->avg('nilai');
+                $kelas->rata_rata = round($avg ?? 0, 1);
+                return $kelas;
+            })
+            ->sortByDesc('rata_rata');
+
+        // Top siswa bermasalah (poin tertinggi)
+        $topViolators = StudentViolation::selectRaw('student_id, sum(poin) as total_poin, count(*) as total_kasus')
+            ->groupBy('student_id')
+            ->orderByDesc('total_poin')
+            ->take(10)
+            ->with('student.classRoom')
+            ->get();
+
+        // Top siswa berprestasi
+        $topAchievers = StudentAchievement::selectRaw('student_id, count(*) as total_prestasi')
+            ->groupBy('student_id')
+            ->orderByDesc('total_prestasi')
+            ->take(10)
+            ->with('student.classRoom')
+            ->get();
+
+        // Efektivitas mengajar (jurnal per guru)
+        $teachingEffectiveness = User::whereHas('teachingJournals')
+            ->withCount(['teachingJournals' => fn($q) => $q->whereMonth('tanggal', $bulanIni->month)->whereYear('tanggal', $bulanIni->year)])
+            ->orderByDesc('teaching_journals_count')
+            ->take(10)
+            ->get();
+
+        // RPP/Modul Ajar status
+        $lessonPlanStats = [
+            'total' => LessonPlan::count(),
+            'draft' => LessonPlan::where('status', 'draft')->count(),
+            'final' => LessonPlan::where('status', 'final')->count(),
+        ];
+
+        // Pembayaran per kelas
+        $paymentPerKelas = ClassRoom::where('is_active', true)
+            ->get()
+            ->map(function ($kelas) use ($bulanIni) {
+                $payments = Payment::whereHas('student', fn($q) => $q->where('class_id', $kelas->id))
+                    ->where('bulan', $bulanIni->format('Y-m'));
+                $kelas->total_tagihan = $payments->sum('nominal');
+                $kelas->total_bayar = $payments->sum('jumlah_bayar');
+                $kelas->persen = $kelas->total_tagihan > 0 ? round(($kelas->total_bayar / $kelas->total_tagihan) * 100) : 0;
+                return $kelas;
+            })
+            ->sortByDesc('persen');
+
         return view('reports.index', compact(
             'stats', 'academicYear', 'bulanIni',
             'staffAttendance', 'studentAttendance',
             'journalCount', 'bkStats', 'siswaPerJurusan',
-            'violationStats', 'achievementStats'
+            'violationStats', 'achievementStats',
+            'paymentStats', 'nilaiPerKelas', 'topViolators', 'topAchievers',
+            'teachingEffectiveness', 'lessonPlanStats', 'paymentPerKelas'
         ));
     }
 }

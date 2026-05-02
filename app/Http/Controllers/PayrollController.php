@@ -115,6 +115,31 @@ class PayrollController extends Controller
         return redirect()->route('payroll.components')->with('success', 'Komponen gaji berhasil ditambahkan.');
     }
 
+    public function editComponent(PayrollComponent $component)
+    {
+        $components = PayrollComponent::orderBy('jenis')->orderBy('nama_komponen')->get();
+        return view('payroll.components', compact('components', 'component'));
+    }
+
+    public function updateComponent(Request $request, PayrollComponent $component)
+    {
+        $request->validate([
+            'kode_komponen' => 'required|max:20|unique:payroll_components,kode_komponen,' . $component->id,
+            'nama_komponen' => 'required',
+            'jenis' => 'required|in:tunjangan,potongan',
+            'nominal_default' => 'required|numeric|min:0',
+        ]);
+
+        $component->update($request->only('kode_komponen', 'nama_komponen', 'jenis', 'nominal_default'));
+        return redirect()->route('payroll.components')->with('success', 'Komponen gaji berhasil diperbarui.');
+    }
+
+    public function destroyComponent(PayrollComponent $component)
+    {
+        $component->delete();
+        return redirect()->route('payroll.components')->with('success', 'Komponen gaji berhasil dihapus.');
+    }
+
     public function approve(Request $request)
     {
         $request->validate(['periode' => 'required']);

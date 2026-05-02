@@ -128,4 +128,33 @@ class PaymentController extends Controller
         PaymentType::create($validated);
         return redirect()->route('payments.types')->with('success', 'Jenis pembayaran berhasil ditambahkan.');
     }
+
+    public function editType(PaymentType $paymentType)
+    {
+        $types = PaymentType::withCount('payments')->get();
+        return view('payments.types', compact('types', 'paymentType'));
+    }
+
+    public function updateType(Request $request, PaymentType $paymentType)
+    {
+        $validated = $request->validate([
+            'kode' => 'required|unique:payment_types,kode,' . $paymentType->id,
+            'nama' => 'required',
+            'nominal' => 'required|numeric|min:0',
+            'periode' => 'required|in:bulanan,tahunan,sekali',
+        ]);
+
+        $paymentType->update($validated);
+        return redirect()->route('payments.types')->with('success', 'Jenis pembayaran berhasil diperbarui.');
+    }
+
+    public function destroyType(PaymentType $paymentType)
+    {
+        if ($paymentType->payments()->exists()) {
+            return back()->with('error', 'Tidak dapat menghapus jenis pembayaran yang sudah memiliki transaksi.');
+        }
+
+        $paymentType->delete();
+        return redirect()->route('payments.types')->with('success', 'Jenis pembayaran berhasil dihapus.');
+    }
 }

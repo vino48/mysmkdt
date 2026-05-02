@@ -147,5 +147,195 @@
             </div>
         </div>
     </div>
+
+    <!-- Pembayaran SPP -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined !text-sm text-green-500">payments</span> Pembayaran SPP ({{ $bulanIni->translatedFormat('F Y') }})
+            </h3>
+            <div class="grid grid-cols-2 gap-3 mb-3">
+                <div class="text-center p-3 bg-green-50 rounded-lg">
+                    <p class="text-lg font-bold text-green-600">Rp {{ number_format($paymentStats['total_terbayar'], 0, ',', '.') }}</p>
+                    <p class="text-[9px] text-green-500 uppercase font-semibold">Terbayar</p>
+                </div>
+                <div class="text-center p-3 bg-red-50 rounded-lg">
+                    <p class="text-lg font-bold text-red-600">Rp {{ number_format($paymentStats['total_tagihan'] - $paymentStats['total_terbayar'], 0, ',', '.') }}</p>
+                    <p class="text-[9px] text-red-500 uppercase font-semibold">Belum Bayar</p>
+                </div>
+            </div>
+            <div class="flex justify-center gap-4 text-[10px]">
+                <span class="text-green-600 font-bold">✓ Lunas: {{ $paymentStats['lunas'] }}</span>
+                <span class="text-red-500 font-bold">✗ Belum: {{ $paymentStats['belum'] }}</span>
+            </div>
+            @if($paymentStats['total_tagihan'] > 0)
+            <div class="mt-3">
+                <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-green-400 to-emerald-500 rounded-full" style="width: {{ round(($paymentStats['total_terbayar'] / $paymentStats['total_tagihan']) * 100) }}%"></div>
+                </div>
+                <p class="text-[9px] text-gray-400 text-center mt-1">{{ round(($paymentStats['total_terbayar'] / $paymentStats['total_tagihan']) * 100) }}% terkumpul</p>
+            </div>
+            @endif
+        </div>
+
+        <!-- RPP/Modul Ajar Status -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined !text-sm text-purple-500">auto_stories</span> Modul Ajar / RPP
+            </h3>
+            <div class="grid grid-cols-3 gap-3">
+                <div class="text-center p-3 bg-blue-50 rounded-lg">
+                    <p class="text-2xl font-bold text-blue-600">{{ $lessonPlanStats['total'] }}</p>
+                    <p class="text-[9px] text-blue-500 uppercase font-semibold">Total</p>
+                </div>
+                <div class="text-center p-3 bg-amber-50 rounded-lg">
+                    <p class="text-2xl font-bold text-amber-600">{{ $lessonPlanStats['draft'] }}</p>
+                    <p class="text-[9px] text-amber-500 uppercase font-semibold">Draft</p>
+                </div>
+                <div class="text-center p-3 bg-green-50 rounded-lg">
+                    <p class="text-2xl font-bold text-green-600">{{ $lessonPlanStats['final'] }}</p>
+                    <p class="text-[9px] text-green-500 uppercase font-semibold">Final</p>
+                </div>
+            </div>
+            @if($lessonPlanStats['total'] > 0)
+            <div class="mt-3">
+                <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-green-400 to-emerald-500 rounded-full" style="width: {{ round(($lessonPlanStats['final'] / $lessonPlanStats['total']) * 100) }}%"></div>
+                </div>
+                <p class="text-[9px] text-gray-400 text-center mt-1">{{ round(($lessonPlanStats['final'] / $lessonPlanStats['total']) * 100) }}% finalisasi</p>
+            </div>
+            @endif
+        </div>
+    </div>
+
+    <!-- Nilai per Kelas & Pembayaran per Kelas -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <!-- Nilai Rata-rata per Kelas -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined !text-sm text-blue-500">grade</span> Rata-rata Nilai per Kelas
+            </h3>
+            <div class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar">
+                @foreach($nilaiPerKelas as $kelas)
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-medium text-slate-800">{{ $kelas->nama_kelas }}</span>
+                    <div class="flex items-center gap-2">
+                        <div class="w-20 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full {{ $kelas->rata_rata >= 75 ? 'bg-green-500' : ($kelas->rata_rata >= 60 ? 'bg-amber-500' : 'bg-red-500') }}" style="width: {{ $kelas->rata_rata }}%"></div>
+                        </div>
+                        <span class="text-xs font-bold {{ $kelas->rata_rata >= 75 ? 'text-green-600' : ($kelas->rata_rata >= 60 ? 'text-amber-600' : 'text-red-600') }} w-8 text-right">{{ $kelas->rata_rata }}</span>
+                    </div>
+                </div>
+                @endforeach
+                @if($nilaiPerKelas->isEmpty())
+                <p class="text-xs text-gray-400 text-center py-4">Belum ada data nilai</p>
+                @endif
+            </div>
+        </div>
+
+        <!-- Pembayaran per Kelas -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined !text-sm text-green-500">account_balance</span> Pembayaran per Kelas ({{ $bulanIni->translatedFormat('F') }})
+            </h3>
+            <div class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar">
+                @foreach($paymentPerKelas as $kelas)
+                @if($kelas->total_tagihan > 0)
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-medium text-slate-800">{{ $kelas->nama_kelas }}</span>
+                    <div class="flex items-center gap-2">
+                        <div class="w-20 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full {{ $kelas->persen >= 80 ? 'bg-green-500' : ($kelas->persen >= 50 ? 'bg-amber-500' : 'bg-red-500') }}" style="width: {{ $kelas->persen }}%"></div>
+                        </div>
+                        <span class="text-xs font-bold {{ $kelas->persen >= 80 ? 'text-green-600' : ($kelas->persen >= 50 ? 'text-amber-600' : 'text-red-600') }} w-8 text-right">{{ $kelas->persen }}%</span>
+                    </div>
+                </div>
+                @endif
+                @endforeach
+                @if($paymentPerKelas->where('total_tagihan', '>', 0)->isEmpty())
+                <p class="text-xs text-gray-400 text-center py-4">Belum ada data pembayaran</p>
+                @endif
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Siswa Bermasalah & Berprestasi -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <!-- Top Siswa Bermasalah -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined !text-sm text-red-500">warning</span> Top 10 Siswa Bermasalah
+            </h3>
+            <div class="space-y-2 max-h-56 overflow-y-auto custom-scrollbar">
+                @forelse($topViolators as $i => $v)
+                <div class="flex items-center justify-between py-1 {{ $i < 3 ? 'bg-red-50 -mx-2 px-2 rounded-lg' : '' }}">
+                    <div class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full {{ $i < 3 ? 'bg-red-500 text-white' : 'bg-gray-100 text-gray-500' }} flex items-center justify-center text-[9px] font-bold">{{ $i + 1 }}</span>
+                        <div>
+                            <p class="text-xs font-semibold text-slate-800">{{ $v->student->nama_lengkap ?? '-' }}</p>
+                            <p class="text-[9px] text-gray-400">{{ $v->student->classRoom->nama_kelas ?? '-' }}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs font-bold text-red-600">{{ $v->total_poin }} poin</span>
+                        <p class="text-[9px] text-gray-400">{{ $v->total_kasus }} kasus</p>
+                    </div>
+                </div>
+                @empty
+                <p class="text-xs text-gray-400 text-center py-4">Tidak ada data</p>
+                @endforelse
+            </div>
+        </div>
+
+        <!-- Top Siswa Berprestasi -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined !text-sm text-amber-500">star</span> Top 10 Siswa Berprestasi
+            </h3>
+            <div class="space-y-2 max-h-56 overflow-y-auto custom-scrollbar">
+                @forelse($topAchievers as $i => $a)
+                <div class="flex items-center justify-between py-1 {{ $i < 3 ? 'bg-amber-50 -mx-2 px-2 rounded-lg' : '' }}">
+                    <div class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full {{ $i < 3 ? 'bg-amber-500 text-white' : 'bg-gray-100 text-gray-500' }} flex items-center justify-center text-[9px] font-bold">{{ $i + 1 }}</span>
+                        <div>
+                            <p class="text-xs font-semibold text-slate-800">{{ $a->student->nama_lengkap ?? '-' }}</p>
+                            <p class="text-[9px] text-gray-400">{{ $a->student->classRoom->nama_kelas ?? '-' }}</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-amber-600">🏆 {{ $a->total_prestasi }} prestasi</span>
+                </div>
+                @empty
+                <p class="text-xs text-gray-400 text-center py-4">Tidak ada data</p>
+                @endforelse
+            </div>
+        </div>
+    </div>
+
+    <!-- Efektivitas Mengajar -->
+    <div class="bg-white border border-gray-200 rounded-xl p-5 mb-8">
+        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined !text-sm text-cyan-500">trending_up</span> Efektivitas Mengajar — Jurnal Bulan {{ $bulanIni->translatedFormat('F Y') }}
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-56 overflow-y-auto custom-scrollbar">
+            @forelse($teachingEffectiveness as $teacher)
+            <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 bg-cyan-100 text-cyan-600 rounded-full flex items-center justify-center text-[10px] font-bold">
+                        {{ substr($teacher->nama_lengkap, 0, 1) }}
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-800">{{ $teacher->nama_lengkap }}</p>
+                        <p class="text-[9px] text-gray-400">{{ $teacher->jabatan ?? 'Guru' }}</p>
+                    </div>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold {{ $teacher->teaching_journals_count >= 15 ? 'bg-green-50 text-green-600' : ($teacher->teaching_journals_count >= 8 ? 'bg-amber-50 text-amber-600' : 'bg-red-50 text-red-600') }}">
+                    {{ $teacher->teaching_journals_count }} jurnal
+                </span>
+            </div>
+            @empty
+            <p class="text-xs text-gray-400 text-center py-4 col-span-2">Belum ada data jurnal mengajar</p>
+            @endforelse
+        </div>
+    </div>
 </div>
 @endsection

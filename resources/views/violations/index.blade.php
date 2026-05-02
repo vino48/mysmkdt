@@ -69,6 +69,15 @@
                     @else
                     <span class="px-2 py-0.5 rounded bg-green-50 text-green-600 text-[10px] font-bold">Resolved</span>
                     @endif
+                    <a href="{{ route('violations.edit', $v) }}" class="px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-[10px] font-bold hover:bg-blue-100" title="Edit">
+                        <span class="material-symbols-outlined !text-sm">edit</span>
+                    </a>
+                    <form method="POST" action="{{ route('violations.destroy', $v) }}" class="inline" onsubmit="return confirm('Yakin hapus pelanggaran ini?')">
+                        @csrf @method('DELETE')
+                        <button class="px-2 py-0.5 bg-red-50 text-red-600 rounded text-[10px] font-bold hover:bg-red-100" title="Hapus">
+                            <span class="material-symbols-outlined !text-sm">delete</span>
+                        </button>
+                    </form>
                 </div>
             </div>
             <div class="mt-2 ml-12">

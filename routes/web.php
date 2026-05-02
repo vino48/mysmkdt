@@ -102,15 +102,22 @@ Route::middleware('auth')->group(function () {
         Route::get('/monitoring', [MonitoringController::class, 'index'])->name('monitoring.index');
     });
 
-    // ── Pelanggaran & Prestasi ──
-    Route::get('/violations', [ViolationController::class, 'index'])->name('violations.index');
-    Route::get('/violations/create', [ViolationController::class, 'create'])->name('violations.create');
-    Route::post('/violations', [ViolationController::class, 'store'])->name('violations.store');
-    Route::post('/violations/{violation}/resolve', [ViolationController::class, 'resolve'])->name('violations.resolve');
-    Route::get('/achievements', [AchievementController::class, 'index'])->name('achievements.index');
-    Route::get('/achievements/create', [AchievementController::class, 'create'])->name('achievements.create');
-    Route::post('/achievements', [AchievementController::class, 'store'])->name('achievements.store');
-    Route::delete('/achievements/{achievement}', [AchievementController::class, 'destroy'])->name('achievements.destroy');
+    // ── Pelanggaran & Prestasi (Admin, BK, Waka, Kepsek) ──
+    Route::middleware('role:super_admin|guru_bk|waka_kurikulum|kepala_sekolah')->group(function () {
+        Route::get('/violations', [ViolationController::class, 'index'])->name('violations.index');
+        Route::get('/violations/create', [ViolationController::class, 'create'])->name('violations.create');
+        Route::post('/violations', [ViolationController::class, 'store'])->name('violations.store');
+        Route::get('/violations/{violation}/edit', [ViolationController::class, 'edit'])->name('violations.edit');
+        Route::put('/violations/{violation}', [ViolationController::class, 'update'])->name('violations.update');
+        Route::delete('/violations/{violation}', [ViolationController::class, 'destroy'])->name('violations.destroy');
+        Route::post('/violations/{violation}/resolve', [ViolationController::class, 'resolve'])->name('violations.resolve');
+        Route::get('/achievements', [AchievementController::class, 'index'])->name('achievements.index');
+        Route::get('/achievements/create', [AchievementController::class, 'create'])->name('achievements.create');
+        Route::post('/achievements', [AchievementController::class, 'store'])->name('achievements.store');
+        Route::get('/achievements/{achievement}/edit', [AchievementController::class, 'edit'])->name('achievements.edit');
+        Route::put('/achievements/{achievement}', [AchievementController::class, 'update'])->name('achievements.update');
+        Route::delete('/achievements/{achievement}', [AchievementController::class, 'destroy'])->name('achievements.destroy');
+    });
 
     // ── Absensi Siswa ──
     Route::get('/student-attendance', [StudentAttendanceController::class, 'index'])->name('student-attendance.index');
@@ -152,16 +159,21 @@ Route::middleware('auth')->group(function () {
     Route::post('/payments/{payment}/pay', [PaymentController::class, 'pay'])->name('payments.pay');
     Route::get('/payments/types', [PaymentController::class, 'types'])->name('payments.types');
     Route::post('/payments/types', [PaymentController::class, 'storeType'])->name('payments.store-type');
+    Route::get('/payments/types/{paymentType}/edit', [PaymentController::class, 'editType'])->name('payments.edit-type');
+    Route::put('/payments/types/{paymentType}', [PaymentController::class, 'updateType'])->name('payments.update-type');
+    Route::delete('/payments/types/{paymentType}', [PaymentController::class, 'destroyType'])->name('payments.destroy-type');
 
     // ── Pengumuman ──
     Route::resource('announcements', AnnouncementController::class)->except('show');
 
-    // ── Surat Keterangan ──
-    Route::get('/letters', [LetterController::class, 'index'])->name('letters.index');
-    Route::get('/letters/create', [LetterController::class, 'create'])->name('letters.create');
-    Route::post('/letters', [LetterController::class, 'store'])->name('letters.store');
-    Route::get('/letters/{letter}/print', [LetterController::class, 'print'])->name('letters.print');
-    Route::delete('/letters/{letter}', [LetterController::class, 'destroy'])->name('letters.destroy');
+    // ── Surat Keterangan (Admin, TU, Kepsek) ──
+    Route::middleware('role:super_admin|tata_usaha|kepala_sekolah')->group(function () {
+        Route::get('/letters', [LetterController::class, 'index'])->name('letters.index');
+        Route::get('/letters/create', [LetterController::class, 'create'])->name('letters.create');
+        Route::post('/letters', [LetterController::class, 'store'])->name('letters.store');
+        Route::get('/letters/{letter}/print', [LetterController::class, 'print'])->name('letters.print');
+        Route::delete('/letters/{letter}', [LetterController::class, 'destroy'])->name('letters.destroy');
+    });
 
     // ── E-Rapor ──
     Route::get('/rapor', [RaporController::class, 'index'])->name('rapor.index');
@@ -175,6 +187,9 @@ Route::middleware('auth')->group(function () {
         Route::post('/payroll/approve', [PayrollController::class, 'approve'])->name('payroll.approve');
         Route::get('/payroll/components', [PayrollController::class, 'components'])->name('payroll.components');
         Route::post('/payroll/components', [PayrollController::class, 'storeComponent'])->name('payroll.store-component');
+        Route::get('/payroll/components/{component}/edit', [PayrollController::class, 'editComponent'])->name('payroll.edit-component');
+        Route::put('/payroll/components/{component}', [PayrollController::class, 'updateComponent'])->name('payroll.update-component');
+        Route::delete('/payroll/components/{component}', [PayrollController::class, 'destroyComponent'])->name('payroll.destroy-component');
     });
 
     // ── Excel Export ──

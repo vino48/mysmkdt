@@ -38,6 +38,15 @@
                     @if($a->peringkat)
                     <span class="px-2 py-0.5 rounded bg-yellow-50 text-yellow-700 text-[10px] font-bold">🏆 {{ $a->peringkat }}</span>
                     @endif
+                    <a href="{{ route('achievements.edit', $a) }}" class="px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-[10px] font-bold hover:bg-blue-100" title="Edit">
+                        <span class="material-symbols-outlined !text-sm">edit</span>
+                    </a>
+                    <form method="POST" action="{{ route('achievements.destroy', $a) }}" class="inline" onsubmit="return confirm('Yakin hapus prestasi ini?')">
+                        @csrf @method('DELETE')
+                        <button class="px-2 py-0.5 bg-red-50 text-red-600 rounded text-[10px] font-bold hover:bg-red-100" title="Hapus">
+                            <span class="material-symbols-outlined !text-sm">delete</span>
+                        </button>
+                    </form>
                 </div>
             </div>
             @if($a->keterangan)

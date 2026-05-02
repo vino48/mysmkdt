@@ -14,18 +14,24 @@
     @endif
 
     <div class="bg-white border border-gray-200 rounded-xl p-5 mb-6">
-        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Tambah Komponen</h3>
-        <form method="POST" action="{{ route('payroll.store-component') }}" class="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">
+            {{ isset($component) ? 'Edit Komponen' : 'Tambah Komponen' }}
+        </h3>
+        <form method="POST" action="{{ isset($component) ? route('payroll.update-component', $component) : route('payroll.store-component') }}" class="grid grid-cols-1 md:grid-cols-4 gap-3">
             @csrf
-            <input type="text" name="kode_komponen" placeholder="Kode (GP)" required class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
-            <input type="text" name="nama_komponen" placeholder="Nama Komponen" required class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
+            @if(isset($component)) @method('PUT') @endif
+            <input type="text" name="kode_komponen" placeholder="Kode (GP)" required value="{{ old('kode_komponen', $component->kode_komponen ?? '') }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
+            <input type="text" name="nama_komponen" placeholder="Nama Komponen" required value="{{ old('nama_komponen', $component->nama_komponen ?? '') }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
             <select name="jenis" required class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed]">
-                <option value="tunjangan">Tunjangan (+)</option>
-                <option value="potongan">Potongan (-)</option>
+                <option value="tunjangan" {{ (old('jenis', $component->jenis ?? '') == 'tunjangan') ? 'selected' : '' }}>Tunjangan (+)</option>
+                <option value="potongan" {{ (old('jenis', $component->jenis ?? '') == 'potongan') ? 'selected' : '' }}>Potongan (-)</option>
             </select>
             <div class="flex gap-2">
-                <input type="number" name="nominal_default" placeholder="Nominal" required class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed] flex-1">
-                <button type="submit" class="px-4 py-2 bg-[#1d63ed] text-white rounded-lg text-xs font-bold hover:bg-blue-700">Tambah</button>
+                <input type="number" name="nominal_default" placeholder="Nominal" required value="{{ old('nominal_default', $component->nominal_default ?? '') }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:border-[#1d63ed] flex-1">
+                <button type="submit" class="px-4 py-2 bg-[#1d63ed] text-white rounded-lg text-xs font-bold hover:bg-blue-700">{{ isset($component) ? 'Update' : 'Tambah' }}</button>
+                @if(isset($component))
+                <a href="{{ route('payroll.components') }}" class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-xs font-bold hover:bg-gray-200">Batal</a>
+                @endif
             </div>
         </form>
     </div>
@@ -38,6 +44,7 @@
                     <th class="text-left px-4 py-3 font-semibold text-gray-500 uppercase">Nama</th>
                     <th class="text-center px-4 py-3 font-semibold text-gray-500 uppercase">Jenis</th>
                     <th class="text-right px-4 py-3 font-semibold text-gray-500 uppercase">Nominal</th>
+                    <th class="text-center px-4 py-3 font-semibold text-gray-500 uppercase">Aksi</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -49,6 +56,19 @@
                         <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase {{ $comp->jenis == 'tunjangan' ? 'bg-green-50 text-green-600' : 'bg-red-50 text-red-600' }}">{{ $comp->jenis }}</span>
                     </td>
                     <td class="px-4 py-3 text-right font-mono">Rp {{ number_format($comp->nominal_default, 0, ',', '.') }}</td>
+                    <td class="px-4 py-3 text-center">
+                        <div class="flex items-center justify-center gap-1">
+                            <a href="{{ route('payroll.edit-component', $comp) }}" class="p-1 text-blue-500 hover:bg-blue-50 rounded" title="Edit">
+                                <span class="material-symbols-outlined !text-sm">edit</span>
+                            </a>
+                            <form method="POST" action="{{ route('payroll.destroy-component', $comp) }}" class="inline" onsubmit="return confirm('Yakin hapus komponen ini?')">
+                                @csrf @method('DELETE')
+                                <button class="p-1 text-red-500 hover:bg-red-50 rounded" title="Hapus">
+                                    <span class="material-symbols-outlined !text-sm">delete</span>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
                 </tr>
                 @endforeach
             </tbody>
