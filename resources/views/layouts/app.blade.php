@@ -199,6 +199,12 @@
                     <a href="{{ route('student-attendance.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('student-attendance.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('student-attendance.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">fact_check</span> Absensi Siswa
                     </a>
+                    <a href="{{ route('payments.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('payments.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('payments.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">payments</span> Pembayaran SPP
+                    </a>
+                    <a href="{{ route('announcements.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('announcements.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('announcements.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">campaign</span> Pengumuman
+                    </a>
                     <a href="{{ route('reports.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('reports.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('reports.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">assessment</span> Laporan
                     </a>

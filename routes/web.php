@@ -21,6 +21,8 @@ use App\Http\Controllers\ExportController;
 use App\Http\Controllers\MyScheduleController;
 use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\AnnouncementController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -97,6 +99,16 @@ Route::middleware('auth')->group(function () {
     // ── Profil ──
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+
+    // ── Pembayaran SPP ──
+    Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
+    Route::post('/payments/generate', [PaymentController::class, 'generate'])->name('payments.generate');
+    Route::post('/payments/{payment}/pay', [PaymentController::class, 'pay'])->name('payments.pay');
+    Route::get('/payments/types', [PaymentController::class, 'types'])->name('payments.types');
+    Route::post('/payments/types', [PaymentController::class, 'storeType'])->name('payments.store-type');
+
+    // ── Pengumuman ──
+    Route::resource('announcements', AnnouncementController::class)->except('show');
 
     // ── Excel Export ──
     Route::get('/export/students', [ExportController::class, 'students'])->name('export.students');
