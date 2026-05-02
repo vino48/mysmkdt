@@ -171,6 +171,9 @@
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('schedules.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">calendar_month</span> Jadwal Pelajaran
                     </a>
                     @if(auth()->user()->hasAnyRole(['super_admin','guru_mapel','waka_kurikulum']))
+                    <a href="{{ route('attendance-teaching.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('attendance-teaching.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('attendance-teaching.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">how_to_reg</span> Absensi Mengajar
+                    </a>
                     <a href="{{ route('journals.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('journals.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('journals.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">edit_note</span> Jurnal Mengajar
                     </a>

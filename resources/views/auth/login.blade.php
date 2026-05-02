@@ -19,7 +19,7 @@
             <div class="inline-flex items-center justify-center w-14 h-14 bg-[#1d63ed] rounded-xl mb-4 shadow-lg">
                 <span class="material-symbols-outlined text-white !text-3xl">grid_view</span>
             </div>
-            <h1 class="text-xl font-bold text-slate-800 tracking-tight">SIAKAD</h1>
+            <h1 class="text-xl font-bold text-slate-800 tracking-tight">My SMK DATA</h1>
             <p class="text-gray-400 text-xs mt-1">SMK Darut Taqwa Purwosari — Integrated Ecosystem</p>
         </div>
 
@@ -78,7 +78,7 @@
                 <div class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></div>
                 <span class="text-[10px] font-medium uppercase tracking-wider">System Online</span>
             </div>
-            <p class="text-[10px] text-gray-300 mt-2">© 2026 SIAKAD — SMK Darut Taqwa Purwosari</p>
+            <p class="text-[10px] text-gray-300 mt-2">© 2026 ICT Center SMK Darut Taqwa Purwosari</p>
         </div>
     </div>
 

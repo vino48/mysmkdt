@@ -31,6 +31,7 @@ use App\Http\Controllers\MonitoringController;
 use App\Http\Controllers\StudentAttendanceReportController;
 use App\Http\Controllers\StudentImportController;
 use App\Http\Controllers\HomeroomNoteController;
+use App\Http\Controllers\AttendanceTeachingController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -69,6 +70,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/attendance/checkin', [AttendanceController::class, 'checkin'])->name('attendance.checkin');
     Route::post('/attendance/checkout', [AttendanceController::class, 'checkout'])->name('attendance.checkout');
     Route::get('/attendance/report', [AttendanceController::class, 'report'])->name('attendance.report');
+
+    // ── Absensi Mengajar ──
+    Route::get('/attendance-teaching', [AttendanceTeachingController::class, 'index'])->name('attendance-teaching.index');
+    Route::post('/attendance-teaching/checkin', [AttendanceTeachingController::class, 'checkin'])->name('attendance-teaching.checkin');
+    Route::post('/attendance-teaching/update-status', [AttendanceTeachingController::class, 'updateStatus'])->name('attendance-teaching.update-status');
 
     // ── Jurnal Mengajar (Guru, Waka, Admin) ──
     Route::resource('journals', TeachingJournalController::class)->except('show');
