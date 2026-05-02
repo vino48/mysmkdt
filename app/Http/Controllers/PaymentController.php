@@ -19,6 +19,11 @@ class PaymentController extends Controller
 
         $query = Payment::with(['student.classRoom', 'paymentType']);
 
+        if ($request->filled('search')) {
+            $query->whereHas('student', fn($q) => $q->where('nama_lengkap', 'like', '%' . $request->search . '%')
+                                                     ->orWhere('nis', 'like', '%' . $request->search . '%'));
+        }
+
         if ($request->filled('class_id')) {
             $query->whereHas('student', fn($q) => $q->where('class_id', $request->class_id));
         }

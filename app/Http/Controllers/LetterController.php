@@ -9,11 +9,22 @@ use Illuminate\Http\Request;
 
 class LetterController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $letters = Letter::with(['student.classRoom', 'issuer'])
-            ->orderByDesc('tanggal_terbit')
-            ->paginate(20);
+        $query = Letter::with(['student.classRoom', 'issuer']);
+
+        if ($request->filled('search')) {
+            $query->where(function ($q) use ($request) {
+                $q->where('nomor_surat', 'like', '%' . $request->search . '%')
+                  ->orWhereHas('student', fn($sq) => $sq->where('nama_lengkap', 'like', '%' . $request->search . '%'));
+            });
+        }
+
+        if ($request->filled('jenis')) {
+            $query->where('jenis', $request->jenis);
+        }
+
+        $letters = $query->orderByDesc('tanggal_terbit')->paginate(20);
         return view('letters.index', compact('letters'));
     }
 

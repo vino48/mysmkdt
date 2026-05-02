@@ -15,10 +15,18 @@ class PayrollController extends Controller
     {
         $periode = $request->get('periode', Carbon::now()->format('Y-m'));
 
-        $records = PayrollRecord::with('user')
-            ->where('periode', $periode)
-            ->orderBy('user_id')
-            ->get();
+        $query = PayrollRecord::with('user')->where('periode', $periode);
+
+        if ($request->filled('search')) {
+            $query->whereHas('user', fn($q) => $q->where('nama_lengkap', 'like', '%' . $request->search . '%')
+                                                  ->orWhere('nip', 'like', '%' . $request->search . '%'));
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        $records = $query->orderBy('user_id')->get();
 
         $summary = [
             'total_records' => $records->count(),

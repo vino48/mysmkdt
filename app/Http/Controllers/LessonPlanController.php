@@ -11,13 +11,28 @@ use Illuminate\Http\Request;
 
 class LessonPlanController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
         $query = LessonPlan::with(['subject', 'classRoom', 'academicYear']);
 
         if (!$user->hasAnyRole(['super_admin', 'waka_kurikulum', 'kepala_sekolah'])) {
             $query->where('teacher_id', $user->id);
+        }
+
+        if ($request->filled('search')) {
+            $query->where(function ($q) use ($request) {
+                $q->where('topik', 'like', '%' . $request->search . '%')
+                  ->orWhere('tujuan_pembelajaran', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        if ($request->filled('subject_id')) {
+            $query->where('subject_id', $request->subject_id);
+        }
+
+        if ($request->filled('class_id')) {
+            $query->where('class_id', $request->class_id);
         }
 
         $plans = $query->orderByDesc('created_at')->paginate(15);

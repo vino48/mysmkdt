@@ -12,11 +12,22 @@ class SubjectController extends Controller
     {
         $query = Subject::with('competencySkill');
 
+        if ($request->filled('search')) {
+            $query->where(function ($q) use ($request) {
+                $q->where('nama_mapel', 'like', '%' . $request->search . '%')
+                  ->orWhere('kode_mapel', 'like', '%' . $request->search . '%');
+            });
+        }
+
         if ($request->filled('kategori')) {
             $query->where('kategori', $request->kategori);
         }
 
-        $subjects = $query->orderBy('kategori')->orderBy('nama_mapel')->get();
+        if ($request->filled('is_active')) {
+            $query->where('is_active', $request->is_active);
+        }
+
+        $subjects = $query->orderBy('kategori')->orderBy('nama_mapel')->paginate(25);
         return view('master.subjects.index', compact('subjects'));
     }
 

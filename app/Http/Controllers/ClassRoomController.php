@@ -9,13 +9,25 @@ use Illuminate\Http\Request;
 
 class ClassRoomController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $classes = ClassRoom::with(['competencySkill', 'waliKelas'])
-            ->orderBy('tingkat')
-            ->orderBy('nama_kelas')
-            ->get();
-        return view('master.classes.index', compact('classes'));
+        $query = ClassRoom::with(['competencySkill', 'waliKelas']);
+
+        if ($request->filled('search')) {
+            $query->where('nama_kelas', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->filled('tingkat')) {
+            $query->where('tingkat', $request->tingkat);
+        }
+
+        if ($request->filled('competency_skill_id')) {
+            $query->where('competency_skill_id', $request->competency_skill_id);
+        }
+
+        $classes = $query->orderBy('tingkat')->orderBy('nama_kelas')->paginate(25);
+        $skills = CompetencySkill::where('is_active', true)->get();
+        return view('master.classes.index', compact('classes', 'skills'));
     }
 
     public function create()
