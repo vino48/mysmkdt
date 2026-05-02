@@ -182,6 +182,7 @@
                 kepegawaian: {{ request()->routeIs('teachers.*', 'attendance.*', 'payroll.*') ? 'true' : 'false' }},
                 sarpras: {{ request()->routeIs('assets.*', 'asset-loans.*', 'maintenance.*', 'procurement.*') ? 'true' : 'false' }},
                 humas: {{ request()->routeIs('events.*', 'alumni.*', 'partnerships.*') ? 'true' : 'false' }},
+                bk: {{ request()->routeIs('bk.*') ? 'true' : 'false' }},
                 pengaturan: {{ request()->routeIs('academic-years.*', 'competency-skills.*', 'classes.*', 'subjects.*', 'announcements.*', 'reports.*') ? 'true' : 'false' }}
             }" x-cloak>
                 
@@ -335,6 +336,36 @@
                         </a>
                     </div>
                 </div>
+
+                {{-- BK + DMS --}}
+                @if(auth()->user()->hasAnyRole(['super_admin','guru_bk','kepala_sekolah']))
+                <div class="space-y-1">
+                    <button @click="bk = !bk" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#033E8C] transition-colors rounded-lg hover:bg-gray-50">
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined !text-sm">psychology</span> BK & DMS</span>
+                        <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="bk ? 'rotate-180' : ''">expand_more</span>
+                    </button>
+                    <div x-show="bk" x-transition.collapse class="space-y-0.5 pl-2">
+                        <a href="{{ route('bk.dashboard') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('bk.dashboard') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">dashboard</span> Dashboard BK
+                        </a>
+                        <a href="{{ route('bk.sessions.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('bk.sessions.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">chat</span> Konseling
+                        </a>
+                        <a href="{{ route('bk.service-plans.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('bk.service-plans.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">assignment</span> RPL
+                        </a>
+                        <a href="{{ route('bk.referrals.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('bk.referrals.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">forward_to_inbox</span> Rujukan
+                        </a>
+                        <a href="{{ route('bk.appointments.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('bk.appointments.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">calendar_month</span> Janji Temu
+                        </a>
+                        <a href="{{ route('bk.documents.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('bk.documents.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">folder</span> Arsip Dokumen
+                        </a>
+                    </div>
+                </div>
+                @endif
 
                 {{-- PENGATURAN --}}
                 @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum','tata_usaha','kepala_sekolah']))

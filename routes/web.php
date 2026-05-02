@@ -246,6 +246,54 @@ Route::middleware('auth')->group(function () {
     Route::delete('/alumni/{alumnus}', [AlumniController::class, 'destroy'])->name('alumni.destroy');
     Route::resource('partnerships', PartnershipController::class)->except('show');
 
+    // ── BK + DMS (Guru BK, Kepsek, Admin) ──
+    Route::middleware('role:super_admin|guru_bk|kepala_sekolah')->prefix('bk')->name('bk.')->group(function () {
+        Route::get('/dashboard', [App\Http\Controllers\BkDashboardController::class, 'index'])->name('dashboard');
+        
+        // Konseling Sessions
+        Route::get('/sessions', [App\Http\Controllers\BkSessionController::class, 'index'])->name('sessions.index');
+        Route::get('/sessions/create', [App\Http\Controllers\BkSessionController::class, 'create'])->name('sessions.create');
+        Route::post('/sessions', [App\Http\Controllers\BkSessionController::class, 'store'])->name('sessions.store');
+        Route::get('/sessions/{session}/edit', [App\Http\Controllers\BkSessionController::class, 'edit'])->name('sessions.edit');
+        Route::put('/sessions/{session}', [App\Http\Controllers\BkSessionController::class, 'update'])->name('sessions.update');
+        Route::delete('/sessions/{session}', [App\Http\Controllers\BkSessionController::class, 'destroy'])->name('sessions.destroy');
+        
+        // RPL (Rencana Pelayanan)
+        Route::get('/service-plans', [App\Http\Controllers\BkServicePlanController::class, 'index'])->name('service-plans.index');
+        Route::get('/service-plans/create', [App\Http\Controllers\BkServicePlanController::class, 'create'])->name('service-plans.create');
+        Route::post('/service-plans', [App\Http\Controllers\BkServicePlanController::class, 'store'])->name('service-plans.store');
+        Route::get('/service-plans/{servicePlan}/edit', [App\Http\Controllers\BkServicePlanController::class, 'edit'])->name('service-plans.edit');
+        Route::put('/service-plans/{servicePlan}', [App\Http\Controllers\BkServicePlanController::class, 'update'])->name('service-plans.update');
+        Route::delete('/service-plans/{servicePlan}', [App\Http\Controllers\BkServicePlanController::class, 'destroy'])->name('service-plans.destroy');
+        
+        // Rujukan (Referrals)
+        Route::get('/referrals', [App\Http\Controllers\BkReferralController::class, 'index'])->name('referrals.index');
+        Route::get('/referrals/create', [App\Http\Controllers\BkReferralController::class, 'create'])->name('referrals.create');
+        Route::post('/referrals', [App\Http\Controllers\BkReferralController::class, 'store'])->name('referrals.store');
+        Route::get('/referrals/{referral}/edit', [App\Http\Controllers\BkReferralController::class, 'edit'])->name('referrals.edit');
+        Route::put('/referrals/{referral}', [App\Http\Controllers\BkReferralController::class, 'update'])->name('referrals.update');
+        Route::delete('/referrals/{referral}', [App\Http\Controllers\BkReferralController::class, 'destroy'])->name('referrals.destroy');
+        
+        // Janji Temu (Appointments)
+        Route::get('/appointments', [App\Http\Controllers\BkAppointmentController::class, 'index'])->name('appointments.index');
+        Route::get('/appointments/create', [App\Http\Controllers\BkAppointmentController::class, 'create'])->name('appointments.create');
+        Route::post('/appointments', [App\Http\Controllers\BkAppointmentController::class, 'store'])->name('appointments.store');
+        Route::get('/appointments/{appointment}/edit', [App\Http\Controllers\BkAppointmentController::class, 'edit'])->name('appointments.edit');
+        Route::put('/appointments/{appointment}', [App\Http\Controllers\BkAppointmentController::class, 'update'])->name('appointments.update');
+        Route::delete('/appointments/{appointment}', [App\Http\Controllers\BkAppointmentController::class, 'destroy'])->name('appointments.destroy');
+        Route::post('/appointments/{appointment}/approve', [App\Http\Controllers\BkAppointmentController::class, 'approve'])->name('appointments.approve');
+        
+        // DMS (Document Management)
+        Route::get('/documents', [App\Http\Controllers\DocumentController::class, 'index'])->name('documents.index');
+        Route::get('/documents/upload', [App\Http\Controllers\DocumentController::class, 'create'])->name('documents.create');
+        Route::post('/documents', [App\Http\Controllers\DocumentController::class, 'store'])->name('documents.store');
+        Route::get('/documents/{document}/download', [App\Http\Controllers\DocumentController::class, 'download'])->name('documents.download');
+        Route::delete('/documents/{document}', [App\Http\Controllers\DocumentController::class, 'destroy'])->name('documents.destroy');
+        Route::get('/documents/folders', [App\Http\Controllers\DocumentController::class, 'folders'])->name('documents.folders');
+        Route::post('/documents/folders', [App\Http\Controllers\DocumentController::class, 'storeFolder'])->name('documents.store-folder');
+        Route::delete('/documents/folders/{folder}', [App\Http\Controllers\DocumentController::class, 'destroyFolder'])->name('documents.destroy-folder');
+    });
+
     // ── Excel Export ──
     Route::get('/export/students', [ExportController::class, 'students'])->name('export.students');
     Route::get('/export/scores', [ExportController::class, 'scores'])->name('export.scores');
