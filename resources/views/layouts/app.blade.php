@@ -211,6 +211,12 @@
                     <a href="{{ route('student-attendance.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('student-attendance.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('student-attendance.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">fact_check</span> Absensi Siswa
                     </a>
+                    <a href="{{ route('violations.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('violations.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('violations.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">gavel</span> Pelanggaran
+                    </a>
+                    <a href="{{ route('achievements.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('achievements.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('achievements.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">emoji_events</span> Prestasi
+                    </a>
                     @if(auth()->user()->hasAnyRole(['super_admin','guru_bk','kepala_sekolah']))
                     <a href="{{ route('counseling.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('counseling.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('counseling.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">psychology</span> Bimbingan BK

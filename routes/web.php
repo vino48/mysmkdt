@@ -33,6 +33,8 @@ use App\Http\Controllers\StudentImportController;
 use App\Http\Controllers\HomeroomNoteController;
 use App\Http\Controllers\AttendanceTeachingController;
 use App\Http\Controllers\PayrollController;
+use App\Http\Controllers\ViolationController;
+use App\Http\Controllers\AchievementController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -99,6 +101,16 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:super_admin|waka_kurikulum|kepala_sekolah')->group(function () {
         Route::get('/monitoring', [MonitoringController::class, 'index'])->name('monitoring.index');
     });
+
+    // ── Pelanggaran & Prestasi ──
+    Route::get('/violations', [ViolationController::class, 'index'])->name('violations.index');
+    Route::get('/violations/create', [ViolationController::class, 'create'])->name('violations.create');
+    Route::post('/violations', [ViolationController::class, 'store'])->name('violations.store');
+    Route::post('/violations/{violation}/resolve', [ViolationController::class, 'resolve'])->name('violations.resolve');
+    Route::get('/achievements', [AchievementController::class, 'index'])->name('achievements.index');
+    Route::get('/achievements/create', [AchievementController::class, 'create'])->name('achievements.create');
+    Route::post('/achievements', [AchievementController::class, 'store'])->name('achievements.store');
+    Route::delete('/achievements/{achievement}', [AchievementController::class, 'destroy'])->name('achievements.destroy');
 
     // ── Absensi Siswa ──
     Route::get('/student-attendance', [StudentAttendanceController::class, 'index'])->name('student-attendance.index');
