@@ -7,10 +7,19 @@
     <title>SIAKAD | SMK Darut Taqwa Purwosari</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                fontFamily: {
+                    sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                },
+            }
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0,0" />
 
     <style>
         body { font-family: 'Inter', sans-serif; }
@@ -177,7 +186,7 @@
                 {{-- AKADEMIK --}}
                 <div class="space-y-1">
                     <button @click="akademik = !akademik" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#1d63ed] transition-colors rounded-lg hover:bg-gray-50">
-                        <span>📚 Akademik</span>
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined !text-sm">menu_book</span> Akademik</span>
                         <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="akademik ? 'rotate-180' : ''">expand_more</span>
                     </button>
                     <div x-show="akademik" x-transition.collapse class="space-y-0.5 pl-2">
@@ -219,7 +228,7 @@
                 {{-- KESISWAAN --}}
                 <div class="space-y-1">
                     <button @click="kesiswaan = !kesiswaan" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#1d63ed] transition-colors rounded-lg hover:bg-gray-50">
-                        <span>👥 Kesiswaan</span>
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined !text-sm">groups</span> Kesiswaan</span>
                         <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="kesiswaan ? 'rotate-180' : ''">expand_more</span>
                     </button>
                     <div x-show="kesiswaan" x-transition.collapse class="space-y-0.5 pl-2">
@@ -254,7 +263,7 @@
                 {{-- KEPEGAWAIAN --}}
                 <div class="space-y-1">
                     <button @click="kepegawaian = !kepegawaian" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#1d63ed] transition-colors rounded-lg hover:bg-gray-50">
-                        <span>👔 Kepegawaian</span>
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined !text-sm">badge</span> Kepegawaian</span>
                         <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="kepegawaian ? 'rotate-180' : ''">expand_more</span>
                     </button>
                     <div x-show="kepegawaian" x-transition.collapse class="space-y-0.5 pl-2">
@@ -277,7 +286,7 @@
                 {{-- SARPRAS --}}
                 <div class="space-y-1">
                     <button @click="sarpras = !sarpras" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#1d63ed] transition-colors rounded-lg hover:bg-gray-50">
-                        <span>🏗️ Sarpras</span>
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined !text-sm">domain</span> Sarpras</span>
                         <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="sarpras ? 'rotate-180' : ''">expand_more</span>
                     </button>
                     <div x-show="sarpras" x-transition.collapse class="space-y-0.5 pl-2">
@@ -300,7 +309,7 @@
                 @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum','tata_usaha','kepala_sekolah']))
                 <div class="space-y-1">
                     <button @click="pengaturan = !pengaturan" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#1d63ed] transition-colors rounded-lg hover:bg-gray-50">
-                        <span>⚙️ Pengaturan</span>
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined !text-sm">settings</span> Pengaturan</span>
                         <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="pengaturan ? 'rotate-180' : ''">expand_more</span>
                     </button>
                     <div x-show="pengaturan" x-transition.collapse class="space-y-0.5 pl-2">
