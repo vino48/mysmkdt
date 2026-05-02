@@ -61,17 +61,20 @@ php artisan serve
 ### Akademik
 - **Jadwal Pelajaran** — CRUD + import Excel + cetak PDF per kelas
 - **Jadwal Saya** — Personal schedule guru + cetak PDF
+- **Absensi Mengajar** — Guru check-in per jam pelajaran + status oleh piket/waka
 - **Jurnal Mengajar** — Catatan harian per jadwal
 - **Modul Ajar (Kurikulum Merdeka)** — CP, TP, ATP, asesmen formatif/sumatif, P3, diferensiasi
 - **Nilai Siswa** — Input batch (tugas/UTS/UAS/praktik) per kelas per mapel
 - **E-Rapor** — Cetak rapor per siswa atau bulk per kelas (PDF)
-- **Catatan Wali Kelas** — Catatan akademik, sikap, kehadiran, rekomendasi
-- **Monitoring Guru** — Kelengkapan jurnal & RPP per guru
+- **Catatan Wali Kelas** — Multi-guru (wali + pengampu), bahan pertimbangan penilaian
+- **Monitoring Guru** — Kelengkapan jurnal & modul ajar per guru
 - **Kenaikan Kelas** — Proses naik/tinggal/lulus/pindah
 
 ### Kesiswaan
 - **Data Siswa** — CRUD + search + filter + import Excel + export Excel
 - **Absensi Siswa** — Input H/I/S/A per kelas + rekap bulanan + PDF
+- **Pelanggaran/Tata Tertib** — Sistem poin (ringan/sedang/berat) + sanksi + top violators
+- **Prestasi Siswa** — Akademik/non-akademik/keagamaan + tingkat (sekolah s/d internasional)
 - **Bimbingan BK** — Catatan konseling + rekap + follow-up kasus
 - **Surat Keterangan** — Generate nomor otomatis + cetak PDF (4 jenis)
 - **Pembayaran SPP** — Jenis bayar, generate tagihan, verifikasi
@@ -79,6 +82,7 @@ php artisan serve
 ### Kepegawaian
 - **SDM & Pengajar** — CRUD guru/pegawai
 - **Absensi Pegawai** — Check-in/out + rekap bulanan + PDF
+- **Penggajian** — Komponen gaji, generate slip bulk, approve
 
 ### Pengaturan
 - **Master Data** — Kompetensi keahlian, kelas, mata pelajaran, tahun ajaran
@@ -113,7 +117,7 @@ php artisan serve
 | PDF Rapor | A4 Portrait | Per siswa (nilai + predikat) |
 | PDF Surat | A4 Portrait | 4 jenis (aktif/lulus/izin/pindah) |
 
-## Database (25 Tables)
+## Database (27 Tables)
 
 ```
 users, sessions, password_reset_tokens, cache, jobs, job_batches, failed_jobs
@@ -122,6 +126,7 @@ attendance_structural, attendance_teaching, student_attendances
 teaching_journals, lesson_plans, student_scores
 counseling_records, homeroom_notes
 payment_types, payments, announcements, letters
+student_violations, student_achievements
 permissions, roles, model_has_permissions, model_has_roles, role_has_permissions
 ```
 
@@ -129,8 +134,8 @@ permissions, roles, model_has_permissions, model_has_roles, role_has_permissions
 
 ```
 app/
-├── Http/Controllers/ (27 controllers)
-├── Models/ (20 models)
+├── Http/Controllers/ (30 controllers)
+├── Models/ (22 models)
 ├── Imports/ (2: ScheduleImport, StudentsImport)
 ├── Exports/ (2: StudentsExport, ScoresExport)
 database/
