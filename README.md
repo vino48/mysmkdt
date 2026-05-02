@@ -17,6 +17,7 @@ COLOR BRANDING /COMPONENT
 #048ABF WARNA SKUNDER
 #F2B90C AKSEN, PENGUAT, NOTIF
 #8B3A8C PENDUKUNG
+#F2F2F2 WARNA DASAR ATAU CONTENT ATAU NETRAL
 
 #048ABF #F2B90C BAHAN GRADASI WARNA BISA BUAT APAPUN SEMUA COMPONENT DAN DISESUAIKAN
 ## Instalasi
@@ -64,38 +65,49 @@ php artisan serve
 | **guru_bk** | Bimbingan konseling, rekap, follow-up |
 | **tata_usaha** | Master data, surat, pembayaran, siswa |
 
-## Modul Sistem
+## Modul Sistem (7 Modul Utama)
 
-### Akademik
+### 📖 Akademik
 - **Jadwal Pelajaran** — CRUD + import Excel + cetak PDF per kelas
 - **Jadwal Saya** — Personal schedule guru + cetak PDF
-- **Absensi Mengajar** — Guru check-in per jam pelajaran + status oleh piket/waka
-- **Jurnal Mengajar** — Catatan harian per jadwal
-- **Modul Ajar (Kurikulum Merdeka)** — CP, TP, ATP, asesmen formatif/sumatif, P3, diferensiasi
+- **Absensi Mengajar** — Guru check-in per jam pelajaran
+- **Jurnal Mengajar** — Catatan harian per jadwal + Excel export
+- **Modul Ajar (Kurikulum Merdeka)** — CP, TP, ATP, asesmen + approval workflow + PDF export
 - **Nilai Siswa** — Input batch (tugas/UTS/UAS/praktik) per kelas per mapel
 - **E-Rapor** — Cetak rapor per siswa atau bulk per kelas (PDF)
-- **Catatan Wali Kelas** — Multi-guru (wali + pengampu), bahan pertimbangan penilaian
-- **Monitoring Guru** — Kelengkapan jurnal & modul ajar per guru
+- **Catatan Wali Kelas** — Multi-guru (wali + pengampu)
+- **Monitoring Guru** — Kelengkapan jurnal & RPP + detail drill-down per guru
 - **Kenaikan Kelas** — Proses naik/tinggal/lulus/pindah
 
-### Kesiswaan
-- **Data Siswa** — CRUD + search + filter + import Excel + export Excel
-- **Absensi Siswa** — Input H/I/S/A per kelas + rekap bulanan + PDF
-- **Pelanggaran/Tata Tertib** — Sistem poin (ringan/sedang/berat) + sanksi + top violators
-- **Prestasi Siswa** — Akademik/non-akademik/keagamaan + tingkat (sekolah s/d internasional)
-- **Bimbingan BK** — Catatan konseling + rekap + follow-up kasus
+### 👥 Kesiswaan
+- **Data Siswa** — CRUD + search + filter + import/export Excel
+- **Absensi Siswa** — Input H/I/S/A per kelas + rekap bulanan + PDF + Excel
+- **Pelanggaran** — Sistem poin (ringan/sedang/berat) + sanksi + CRUD + Excel
+- **Prestasi** — Akademik/non-akademik/keagamaan + CRUD + Excel
+- **Bimbingan BK** — Catatan konseling + rekap + follow-up + Excel
 - **Surat Keterangan** — Generate nomor otomatis + cetak PDF (4 jenis)
-- **Pembayaran SPP** — Jenis bayar, generate tagihan, verifikasi
+- **Pembayaran SPP** — Jenis bayar, generate tagihan, verifikasi + Excel
 
-### Kepegawaian
-- **SDM & Pengajar** — CRUD guru/pegawai
+### 🪪 Kepegawaian
+- **SDM & Pengajar** — CRUD guru/pegawai + Excel export
 - **Absensi Pegawai** — Check-in/out + rekap bulanan + PDF
-- **Penggajian** — Komponen gaji, generate slip bulk, approve
+- **Penggajian** — Komponen gaji, generate slip bulk, approve, PDF slip individual + Excel
 
-### Pengaturan
+### 🏢 Sarpras (Sarana & Prasarana)
+- **Inventaris Aset** — CRUD + kategori + search/filter + summary stats
+- **Peminjaman** — Pinjam/kembalikan + tracking status + terlambat detection
+- **Maintenance** — Lapor kerusakan + update status + biaya tracking
+- **Pengadaan** — Ajukan + approval workflow + tracking status
+
+### 📢 Humas (Hubungan Masyarakat)
+- **Event & Kegiatan** — CRUD + kategori + status workflow + anggaran
+- **Database Alumni** — Tracer study (kuliah/bekerja/wirausaha) + search/filter
+- **Kerjasama & MoU** — Data mitra (DU/DI, PT, Pemerintah) + tracking MoU
+
+### ⚙️ Pengaturan
 - **Master Data** — Kompetensi keahlian, kelas, mata pelajaran, tahun ajaran
 - **Pengumuman** — CRUD dengan kategori & prioritas
-- **Laporan** — Executive summary semua modul
+- **Laporan** — Executive summary 14 section + Chart.js grafik
 
 ## Data Seeded
 
@@ -118,14 +130,24 @@ php artisan serve
 | Import Siswa | .xlsx | nis, nama_lengkap, jenis_kelamin, kelas, dll |
 | Export Siswa | .xlsx | Per kelas atau semua |
 | Export Nilai | .xlsx | Per kelas per mapel |
+| Export Guru | .xlsx | Data lengkap guru/pegawai |
+| Export Pelanggaran | .xlsx | Filter by kategori/status |
+| Export Prestasi | .xlsx | Filter by jenis/tingkat |
+| Export BK | .xlsx | Data konseling |
+| Export Jurnal | .xlsx | Jurnal mengajar |
+| Export Pembayaran | .xlsx | Filter by bulan/kelas/status |
+| Export Payroll | .xlsx | Per periode |
+| Export Absensi Siswa | .xlsx | Per tanggal/kelas |
 | PDF Absensi Pegawai | A4 Landscape | Rekap bulanan |
 | PDF Absensi Siswa | A4 Landscape | Rekap per kelas per bulan |
 | PDF Jadwal Kelas | A4 Landscape | Per kelas |
 | PDF Jadwal Guru | A4 Portrait | Per guru |
-| PDF Rapor | A4 Portrait | Per siswa (nilai + predikat) |
-| PDF Surat | A4 Portrait | 4 jenis (aktif/lulus/izin/pindah) |
+| PDF Rapor | A4 Portrait | Per siswa + bulk per kelas |
+| PDF Surat | A4 Portrait | 4 jenis surat keterangan |
+| PDF Modul Ajar | A4 Portrait | Format Kurikulum Merdeka |
+| PDF Slip Gaji | A4 Portrait | Per pegawai per periode |
 
-## Database (27 Tables)
+## Database (35 Tables)
 
 ```
 users, sessions, password_reset_tokens, cache, jobs, job_batches, failed_jobs
@@ -133,8 +155,10 @@ academic_years, competency_skills, classes, subjects, students, schedules
 attendance_structural, attendance_teaching, student_attendances
 teaching_journals, lesson_plans, student_scores
 counseling_records, homeroom_notes
-payment_types, payments, announcements, letters
-student_violations, student_achievements
+payment_types, payments, payroll_components, payroll_records
+announcements, letters, student_violations, student_achievements
+asset_categories, assets, asset_loans, asset_maintenances, procurements
+events, alumni, partnerships
 permissions, roles, model_has_permissions, model_has_roles, role_has_permissions
 ```
 
@@ -142,20 +166,21 @@ permissions, roles, model_has_permissions, model_has_roles, role_has_permissions
 
 ```
 app/
-├── Http/Controllers/ (30 controllers)
-├── Models/ (22 models)
+├── Http/Controllers/ (42 controllers)
+├── Models/ (31 models)
 ├── Imports/ (2: ScheduleImport, StudentsImport)
-├── Exports/ (2: StudentsExport, ScoresExport)
+├── Exports/ (10: Students, Scores, Teachers, Violations, Achievements, Counseling, Journals, Payments, Payroll, StudentAttendance)
 database/
-├── migrations/ (25 files)
-├── seeders/ (8 seeders)
+├── migrations/ (35 files)
+├── seeders/ (12 seeders)
 resources/views/
-├── layouts/ (app.blade.php)
+├── layouts/ (app.blade.php — sidebar accordion, global flash)
 ├── auth/ (login)
-├── dashboard.blade.php
+├── dashboard.blade.php (Chart.js + widgets)
 ├── master/ (students, teachers, classes, subjects, competency-skills, academic-years)
 ├── schedules/ (index, form, import)
 ├── attendance/ (index, report)
+├── attendance-teaching/ (index)
 ├── student-attendance/ (index, report)
 ├── journals/ (index, form)
 ├── lesson-plans/ (index, form)
@@ -163,17 +188,22 @@ resources/views/
 ├── rapor/ (index)
 ├── counseling/ (index, form, recap, follow-up)
 ├── homeroom/ (index, form)
+├── violations/ (index, form)
+├── achievements/ (index, form)
 ├── payments/ (index, types)
+├── payroll/ (index, components)
 ├── announcements/ (index, form)
 ├── letters/ (index, form)
-├── monitoring/ (index)
+├── monitoring/ (index, show)
 ├── promotion/ (index, show)
 ├── reports/ (index)
 ├── profile/ (show)
 ├── my-schedule/ (index)
-├── pdf/ (7 templates)
+├── sarpras/ (assets, categories, loans, maintenance, procurement)
+├── humas/ (events, alumni, partnerships)
+├── pdf/ (9 templates)
 ├── errors/ (403)
-├── components/ (data-table)
+├── components/ (data-table, print-preview)
 ```
 
 ## License

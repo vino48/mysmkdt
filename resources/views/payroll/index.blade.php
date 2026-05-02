@@ -72,6 +72,7 @@
                     <th class="text-right px-4 py-3 font-semibold text-gray-500 uppercase hidden lg:table-cell">Potongan</th>
                     <th class="text-right px-4 py-3 font-semibold text-gray-500 uppercase">Gaji Bersih</th>
                     <th class="text-center px-4 py-3 font-semibold text-gray-500 uppercase">Status</th>
+                    <th class="text-center px-4 py-3 font-semibold text-gray-500 uppercase">Aksi</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -88,9 +89,14 @@
                     <td class="px-4 py-3 text-center">
                         <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase {{ $record->status == 'approved' ? 'bg-green-50 text-green-600' : 'bg-amber-50 text-amber-600' }}">{{ $record->status }}</span>
                     </td>
+                    <td class="px-4 py-3 text-center">
+                        <a href="{{ route('payroll.slip', $record) }}" class="inline-flex items-center gap-1 px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-[10px] font-bold hover:bg-blue-100" title="Cetak Slip">
+                            <span class="material-symbols-outlined !text-sm">receipt_long</span> Slip
+                        </a>
+                    </td>
                 </tr>
                 @empty
-                <tr><td colspan="6" class="px-4 py-8 text-center text-gray-400">Belum ada data. Klik "Generate Slip Gaji" untuk membuat.</td></tr>
+                <tr><td colspan="7" class="px-4 py-8 text-center text-gray-400">Belum ada data. Klik "Generate Slip Gaji" untuk membuat.</td></tr>
                 @endforelse
             </tbody>
         </table>

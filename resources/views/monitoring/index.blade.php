@@ -22,6 +22,7 @@
                     <th class="text-center px-4 py-3 font-semibold text-gray-500 uppercase tracking-wider">Jurnal ({{ \Carbon\Carbon::parse($bulan)->format('M') }})</th>
                     <th class="text-center px-4 py-3 font-semibold text-gray-500 uppercase tracking-wider">RPP</th>
                     <th class="text-center px-4 py-3 font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                    <th class="text-center px-4 py-3 font-semibold text-gray-500 uppercase tracking-wider">Aksi</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -58,6 +59,11 @@
                         @else
                         <span class="px-2 py-0.5 rounded bg-red-50 text-red-600 text-[10px] font-bold">Kurang</span>
                         @endif
+                    </td>
+                    <td class="px-4 py-3 text-center">
+                        <a href="{{ route('monitoring.show', ['teacher' => $teacher, 'bulan' => $bulan]) }}" class="p-1 text-blue-500 hover:bg-blue-50 rounded" title="Detail">
+                            <span class="material-symbols-outlined !text-sm">visibility</span>
+                        </a>
                     </td>
                 </tr>
                 @endforeach

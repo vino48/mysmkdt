@@ -25,6 +25,17 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase {{ $plan->status == 'final' ? 'bg-green-50 text-green-600' : 'bg-amber-50 text-amber-600' }}">{{ $plan->status }}</span>
+                    <a href="{{ route('lesson-plans.pdf', $plan) }}" class="p-1 hover:bg-blue-50 rounded" title="Download PDF">
+                        <span class="material-symbols-outlined !text-sm text-blue-500">picture_as_pdf</span>
+                    </a>
+                    @if($plan->status === 'draft' && auth()->user()->hasAnyRole(['super_admin','waka_kurikulum']))
+                    <form method="POST" action="{{ route('lesson-plans.approve', $plan) }}" class="inline" onsubmit="return confirm('Setujui modul ajar ini?')">
+                        @csrf
+                        <button class="p-1 hover:bg-green-50 rounded" title="Approve">
+                            <span class="material-symbols-outlined !text-sm text-green-500">check_circle</span>
+                        </button>
+                    </form>
+                    @endif
                     <a href="{{ route('lesson-plans.edit', $plan) }}" class="p-1 hover:bg-gray-100 rounded"><span class="material-symbols-outlined !text-sm text-gray-400">edit</span></a>
                     <form method="POST" action="{{ route('lesson-plans.destroy', $plan) }}" onsubmit="return confirm('Hapus RPP ini?')">
                         @csrf @method('DELETE')
