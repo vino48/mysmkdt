@@ -3,6 +3,9 @@
 @section('content')
 <x-data-table title="Data Siswa" subtitle="Kelola data siswa SMK Darut Taqwa">
     <x-slot:actions>
+        <a href="{{ route('students.import.form') }}" class="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">
+            <span class="material-symbols-outlined !text-base">upload_file</span> Import
+        </a>
         <a href="{{ route('export.students', request()->only('class_id')) }}" class="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">
             <span class="material-symbols-outlined !text-base">download</span> Excel
         </a>

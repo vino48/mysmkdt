@@ -28,6 +28,8 @@ use App\Http\Controllers\RaporController;
 use App\Http\Controllers\LessonPlanController;
 use App\Http\Controllers\CounselingReportController;
 use App\Http\Controllers\MonitoringController;
+use App\Http\Controllers\StudentAttendanceReportController;
+use App\Http\Controllers\StudentImportController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -51,6 +53,8 @@ Route::middleware('auth')->group(function () {
 
     // ── Siswa (semua role bisa lihat, admin bisa CRUD) ──
     Route::resource('students', StudentController::class);
+    Route::get('/students-import', [StudentImportController::class, 'showForm'])->name('students.import.form');
+    Route::post('/students-import', [StudentImportController::class, 'import'])->name('students.import');
 
     // ── Jadwal (Admin, Waka) ──
     Route::resource('schedules', ScheduleController::class)->except('show');
@@ -91,6 +95,8 @@ Route::middleware('auth')->group(function () {
     // ── Absensi Siswa ──
     Route::get('/student-attendance', [StudentAttendanceController::class, 'index'])->name('student-attendance.index');
     Route::post('/student-attendance', [StudentAttendanceController::class, 'store'])->name('student-attendance.store');
+    Route::get('/student-attendance/report', [StudentAttendanceReportController::class, 'index'])->name('student-attendance.report');
+    Route::get('/student-attendance/report/pdf', [StudentAttendanceReportController::class, 'pdf'])->name('student-attendance.report.pdf');
 
     // ── Tahun Ajaran (Admin only) ──
     Route::middleware('role:super_admin|waka_kurikulum')->group(function () {
