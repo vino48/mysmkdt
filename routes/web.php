@@ -17,6 +17,8 @@ use App\Http\Controllers\ScheduleImportController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StudentAttendanceController;
 use App\Http\Controllers\AcademicYearController;
+use App\Http\Controllers\ExportController;
+use App\Http\Controllers\MyScheduleController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -77,9 +79,16 @@ Route::middleware('auth')->group(function () {
         Route::post('/academic-years/{academicYear}/activate', [AcademicYearController::class, 'activate'])->name('academic-years.activate');
     });
 
+    // ── Jadwal Saya ──
+    Route::get('/my-schedule', [MyScheduleController::class, 'index'])->name('my-schedule.index');
+
     // ── Profil ──
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+
+    // ── Excel Export ──
+    Route::get('/export/students', [ExportController::class, 'students'])->name('export.students');
+    Route::get('/export/scores', [ExportController::class, 'scores'])->name('export.scores');
 
     // ── PDF Export ──
     Route::get('/pdf/attendance', [App\Http\Controllers\PdfExportController::class, 'attendanceReport'])->name('pdf.attendance');

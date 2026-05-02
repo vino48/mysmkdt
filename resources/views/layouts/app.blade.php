@@ -179,6 +179,9 @@
 
                 <div class="space-y-1">
                     <p class="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Modules</p>
+                    <a href="{{ route('my-schedule.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('my-schedule.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
+                        <span class="material-symbols-outlined !text-lg {{ request()->routeIs('my-schedule.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">today</span> Jadwal Saya
+                    </a>
                     <a href="{{ route('schedules.index') }}" class="flex items-center gap-3 px-3 py-1.5 {{ request()->routeIs('schedules.*') ? 'bg-blue-50 text-[#1d63ed]' : 'text-gray-700 hover:bg-gray-100' }} rounded-md text-xs transition-colors">
                         <span class="material-symbols-outlined !text-lg {{ request()->routeIs('schedules.*') ? 'text-[#1d63ed]' : 'text-gray-500' }}">calendar_month</span> Jadwal Pelajaran
                     </a>

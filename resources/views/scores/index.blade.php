@@ -3,6 +3,11 @@
 @section('content')
 <x-data-table title="Nilai Siswa" subtitle="{{ $academicYear ? $academicYear->tahun_ajaran . ' Semester ' . $academicYear->semester : '' }}">
     <x-slot:actions>
+        @if(request('class_id') && request('subject_id'))
+        <a href="{{ route('export.scores', request()->only('class_id', 'subject_id')) }}" class="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">
+            <span class="material-symbols-outlined !text-base">download</span> Excel
+        </a>
+        @endif
         <a href="{{ route('scores.create', request()->only('class_id', 'subject_id')) }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1d63ed] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
             <span class="material-symbols-outlined !text-base">add</span> Input Nilai
         </a>
