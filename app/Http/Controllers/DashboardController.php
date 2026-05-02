@@ -8,6 +8,7 @@ use App\Models\ClassRoom;
 use App\Models\Subject;
 use App\Models\Schedule;
 use App\Models\AttendanceStructural;
+use App\Models\Announcement;
 use Carbon\Carbon;
 
 class DashboardController extends Controller
@@ -23,6 +24,8 @@ class DashboardController extends Controller
             'hadir_hari_ini' => AttendanceStructural::whereDate('tanggal', Carbon::today())->count(),
         ];
 
-        return view('dashboard', compact('stats'));
+        $announcements = Announcement::active()->orderByDesc('tanggal_publish')->take(3)->get();
+
+        return view('dashboard', compact('stats', 'announcements'));
     }
 }

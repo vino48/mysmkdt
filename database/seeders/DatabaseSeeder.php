@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             TeacherSeeder::class,
             StudentSeeder::class,
             ScheduleSeeder::class,
+            PaymentTypeSeeder::class,
         ]);
     }
 }

@@ -63,6 +63,36 @@
     </div>
 </div>
 
+<!-- Pengumuman Aktif -->
+@if($announcements->count())
+<div class="max-w-6xl mx-auto mb-8">
+    <div class="flex justify-between items-center mb-3">
+        <h2 class="font-bold text-slate-700 uppercase tracking-wider text-xs">Pengumuman Terbaru</h2>
+        <a href="{{ route('announcements.index') }}" class="text-[#1d63ed] text-xs hover:underline">Lihat Semua →</a>
+    </div>
+    <div class="space-y-2">
+        @foreach($announcements as $ann)
+        <div class="bg-white border border-gray-200 rounded-xl p-4 flex items-start gap-3 hover:border-[#1d63ed] transition-colors">
+            @php $colors = ['umum' => 'blue', 'akademik' => 'green', 'keuangan' => 'amber', 'kegiatan' => 'purple']; $c = $colors[$ann->kategori] ?? 'gray'; @endphp
+            <div class="w-8 h-8 bg-{{ $c }}-50 text-{{ $c }}-600 rounded-lg flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined !text-base">{{ $ann->prioritas == 'urgent' ? 'priority_high' : 'campaign' }}</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                    <p class="font-semibold text-xs text-slate-800 truncate">{{ $ann->judul }}</p>
+                    @if($ann->prioritas != 'normal')
+                    <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase {{ $ann->prioritas == 'urgent' ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-600' }}">{{ $ann->prioritas }}</span>
+                    @endif
+                </div>
+                <p class="text-[10px] text-gray-400 mt-0.5">{{ Str::limit($ann->konten, 100) }}</p>
+            </div>
+            <span class="text-[10px] text-gray-300 shrink-0">{{ $ann->tanggal_publish->format('d M') }}</span>
+        </div>
+        @endforeach
+    </div>
+</div>
+@endif
+
 <!-- Product Grid -->
 <div class="max-w-6xl mx-auto" id="productGridContainer">
     <div class="flex justify-between items-center mb-6">
