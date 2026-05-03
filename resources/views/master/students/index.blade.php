@@ -12,8 +12,8 @@
                 <form method="POST" action="{{ route('students.sync') }}" class="space-y-3">
                     @csrf
                     <p class="text-xs font-bold text-gray-700 flex items-center gap-1"><span class="material-symbols-outlined !text-sm text-purple-600">cloud_sync</span> Sync dari Server Yayasan</p>
-                    <input type="url" name="api_url" required placeholder="https://api.yayasan.sch.id/students" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:ring-2 focus:ring-purple-500 focus:border-transparent">
-                    <p class="text-[10px] text-gray-500">Masukkan URL API endpoint yang mengembalikan data siswa (format JSON array dengan field idperson)</p>
+                    <input type="url" name="api_url" required value="https://api.yayasan.or.id/sisda/v1/siswa/SMK" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    <p class="text-[10px] text-gray-500">API Yayasan: format JSON { responseCode, data: [{idperson, nama, ...}] }. Kelas otomatis dibuat dari KelasFormal.</p>
                     <button type="submit" class="w-full px-4 py-2 bg-purple-600 text-white text-xs font-bold rounded-lg hover:bg-purple-700 flex items-center justify-center gap-1">
                         <span class="material-symbols-outlined !text-sm">sync</span> Mulai Sync
                     </button>
