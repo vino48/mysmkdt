@@ -86,6 +86,6 @@ class DashboardController extends Controller
             ];
         }
 
-        return view('dashboard', compact('stats', 'announcements', 'todaySchedules', 'recentViolations', 'recentAchievements', 'additionalStats', 'chartData'));
+        return view('dashboard');
     }
 }

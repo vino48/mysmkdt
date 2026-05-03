@@ -223,11 +223,11 @@
 
                 {{-- AKADEMIK --}}
                 <div class="space-y-1">
-                    <button @click="akademik = !akademik" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#033E8C] transition-colors rounded-lg hover:bg-gray-50">
-                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined !text-sm">menu_book</span> Akademik</span>
+                    <button @click="akademik = !akademik" class="w-full flex items-center justify-between px-3 py-2 text-xs font-bold text-gray-700 hover:text-brand-primary transition-colors rounded-lg hover:bg-gray-50">
+                        <span class="flex items-center gap-2"><span class="material-symbols-outlined !text-lg">menu_book</span> Akademik</span>
                         <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="akademik ? 'rotate-180' : ''">expand_more</span>
                     </button>
-                    <div x-show="akademik" x-transition.collapse class="space-y-0.5 pl-2">
+                    <div x-show="akademik" x-transition.collapse class="ml-5 pl-3 border-l-2 border-gray-200 space-y-0.5">
                         <a href="{{ route('schedules.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('schedules.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                             <span class="material-symbols-outlined !text-lg">calendar_month</span> Jadwal Pelajaran
                         </a>
@@ -265,11 +265,11 @@
 
                     {{-- KESISWAAN --}}
                     <div class="space-y-1">
-                        <button @click="kesiswaan = !kesiswaan" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#033E8C] transition-colors rounded-lg hover:bg-gray-50">
-                            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined !text-sm">groups</span> Kesiswaan</span>
+                        <button @click="kesiswaan = !kesiswaan" class="w-full flex items-center justify-between px-3 py-2 text-xs font-bold text-gray-700 hover:text-brand-primary transition-colors rounded-lg hover:bg-gray-50">
+                            <span class="flex items-center gap-2"><span class="material-symbols-outlined !text-lg">groups</span> Kesiswaan</span>
                             <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="kesiswaan ? 'rotate-180' : ''">expand_more</span>
                         </button>
-                        <div x-show="kesiswaan" x-transition.collapse class="space-y-0.5 pl-2">
+                        <div x-show="kesiswaan" x-transition.collapse class="ml-5 pl-3 border-l-2 border-gray-200 space-y-0.5">
                             <a href="{{ route('students.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('students.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                                 <span class="material-symbols-outlined !text-lg">group</span> Data Siswa
                             </a>
@@ -300,11 +300,11 @@
 
                     {{-- KEPEGAWAIAN --}}
                     <div class="space-y-1">
-                        <button @click="kepegawaian = !kepegawaian" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#033E8C] transition-colors rounded-lg hover:bg-gray-50">
-                            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined !text-sm">badge</span> Kepegawaian</span>
+                        <button @click="kepegawaian = !kepegawaian" class="w-full flex items-center justify-between px-3 py-2 text-xs font-bold text-gray-700 hover:text-brand-primary transition-colors rounded-lg hover:bg-gray-50">
+                            <span class="flex items-center gap-2"><span class="material-symbols-outlined !text-lg">badge</span> Kepegawaian</span>
                             <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="kepegawaian ? 'rotate-180' : ''">expand_more</span>
                         </button>
-                        <div x-show="kepegawaian" x-transition.collapse class="space-y-0.5 pl-2">
+                        <div x-show="kepegawaian" x-transition.collapse class="ml-5 pl-3 border-l-2 border-gray-200 space-y-0.5">
                             @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum','tata_usaha','kepala_sekolah']))
                             <a href="{{ route('teachers.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('teachers.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                                 <span class="material-symbols-outlined !text-lg">badge</span> SDM & Pengajar
@@ -328,11 +328,11 @@
 
                     {{-- SARPRAS --}}
                     <div class="space-y-1">
-                        <button @click="sarpras = !sarpras" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#033E8C] transition-colors rounded-lg hover:bg-gray-50">
-                            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined !text-sm">domain</span> Sarpras</span>
+                        <button @click="sarpras = !sarpras" class="w-full flex items-center justify-between px-3 py-2 text-xs font-bold text-gray-700 hover:text-brand-primary transition-colors rounded-lg hover:bg-gray-50">
+                            <span class="flex items-center gap-2"><span class="material-symbols-outlined !text-lg">domain</span> Sarpras</span>
                             <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="sarpras ? 'rotate-180' : ''">expand_more</span>
                         </button>
-                        <div x-show="sarpras" x-transition.collapse class="space-y-0.5 pl-2">
+                        <div x-show="sarpras" x-transition.collapse class="ml-5 pl-3 border-l-2 border-gray-200 space-y-0.5">
                             <a href="{{ route('assets.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('assets.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                                 <span class="material-symbols-outlined !text-lg">inventory_2</span> Inventaris Aset
                             </a>
@@ -350,11 +350,11 @@
 
                     {{-- HUMAS --}}
                     <div class="space-y-1">
-                        <button @click="humas = !humas" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#033E8C] transition-colors rounded-lg hover:bg-gray-50">
-                            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined !text-sm">campaign</span> Humas</span>
+                        <button @click="humas = !humas" class="w-full flex items-center justify-between px-3 py-2 text-xs font-bold text-gray-700 hover:text-brand-primary transition-colors rounded-lg hover:bg-gray-50">
+                            <span class="flex items-center gap-2"><span class="material-symbols-outlined !text-lg">campaign</span> Humas</span>
                             <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="humas ? 'rotate-180' : ''">expand_more</span>
                         </button>
-                        <div x-show="humas" x-transition.collapse class="space-y-0.5 pl-2">
+                        <div x-show="humas" x-transition.collapse class="ml-5 pl-3 border-l-2 border-gray-200 space-y-0.5">
                             <a href="{{ route('events.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('events.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                                 <span class="material-symbols-outlined !text-lg">event</span> Event & Kegiatan
                             </a>
@@ -370,11 +370,11 @@
                     {{-- BK + DMS --}}
                     @if(auth()->user()->hasAnyRole(['super_admin','guru_bk','kepala_sekolah']))
                     <div class="space-y-1">
-                        <button @click="bk = !bk" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#033E8C] transition-colors rounded-lg hover:bg-gray-50">
-                            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined !text-sm">psychology</span> BK & DMS</span>
+                        <button @click="bk = !bk" class="w-full flex items-center justify-between px-3 py-2 text-xs font-bold text-gray-700 hover:text-brand-primary transition-colors rounded-lg hover:bg-gray-50">
+                            <span class="flex items-center gap-2"><span class="material-symbols-outlined !text-lg">psychology</span> BK & DMS</span>
                             <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="bk ? 'rotate-180' : ''">expand_more</span>
                         </button>
-                        <div x-show="bk" x-transition.collapse class="space-y-0.5 pl-2">
+                        <div x-show="bk" x-transition.collapse class="ml-5 pl-3 border-l-2 border-gray-200 space-y-0.5">
                             <a href="{{ route('bk.dashboard') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('bk.dashboard') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                                 <span class="material-symbols-outlined !text-lg">dashboard</span> Dashboard BK
                             </a>
@@ -400,11 +400,11 @@
                     {{-- PENGATURAN --}}
                     @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum','tata_usaha','kepala_sekolah']))
                     <div class="space-y-1">
-                        <button @click="pengaturan = !pengaturan" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-[#033E8C] transition-colors rounded-lg hover:bg-gray-50">
-                            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined !text-sm">settings</span> Pengaturan</span>
+                        <button @click="pengaturan = !pengaturan" class="w-full flex items-center justify-between px-3 py-2 text-xs font-bold text-gray-700 hover:text-brand-primary transition-colors rounded-lg hover:bg-gray-50">
+                            <span class="flex items-center gap-2"><span class="material-symbols-outlined !text-lg">settings</span> Pengaturan</span>
                             <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="pengaturan ? 'rotate-180' : ''">expand_more</span>
                         </button>
-                        <div x-show="pengaturan" x-transition.collapse class="space-y-0.5 pl-2">
+                        <div x-show="pengaturan" x-transition.collapse class="ml-5 pl-3 border-l-2 border-gray-200 space-y-0.5">
                             <div x-data="{ masterData: false }" class="space-y-0.5">
                                 <button @click="masterData = !masterData" class="w-full flex items-center justify-between px-3 py-2 text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary rounded-lg text-xs transition-all duration-200">
                                     <span class="flex items-center gap-3">
