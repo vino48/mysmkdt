@@ -209,6 +209,7 @@
                 humas: {{ request()->routeIs('events.*', 'alumni.*', 'partnerships.*') ? 'true' : 'false' }},
                 bk: {{ request()->routeIs('bk.*') ? 'true' : 'false' }},
                 tu: {{ request()->routeIs('tu.*', 'anjungan.*') ? 'true' : 'false' }},
+                keuangan: {{ request()->routeIs('keuangan.*') ? 'true' : 'false' }},
                 pengaturan: {{ request()->routeIs('academic-years.*', 'competency-skills.*', 'classes.*', 'subjects.*', 'announcements.*', 'reports.*') ? 'true' : 'false' }}
             }" x-cloak>
 
@@ -302,6 +303,9 @@
                             @if(auth()->user()->hasAnyRole(['super_admin','tata_usaha','kepala_sekolah']))
                             <a href="{{ route('kartu-pelajar.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('kartu-pelajar.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                                 <span class="material-symbols-outlined !text-lg">badge</span> Kartu Pelajar
+                            </a>
+                            <a href="{{ route('kartu-ujian.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('kartu-ujian.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">assignment_ind</span> Kartu Ujian
                             </a>
                             @endif
                         </div>
@@ -443,6 +447,27 @@
                             </a>
                             <a href="{{ route('anjungan.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('anjungan.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                                 <span class="material-symbols-outlined !text-lg">print_connect</span> Anjungan Cetak
+                            </a>
+                        </div>
+                    </div>
+                    @endif
+
+                    {{-- KEUANGAN --}}
+                    @if(auth()->user()->hasAnyRole(['super_admin','tata_usaha','kepala_sekolah']))
+                    <div class="space-y-1">
+                        <button @click="keuangan = !keuangan" class="w-full flex items-center justify-between px-3 py-2 text-xs font-bold text-gray-700 hover:text-brand-primary transition-colors rounded-lg hover:bg-gray-50">
+                            <span class="flex items-center gap-2"><span class="material-symbols-outlined !text-lg">account_balance</span> Keuangan</span>
+                            <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="keuangan ? 'rotate-180' : ''">expand_more</span>
+                        </button>
+                        <div x-show="keuangan" x-transition.collapse class="ml-5 pl-3 border-l-2 border-gray-200 space-y-0.5">
+                            <a href="{{ route('keuangan.dashboard') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('keuangan.dashboard') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">dashboard</span> Dashboard Keuangan
+                            </a>
+                            <a href="{{ route('keuangan.rkas.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('keuangan.rkas.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">request_quote</span> RKAS / BOS
+                            </a>
+                            <a href="{{ route('keuangan.kas.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('keuangan.kas.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">receipt_long</span> Buku Kas Umum
                             </a>
                         </div>
                     </div>

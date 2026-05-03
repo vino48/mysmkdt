@@ -397,4 +397,28 @@ Route::middleware('auth')->group(function () {
         Route::get('/{student}/cetak', [App\Http\Controllers\KartuPelajarController::class, 'cetakSiswa'])->name('cetak-siswa');
         Route::get('/cetak/kelas', [App\Http\Controllers\KartuPelajarController::class, 'cetakKelas'])->name('cetak-kelas');
     });
+
+    // ── KEUANGAN (RKAS / BOS / BKU) ──
+    Route::middleware('role:super_admin|tata_usaha|kepala_sekolah')->prefix('keuangan')->name('keuangan.')->group(function () {
+        Route::get('/', [App\Http\Controllers\KeuanganController::class, 'dashboard'])->name('dashboard');
+        // RKAS
+        Route::get('/rkas', [App\Http\Controllers\KeuanganController::class, 'rkasIndex'])->name('rkas.index');
+        Route::get('/rkas/create', [App\Http\Controllers\KeuanganController::class, 'rkasCreate'])->name('rkas.create');
+        Route::post('/rkas', [App\Http\Controllers\KeuanganController::class, 'rkasStore'])->name('rkas.store');
+        Route::post('/rkas/{rkas}/approve', [App\Http\Controllers\KeuanganController::class, 'rkasApprove'])->name('rkas.approve');
+        Route::delete('/rkas/{rkas}', [App\Http\Controllers\KeuanganController::class, 'rkasDestroy'])->name('rkas.destroy');
+        // Kas Umum / BKU
+        Route::get('/kas', [App\Http\Controllers\KeuanganController::class, 'kasIndex'])->name('kas.index');
+        Route::post('/kas', [App\Http\Controllers\KeuanganController::class, 'kasStore'])->name('kas.store');
+        Route::delete('/kas/{kas}', [App\Http\Controllers\KeuanganController::class, 'kasDestroy'])->name('kas.destroy');
+        // Laporan PDF
+        Route::get('/laporan/bku', [App\Http\Controllers\KeuanganController::class, 'laporanBku'])->name('laporan.bku');
+        Route::get('/laporan/rkas', [App\Http\Controllers\KeuanganController::class, 'laporanRkas'])->name('laporan.rkas');
+    });
+
+    // ── KARTU UJIAN SISWA ──
+    Route::middleware('role:super_admin|tata_usaha|waka_kurikulum|kepala_sekolah')->prefix('kartu-ujian')->name('kartu-ujian.')->group(function () {
+        Route::get('/', [App\Http\Controllers\KartuUjianController::class, 'index'])->name('index');
+        Route::get('/cetak', [App\Http\Controllers\KartuUjianController::class, 'cetakKelas'])->name('cetak');
+    });
 });
