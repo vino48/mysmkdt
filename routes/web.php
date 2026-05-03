@@ -46,6 +46,7 @@ use App\Http\Controllers\StudentProfileController;
 use App\Http\Controllers\TeacherSignatureController;
 use App\Http\Controllers\WaliKelasController;
 use App\Http\Controllers\KepsekDashboardController;
+use App\Http\Controllers\AccreditationExportController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -466,5 +467,19 @@ Route::middleware('auth')->group(function () {
         Route::get('/reports/attendance', [App\Http\Controllers\KepsekDashboardController::class, 'attendanceReport'])->name('reports.attendance');
         Route::get('/reports/financial', [App\Http\Controllers\KepsekDashboardController::class, 'financialReport'])->name('reports.financial');
         Route::get('/reports/achievement', [App\Http\Controllers\KepsekDashboardController::class, 'achievementReport'])->name('reports.achievement');
+    });
+
+    // ── ACCREDITATION EXPORT ──
+    Route::middleware('role:super_admin|kepala_sekolah|waka_kurikulum')->prefix('accreditation')->name('accreditation.')->group(function () {
+        Route::get('/', [App\Http\Controllers\AccreditationExportController::class, 'index'])->name('index');
+        Route::get('/export/skl', [App\Http\Controllers\AccreditationExportController::class, 'exportSKL'])->name('export.skl');
+        Route::get('/export/isi', [App\Http\Controllers\AccreditationExportController::class, 'exportIsi'])->name('export.isi');
+        Route::get('/export/proses', [App\Http\Controllers\AccreditationExportController::class, 'exportProses'])->name('export.proses');
+        Route::get('/export/ptk', [App\Http\Controllers\AccreditationExportController::class, 'exportPTK'])->name('export.ptk');
+        Route::get('/export/sarpras', [App\Http\Controllers\AccreditationExportController::class, 'exportSarpras'])->name('export.sarpras');
+        Route::get('/export/pengelolaan', [App\Http\Controllers\AccreditationExportController::class, 'exportPengelolaan'])->name('export.pengelolaan');
+        Route::get('/export/pembiayaan', [App\Http\Controllers\AccreditationExportController::class, 'exportPembiayaan'])->name('export.pembiayaan');
+        Route::get('/export/penilaian', [App\Http\Controllers\AccreditationExportController::class, 'exportPenilaian'])->name('export.penilaian');
+        Route::get('/export/all', [App\Http\Controllers\AccreditationExportController::class, 'exportAll'])->name('export.all');
     });
 });
