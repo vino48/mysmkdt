@@ -203,12 +203,12 @@
         <aside class="w-60 bg-white border-r border-gray-200 hidden md:flex flex-col shrink-0 sidebar-hide-mobile">
             <div class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-2" x-data="{ 
                 akademik: {{ request()->routeIs('schedules.*', 'attendance-teaching.*', 'journals.*', 'lesson-plans.*', 'scores.*', 'rapor.*', 'homeroom.*', 'monitoring.*', 'promotion.*') ? 'true' : 'false' }},
-                kesiswaan: {{ request()->routeIs('students.*', 'student-attendance.*', 'violations.*', 'achievements.*', 'counseling.*', 'letters.*', 'payments.*') ? 'true' : 'false' }},
+                kesiswaan: {{ request()->routeIs('students.*', 'student-attendance.*', 'violations.*', 'achievements.*', 'counseling.*', 'letters.*', 'payments.*', 'buku-induk.*', 'kartu-pelajar.*') ? 'true' : 'false' }},
                 kepegawaian: {{ request()->routeIs('teachers.*', 'attendance.*', 'payroll.*') ? 'true' : 'false' }},
                 sarpras: {{ request()->routeIs('assets.*', 'asset-loans.*', 'maintenance.*', 'procurement.*') ? 'true' : 'false' }},
                 humas: {{ request()->routeIs('events.*', 'alumni.*', 'partnerships.*') ? 'true' : 'false' }},
                 bk: {{ request()->routeIs('bk.*') ? 'true' : 'false' }},
-                tu: {{ request()->routeIs('tu.*') ? 'true' : 'false' }},
+                tu: {{ request()->routeIs('tu.*', 'anjungan.*') ? 'true' : 'false' }},
                 pengaturan: {{ request()->routeIs('academic-years.*', 'competency-skills.*', 'classes.*', 'subjects.*', 'announcements.*', 'reports.*') ? 'true' : 'false' }}
             }" x-cloak>
 
@@ -294,6 +294,14 @@
                             </a>
                             <a href="{{ route('payments.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('payments.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                                 <span class="material-symbols-outlined !text-lg">payments</span> Pembayaran SPP
+                            </a>
+                            @endif
+                            <a href="{{ route('buku-induk.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('buku-induk.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">auto_stories</span> Buku Induk
+                            </a>
+                            @if(auth()->user()->hasAnyRole(['super_admin','tata_usaha','kepala_sekolah']))
+                            <a href="{{ route('kartu-pelajar.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('kartu-pelajar.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">badge</span> Kartu Pelajar
                             </a>
                             @endif
                         </div>
@@ -432,6 +440,9 @@
                             </a>
                             <a href="{{ route('tu.settings.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('tu.settings.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                                 <span class="material-symbols-outlined !text-lg">tune</span> Setting KOP & Nomor
+                            </a>
+                            <a href="{{ route('anjungan.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('anjungan.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">print_connect</span> Anjungan Cetak
                             </a>
                         </div>
                     </div>

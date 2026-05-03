@@ -374,4 +374,27 @@ Route::middleware('auth')->group(function () {
     Route::get('/pdf/student-report', [App\Http\Controllers\PdfExportController::class, 'studentReport'])->name('pdf.student-report');
     Route::get('/pdf/teacher-schedule', [App\Http\Controllers\PdfExportController::class, 'teacherScheduleReport'])->name('pdf.teacher-schedule');
     Route::get('/pdf/bk-sessions', [App\Http\Controllers\PdfExportController::class, 'bkSessionsReport'])->name('pdf.bk-sessions');
+
+    // ── ANJUNGAN CETAK MANDIRI ──
+    Route::prefix('anjungan')->name('anjungan.')->group(function () {
+        Route::get('/', [App\Http\Controllers\AnjunganCetakController::class, 'index'])->name('index');
+        Route::post('/cari', [App\Http\Controllers\AnjunganCetakController::class, 'cariSiswa'])->name('cari');
+        Route::post('/preview', [App\Http\Controllers\AnjunganCetakController::class, 'preview'])->name('preview');
+        Route::post('/cetak', [App\Http\Controllers\AnjunganCetakController::class, 'cetak'])->name('cetak');
+    });
+
+    // ── BUKU INDUK SISWA ──
+    Route::middleware('role:super_admin|tata_usaha|kepala_sekolah|waka_kurikulum')->prefix('buku-induk')->name('buku-induk.')->group(function () {
+        Route::get('/', [App\Http\Controllers\BukuIndukController::class, 'index'])->name('index');
+        Route::get('/cetak/kelas', [App\Http\Controllers\BukuIndukController::class, 'cetakKelas'])->name('cetak-kelas');
+        Route::get('/{student}', [App\Http\Controllers\BukuIndukController::class, 'show'])->name('show');
+        Route::get('/{student}/cetak', [App\Http\Controllers\BukuIndukController::class, 'cetakSiswa'])->name('cetak-siswa');
+    });
+
+    // ── KARTU PELAJAR DIGITAL ──
+    Route::middleware('role:super_admin|tata_usaha|kepala_sekolah')->prefix('kartu-pelajar')->name('kartu-pelajar.')->group(function () {
+        Route::get('/', [App\Http\Controllers\KartuPelajarController::class, 'index'])->name('index');
+        Route::get('/{student}/cetak', [App\Http\Controllers\KartuPelajarController::class, 'cetakSiswa'])->name('cetak-siswa');
+        Route::get('/cetak/kelas', [App\Http\Controllers\KartuPelajarController::class, 'cetakKelas'])->name('cetak-kelas');
+    });
 });
