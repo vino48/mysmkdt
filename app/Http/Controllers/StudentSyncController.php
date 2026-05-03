@@ -66,16 +66,19 @@ class StudentSyncController extends Controller
                     $class = ClassRoom::where('nama_kelas', $className)->first();
 
                     if (!$class) {
-                        // Parse class name to extract tingkat and find/create competency
-                        // Format: "X BD 1", "XI TKJ 2", "XII RPL 1"
-                        $tingkat = 'X';
+                        // Parse class name: "X BD 1", "XI TKJ 2", "XII RPL 1"
+                        $tingkat = 10;
+                        $jurusanCode = $className;
+                        $nomorKelas = 1;
+
                         if (preg_match('/^(X{1,3}I{0,2})\s+(.+)\s+(\d+)$/i', $className, $m)) {
-                            $tingkat = strtoupper($m[1]);
-                            $jurusanCode = strtoupper($m[2]);
-                            $nomorKelas = $m[3];
-                        } else {
-                            $jurusanCode = $className;
-                            $nomorKelas = '1';
+                            $romawi = strtoupper($m[1]);
+                            $jurusanCode = strtoupper(trim($m[2]));
+                            $nomorKelas = (int)$m[3];
+                            // Convert roman to integer
+                            $tingkat = match($romawi) {
+                                'X' => 10, 'XI' => 11, 'XII' => 12, default => 10,
+                            };
                         }
 
                         // Find or create competency skill
@@ -88,11 +91,15 @@ class StudentSyncController extends Controller
                             ]);
                         }
 
+                        // Get active academic year or default
+                        $tahunAjaran = \App\Models\AcademicYear::where('is_active', true)->value('tahun_ajaran') ?? date('Y') . '/' . (date('Y') + 1);
+
                         $class = ClassRoom::create([
                             'nama_kelas' => $className,
                             'tingkat' => $tingkat,
-                            'nomor_kelas' => $nomorKelas ?? '1',
+                            'nomor_kelas' => $nomorKelas,
                             'competency_skill_id' => $skill->id,
+                            'tahun_ajaran' => $tahunAjaran,
                             'is_active' => true,
                         ]);
                         $classesCreated++;
