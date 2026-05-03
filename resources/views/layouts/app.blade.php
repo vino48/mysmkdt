@@ -460,16 +460,17 @@
                 <div class="flex items-center gap-1.5">
                     <!-- Green Pulse tetap hijau sebagai indikator status -->
                     <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                    <span class="text-[10px] font-bold text-gray-300 uppercase tracking-tighter">API Online</span>
                     <span class="text-[10px] text-blue-400 font-bold cursor-pointer hover:underline">ICT Center SMK DATA</span>
+                    <span class="text-[10px] font-bold text-gray-300 uppercase tracking-tighter">API Online</span>
+                    
                 </div>
                 <div class="h-3 border-r border-gray-700"></div>
-                <p class="text-[10px] text-gray-500">Node Cluster: <b class="text-white">ID-SNG-87</b></p>
+                <p class="text-[10px] text-gray-500">Node Cluster: <b class="text-white">ID-SGP-87</b></p>
             </div>
             <div class="flex gap-4 text-[10px] text-gray-500">
                 <span>System Load: <b class="text-white">Low</b></span>
                 <!-- Warna biru disesuaikan ke biru terang agar kontras di bg hitam -->
-                <span class="text-blue-400 font-bold cursor-pointer hover:underline">ICT Center SMK DATA</span>
+                <span class="text-blue-400 font-bold cursor-pointer hover:underline">Help Desk</span>
             </div>
         </footer>
 
