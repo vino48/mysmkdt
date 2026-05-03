@@ -67,6 +67,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('students', StudentController::class);
     Route::get('/students-import', [StudentImportController::class, 'showForm'])->name('students.import.form');
     Route::post('/students-import', [StudentImportController::class, 'import'])->name('students.import');
+    Route::post('/students-sync', [App\Http\Controllers\StudentSyncController::class, 'sync'])->name('students.sync');
 
     // ── Jadwal (Admin, Waka) ──
     Route::resource('schedules', ScheduleController::class)->except('show');

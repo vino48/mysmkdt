@@ -380,23 +380,50 @@
                 </div>
             </div>
 
-            <!-- TAB: Pesantren -->
+            <!-- TAB: Pesantren & Diniyah -->
             <div x-show="tab === 'pesantren'" class="space-y-4">
                 <h3 class="text-sm font-bold text-gray-800 border-b border-gray-200 pb-2 flex items-center gap-2">
-                    <span class="material-symbols-outlined !text-base text-brand-primary">mosque</span> D. Identitas Pesantren
+                    <span class="material-symbols-outlined !text-base text-brand-primary">mosque</span> D. Identitas Pesantren & Diniyah
                 </h3>
                 <div class="flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-lg">
                     <input type="checkbox" name="is_santri" id="is_santri" value="1" {{ old('is_santri', $student->is_santri ?? false) ? 'checked' : '' }} class="w-5 h-5 text-brand-primary border-gray-300 rounded focus:ring-brand-primary">
                     <label for="is_santri" class="text-sm text-gray-700 font-semibold">Siswa ini juga berstatus sebagai Santri</label>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <h4 class="text-xs font-bold text-gray-700 border-b border-gray-100 pb-1">Asrama Pondok</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-gray-600 mb-1">Nama Asrama</label>
-                        <input type="text" name="nama_asrama" value="{{ old('nama_asrama', $student->nama_asrama ?? '') }}" class="{{ $ic }}" placeholder="Asrama Putra Al-Amin">
+                        <input type="text" name="nama_asrama" value="{{ old('nama_asrama', $student->nama_asrama ?? '') }}" class="{{ $ic }}" placeholder="K (Putra) / P (Putri)">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-gray-600 mb-1">Nomor Kamar</label>
-                        <input type="text" name="nomor_kamar" value="{{ old('nomor_kamar', $student->nomor_kamar ?? '') }}" class="{{ $ic }}" placeholder="A-12">
+                        <input type="text" name="nomor_kamar" value="{{ old('nomor_kamar', $student->nomor_kamar ?? '') }}" class="{{ $ic }}" placeholder="07">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">ID Kelas Pondok <span class="text-[10px] text-gray-400">(dari API)</span></label>
+                        <input type="text" name="id_kelas_pondok" value="{{ old('id_kelas_pondok', $student->id_kelas_pondok ?? '') }}" class="{{ $ic }} bg-gray-50" readonly>
+                    </div>
+                </div>
+
+                <h4 class="text-xs font-bold text-gray-700 border-b border-gray-100 pb-1 mt-4">Pendidikan Diniyah</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Tingkat Diniyah</label>
+                        <select name="tingkat_diniyah" class="{{ $ic }}">
+                            <option value="">-- Pilih --</option>
+                            @foreach(['ULA','WUSTHO','ULYA'] as $td)
+                            <option value="{{ $td }}" {{ old('tingkat_diniyah', $student->tingkat_diniyah ?? '') == $td ? 'selected' : '' }}>{{ $td }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Kelas Diniyah</label>
+                        <input type="text" name="kelas_diniyah" value="{{ old('kelas_diniyah', $student->kelas_diniyah ?? '') }}" class="{{ $ic }}" placeholder="4 I">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">ID Kelas Diniyah <span class="text-[10px] text-gray-400">(dari API)</span></label>
+                        <input type="text" name="id_kelas_diniyah" value="{{ old('id_kelas_diniyah', $student->id_kelas_diniyah ?? '') }}" class="{{ $ic }} bg-gray-50" readonly>
                     </div>
                 </div>
             </div>

@@ -26,8 +26,10 @@ class Student extends Model
         'pendidikan_ibu', 'pekerjaan_ibu', 'penghasilan_ibu', 'no_hp_ibu',
         'nama_wali', 'nik_wali', 'pekerjaan_wali', 'penghasilan_wali', 'no_hp_wali',
         'alamat_ortu', 'no_hp_ortu',
-        // Pesantren
+        // Pesantren & Diniyah
         'is_santri', 'nama_asrama', 'nomor_kamar',
+        'id_kelas_formal', 'id_kelas_pondok',
+        'tingkat_diniyah', 'id_kelas_diniyah', 'kelas_diniyah',
         'foto', 'last_synced_at', 'sync_status',
     ];
 

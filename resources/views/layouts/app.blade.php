@@ -413,6 +413,8 @@
                                     <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="masterData ? 'rotate-180' : ''">expand_more</span>
                                 </button>
                                 <div x-show="masterData" x-transition.collapse class="ml-6 border-l-2 border-gray-200 pl-3 space-y-0.5">
+                                    <a href="{{ route('students.index') }}" class="block px-2 py-1 text-[11px] {{ request()->routeIs('students.*') ? 'text-brand-secondary font-semibold' : 'text-gray-500 hover:text-brand-secondary' }} transition-colors">Peserta Didik</a>
+                                    <a href="{{ route('teachers.index') }}" class="block px-2 py-1 text-[11px] {{ request()->routeIs('teachers.*') ? 'text-brand-secondary font-semibold' : 'text-gray-500 hover:text-brand-secondary' }} transition-colors">GTK / Pegawai</a>
                                     <a href="{{ route('competency-skills.index') }}" class="block px-2 py-1 text-[11px] {{ request()->routeIs('competency-skills.*') ? 'text-brand-secondary font-semibold' : 'text-gray-500 hover:text-brand-secondary' }} transition-colors">Kompetensi Keahlian</a>
                                     <a href="{{ route('classes.index') }}" class="block px-2 py-1 text-[11px] {{ request()->routeIs('classes.*') ? 'text-brand-secondary font-semibold' : 'text-gray-500 hover:text-brand-secondary' }} transition-colors">Kelas & Jurusan</a>
                                     <a href="{{ route('subjects.index') }}" class="block px-2 py-1 text-[11px] {{ request()->routeIs('subjects.*') ? 'text-brand-secondary font-semibold' : 'text-gray-500 hover:text-brand-secondary' }} transition-colors">Mata Pelajaran</a>

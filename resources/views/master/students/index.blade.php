@@ -1,15 +1,32 @@
 @extends('layouts.app')
 
 @section('content')
-<x-data-table title="Data Siswa" subtitle="Kelola data siswa SMK Darut Taqwa">
+<x-data-table title="Peserta Didik" subtitle="Master Data Siswa — Referensi Dapodik & API Yayasan">
     <x-slot:actions>
+        <!-- Sync Button -->
+        <div x-data="{ showSync: false }" class="relative">
+            <button @click="showSync = !showSync" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 bg-purple-600 text-white rounded-lg font-bold text-xs hover:bg-purple-700 transition-colors">
+                <span class="material-symbols-outlined !text-base">sync</span> Sync API Yayasan
+            </button>
+            <div x-show="showSync" @click.away="showSync = false" x-transition class="absolute right-0 mt-2 w-80 bg-white border border-gray-200 rounded-xl shadow-xl z-50 p-4">
+                <form method="POST" action="{{ route('students.sync') }}" class="space-y-3">
+                    @csrf
+                    <p class="text-xs font-bold text-gray-700 flex items-center gap-1"><span class="material-symbols-outlined !text-sm text-purple-600">cloud_sync</span> Sync dari Server Yayasan</p>
+                    <input type="url" name="api_url" required placeholder="https://api.yayasan.sch.id/students" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    <p class="text-[10px] text-gray-500">Masukkan URL API endpoint yang mengembalikan data siswa (format JSON array dengan field idperson)</p>
+                    <button type="submit" class="w-full px-4 py-2 bg-purple-600 text-white text-xs font-bold rounded-lg hover:bg-purple-700 flex items-center justify-center gap-1">
+                        <span class="material-symbols-outlined !text-sm">sync</span> Mulai Sync
+                    </button>
+                </form>
+            </div>
+        </div>
         <a href="{{ route('students.import.form') }}" class="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">
             <span class="material-symbols-outlined !text-base">upload_file</span> Import
         </a>
         <a href="{{ route('export.students', request()->only('class_id')) }}" class="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">
             <span class="material-symbols-outlined !text-base">download</span> Excel
         </a>
-        <a href="{{ route('students.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
+        <a href="{{ route('students.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white rounded-lg font-bold text-xs hover:shadow-lg transition-all">
             <span class="material-symbols-outlined !text-base">add</span> Tambah Siswa
         </a>
     </x-slot:actions>
@@ -48,15 +65,31 @@
             <tbody class="divide-y divide-gray-100">
                 @forelse($students as $student)
                 <tr class="hover:bg-gray-50 transition-colors">
-                    <td class="px-4 py-3 font-mono text-gray-600">{{ $student->nis }}</td>
-                    <td class="px-4 py-3 font-medium text-slate-800">{{ $student->nama_lengkap }}</td>
+                    <td class="px-4 py-3">
+                        <p class="font-mono text-gray-700 text-xs">{{ $student->nis }}</p>
+                        <p class="text-[10px] text-gray-400 font-mono">{{ $student->external_id }}</p>
+                    </td>
+                    <td class="px-4 py-3">
+                        <p class="font-semibold text-slate-800">{{ $student->nama_lengkap }}</p>
+                        @if($student->is_santri)
+                        <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-green-100 text-green-700 rounded text-[9px] font-bold mt-0.5">
+                            <span class="material-symbols-outlined !text-[10px]">mosque</span> Santri
+                            @if($student->kelas_diniyah) · {{ $student->tingkat_diniyah }} {{ $student->kelas_diniyah }} @endif
+                        </span>
+                        @endif
+                    </td>
                     <td class="px-4 py-3 text-gray-500 hidden md:table-cell">{{ $student->classRoom->nama_kelas ?? '-' }}</td>
                     <td class="px-4 py-3 text-gray-500 hidden lg:table-cell">{{ $student->jenis_kelamin }}</td>
                     <td class="px-4 py-3 hidden lg:table-cell">
-                        <span class="inline-flex px-2 py-0.5 rounded text-[10px] font-bold uppercase
-                            {{ $student->status == 'aktif' ? 'bg-green-50 text-green-600' : 'bg-gray-100 text-gray-500' }}">
-                            {{ $student->status }}
+                        <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold
+                            {{ $student->status == 'aktif' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500' }}">
+                            {{ ucfirst($student->status) }}
                         </span>
+                        @if($student->sync_status == 'synced')
+                        <span class="inline-flex items-center px-1 py-0.5 text-[9px] text-purple-600" title="Synced dari API Yayasan">
+                            <span class="material-symbols-outlined !text-[10px]">cloud_done</span>
+                        </span>
+                        @endif
                     </td>
                     <td class="px-4 py-3 text-right">
                         <div class="flex items-center justify-end gap-1">
