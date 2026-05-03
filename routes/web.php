@@ -302,6 +302,47 @@ Route::middleware('auth')->group(function () {
         Route::delete('/documents/folders/{folder}', [App\Http\Controllers\DocumentController::class, 'destroyFolder'])->name('documents.destroy-folder');
     });
 
+    // ── TATA USAHA & ADMINISTRASI ──
+    Route::middleware('role:super_admin|tata_usaha|kepala_sekolah')->prefix('tu')->name('tu.')->group(function () {
+        // Template Surat
+        Route::get('/template', [App\Http\Controllers\TU\LetterTemplateController::class, 'index'])->name('template.index');
+        Route::get('/template/create', [App\Http\Controllers\TU\LetterTemplateController::class, 'create'])->name('template.create');
+        Route::post('/template', [App\Http\Controllers\TU\LetterTemplateController::class, 'store'])->name('template.store');
+        Route::get('/template/{template}/edit', [App\Http\Controllers\TU\LetterTemplateController::class, 'edit'])->name('template.edit');
+        Route::put('/template/{template}', [App\Http\Controllers\TU\LetterTemplateController::class, 'update'])->name('template.update');
+        Route::delete('/template/{template}', [App\Http\Controllers\TU\LetterTemplateController::class, 'destroy'])->name('template.destroy');
+
+        // Surat Keluar
+        Route::get('/surat-keluar', [App\Http\Controllers\TU\OutgoingLetterController::class, 'index'])->name('surat-keluar.index');
+        Route::get('/surat-keluar/create', [App\Http\Controllers\TU\OutgoingLetterController::class, 'create'])->name('surat-keluar.create');
+        Route::post('/surat-keluar', [App\Http\Controllers\TU\OutgoingLetterController::class, 'store'])->name('surat-keluar.store');
+        Route::get('/surat-keluar/{suratKeluar}', [App\Http\Controllers\TU\OutgoingLetterController::class, 'show'])->name('surat-keluar.show');
+        Route::get('/surat-keluar/{suratKeluar}/print', [App\Http\Controllers\TU\OutgoingLetterController::class, 'print'])->name('surat-keluar.print');
+        Route::delete('/surat-keluar/{suratKeluar}', [App\Http\Controllers\TU\OutgoingLetterController::class, 'destroy'])->name('surat-keluar.destroy');
+
+        // Surat Masuk
+        Route::get('/surat-masuk', [App\Http\Controllers\TU\IncomingLetterController::class, 'index'])->name('surat-masuk.index');
+        Route::get('/surat-masuk/create', [App\Http\Controllers\TU\IncomingLetterController::class, 'create'])->name('surat-masuk.create');
+        Route::post('/surat-masuk', [App\Http\Controllers\TU\IncomingLetterController::class, 'store'])->name('surat-masuk.store');
+        Route::get('/surat-masuk/{suratMasuk}', [App\Http\Controllers\TU\IncomingLetterController::class, 'show'])->name('surat-masuk.show');
+        Route::post('/surat-masuk/{suratMasuk}/disposisi', [App\Http\Controllers\TU\IncomingLetterController::class, 'disposisi'])->name('surat-masuk.disposisi');
+        Route::delete('/surat-masuk/{suratMasuk}', [App\Http\Controllers\TU\IncomingLetterController::class, 'destroy'])->name('surat-masuk.destroy');
+
+        // Buku Agenda
+        Route::get('/agenda', [App\Http\Controllers\TU\AgendaController::class, 'agenda'])->name('agenda.index');
+
+        // Buku Tamu
+        Route::get('/buku-tamu', [App\Http\Controllers\TU\AgendaController::class, 'bukuTamu'])->name('buku-tamu.index');
+        Route::post('/buku-tamu', [App\Http\Controllers\TU\AgendaController::class, 'storeTamu'])->name('buku-tamu.store');
+        Route::post('/buku-tamu/{tamu}/keluar', [App\Http\Controllers\TU\AgendaController::class, 'tamuKeluar'])->name('buku-tamu.keluar');
+
+        // Notulen Rapat
+        Route::get('/notulen', [App\Http\Controllers\TU\AgendaController::class, 'notulen'])->name('notulen.index');
+        Route::get('/notulen/create', [App\Http\Controllers\TU\AgendaController::class, 'createNotulen'])->name('notulen.create');
+        Route::post('/notulen', [App\Http\Controllers\TU\AgendaController::class, 'storeNotulen'])->name('notulen.store');
+        Route::delete('/notulen/{notulen}', [App\Http\Controllers\TU\AgendaController::class, 'destroyNotulen'])->name('notulen.destroy');
+    });
+
     // ── Excel Export ──
     Route::get('/export/students', [ExportController::class, 'students'])->name('export.students');
     Route::get('/export/scores', [ExportController::class, 'scores'])->name('export.scores');

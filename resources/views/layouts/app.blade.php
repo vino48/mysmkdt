@@ -208,6 +208,7 @@
                 sarpras: {{ request()->routeIs('assets.*', 'asset-loans.*', 'maintenance.*', 'procurement.*') ? 'true' : 'false' }},
                 humas: {{ request()->routeIs('events.*', 'alumni.*', 'partnerships.*') ? 'true' : 'false' }},
                 bk: {{ request()->routeIs('bk.*') ? 'true' : 'false' }},
+                tu: {{ request()->routeIs('tu.*') ? 'true' : 'false' }},
                 pengaturan: {{ request()->routeIs('academic-years.*', 'competency-skills.*', 'classes.*', 'subjects.*', 'announcements.*', 'reports.*') ? 'true' : 'false' }}
             }" x-cloak>
 
@@ -392,6 +393,36 @@
                             </a>
                             <a href="{{ route('bk.documents.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('bk.documents.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                                 <span class="material-symbols-outlined !text-lg">folder</span> Arsip Dokumen
+                            </a>
+                        </div>
+                    </div>
+                    @endif
+
+                    {{-- TATA USAHA --}}
+                    @if(auth()->user()->hasAnyRole(['super_admin','tata_usaha','kepala_sekolah']))
+                    <div class="space-y-1">
+                        <button @click="tu = !tu" class="w-full flex items-center justify-between px-3 py-2 text-xs font-bold text-gray-700 hover:text-brand-primary transition-colors rounded-lg hover:bg-gray-50">
+                            <span class="flex items-center gap-2"><span class="material-symbols-outlined !text-lg">admin_panel_settings</span> Tata Usaha</span>
+                            <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="tu ? 'rotate-180' : ''">expand_more</span>
+                        </button>
+                        <div x-show="tu" x-transition.collapse class="ml-5 pl-3 border-l-2 border-gray-200 space-y-0.5">
+                            <a href="{{ route('tu.surat-keluar.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('tu.surat-keluar.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">outgoing_mail</span> Surat Keluar
+                            </a>
+                            <a href="{{ route('tu.surat-masuk.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('tu.surat-masuk.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">inbox</span> Surat Masuk
+                            </a>
+                            <a href="{{ route('tu.template.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('tu.template.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">draft</span> Template Surat
+                            </a>
+                            <a href="{{ route('tu.agenda.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('tu.agenda.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">menu_book</span> Buku Agenda
+                            </a>
+                            <a href="{{ route('tu.buku-tamu.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('tu.buku-tamu.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">person_pin</span> Buku Tamu
+                            </a>
+                            <a href="{{ route('tu.notulen.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('tu.notulen.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">edit_document</span> Notulen Rapat
                             </a>
                         </div>
                     </div>
