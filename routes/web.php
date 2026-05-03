@@ -206,6 +206,16 @@ Route::middleware('auth')->group(function () {
         Route::get('/payroll/{record}/slip', [PayrollController::class, 'slip'])->name('payroll.slip');
     });
 
+    // ── Geofence Zones (Admin only) ──
+    Route::middleware('role:super_admin')->group(function () {
+        Route::get('/geofence', [App\Http\Controllers\GeofenceController::class, 'index'])->name('geofence.index');
+        Route::post('/geofence', [App\Http\Controllers\GeofenceController::class, 'store'])->name('geofence.store');
+        Route::put('/geofence/{zone}', [App\Http\Controllers\GeofenceController::class, 'update'])->name('geofence.update');
+        Route::delete('/geofence/{zone}', [App\Http\Controllers\GeofenceController::class, 'destroy'])->name('geofence.destroy');
+        Route::post('/geofence/{zone}/toggle', [App\Http\Controllers\GeofenceController::class, 'toggleActive'])->name('geofence.toggle');
+    });
+    Route::post('/geofence/check-point', [App\Http\Controllers\GeofenceController::class, 'checkPoint'])->name('geofence.check-point');
+
     // ── Sarpras (Inventaris, Peminjaman, Maintenance, Pengadaan) ──
     Route::get('/assets', [AssetController::class, 'index'])->name('assets.index');
     Route::get('/assets/create', [AssetController::class, 'create'])->name('assets.create');

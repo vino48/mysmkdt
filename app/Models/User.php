@@ -13,26 +13,22 @@ class User extends Authenticatable
     use HasFactory, Notifiable, SoftDeletes, HasRoles;
 
     protected $fillable = [
-        'id_kepegawaian',
-        'kode_guru_legacy',
-        'nama_lengkap',
-        'email',
-        'password',
-        'nip',
-        'nik',
-        'jenis_kelamin',
-        'tempat_lahir',
-        'tanggal_lahir',
-        'agama',
-        'alamat',
-        'no_hp',
-        'status_kepegawaian',
-        'jabatan',
-        'competency_skill_id',
-        'role_labels',
-        'tanggal_masuk',
-        'last_synced_at',
-        'sync_status',
+        'id_kepegawaian', 'kode_guru_legacy',
+        'nama_lengkap', 'email', 'password',
+        'nip', 'nik', 'nuptk', 'nrg', 'no_karpeg',
+        'jenis_kelamin', 'tempat_lahir', 'tanggal_lahir', 'agama',
+        'pendidikan_terakhir', 'jurusan_pendidikan', 'universitas', 'tahun_lulus',
+        'alamat', 'no_hp',
+        'status_kepegawaian', 'jabatan', 'jenis_ptk', 'status_pegawai',
+        'pangkat_golongan', 'tmt_pangkat', 'sumber_gaji',
+        'sk_pengangkatan', 'tmt_pengangkatan', 'lembaga_pengangkat',
+        'is_sertifikasi', 'no_sertifikasi', 'tahun_sertifikasi', 'bidang_studi_sertifikasi',
+        'golongan_darah', 'status_perkawinan', 'nama_pasangan', 'pekerjaan_pasangan',
+        'jumlah_tanggungan', 'no_rekening', 'nama_bank', 'npwp',
+        'no_bpjs_kesehatan', 'no_bpjs_ketenagakerjaan',
+        'foto', 'beban_jam_mengajar', 'tarif_per_jam',
+        'competency_skill_id', 'role_labels', 'tanggal_masuk',
+        'last_synced_at', 'sync_status',
     ];
 
     protected $hidden = [
@@ -46,8 +42,12 @@ class User extends Authenticatable
             'password' => 'hashed',
             'tanggal_lahir' => 'date',
             'tanggal_masuk' => 'date',
+            'tmt_pengangkatan' => 'date',
             'last_synced_at' => 'datetime',
             'role_labels' => 'array',
+            'is_sertifikasi' => 'boolean',
+            'beban_jam_mengajar' => 'integer',
+            'tarif_per_jam' => 'decimal:2',
         ];
     }
 

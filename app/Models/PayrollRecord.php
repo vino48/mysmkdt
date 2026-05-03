@@ -7,7 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class PayrollRecord extends Model
 {
     protected $fillable = [
-        'user_id', 'periode', 'gaji_pokok', 'tunjangan', 'potongan',
+        'user_id', 'periode', 'gaji_pokok',
+        'beban_jam_mengajar', 'tarif_per_jam', 'total_honor_mengajar',
+        'hari_hadir', 'hari_kerja',
+        'tunjangan', 'potongan',
         'total_tunjangan', 'total_potongan', 'gaji_bersih',
         'status', 'tanggal_bayar',
     ];

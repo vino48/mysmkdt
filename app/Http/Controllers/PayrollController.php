@@ -48,17 +48,29 @@ class PayrollController extends Controller
 
         $teachers = User::where('status_kepegawaian', 'Aktif')->get();
         $components = PayrollComponent::where('is_active', true)->get();
-        $gajiPokok = $components->where('jenis', 'tunjangan')->first();
+
+        // Hitung hari kerja dalam bulan (Senin-Sabtu)
+        $hariKerja = 0;
+        $current = $startDate->copy();
+        while ($current->lte($endDate)) {
+            if ($current->dayOfWeek != Carbon::SUNDAY) $hariKerja++;
+            $current->addDay();
+        }
 
         $count = 0;
         foreach ($teachers as $teacher) {
             // Hitung kehadiran
-            $hadir = AttendanceStructural::where('user_id', $teacher->id)
+            $hariHadir = AttendanceStructural::where('user_id', $teacher->id)
                 ->whereBetween('tanggal', [$startDate, $endDate])
                 ->whereIn('status', ['hadir', 'terlambat'])
                 ->count();
 
-            // Hitung tunjangan & potongan
+            // ── Beban Jam Mengajar × Tarif Per Jam ──
+            $bebanJam = $teacher->beban_jam_mengajar ?? 0;
+            $tarifPerJam = $teacher->tarif_per_jam ?? 0;
+            $totalHonorMengajar = $bebanJam * $tarifPerJam;
+
+            // Hitung tunjangan & potongan dari komponen
             $tunjangan = [];
             $potongan = [];
             $totalTunjangan = 0;
@@ -74,13 +86,18 @@ class PayrollController extends Controller
                 }
             }
 
-            $gajiPokokNominal = $gajiPokok?->nominal_default ?? 2000000;
-            $gajiBersih = $gajiPokokNominal + $totalTunjangan - $totalPotongan;
+            // Gaji Bersih = Honor Mengajar + Total Tunjangan - Total Potongan
+            $gajiBersih = $totalHonorMengajar + $totalTunjangan - $totalPotongan;
 
             PayrollRecord::updateOrCreate(
                 ['user_id' => $teacher->id, 'periode' => $periode],
                 [
-                    'gaji_pokok' => $gajiPokokNominal,
+                    'gaji_pokok' => 0, // Tidak pakai gaji pokok, pakai honor mengajar
+                    'beban_jam_mengajar' => $bebanJam,
+                    'tarif_per_jam' => $tarifPerJam,
+                    'total_honor_mengajar' => $totalHonorMengajar,
+                    'hari_hadir' => $hariHadir,
+                    'hari_kerja' => $hariKerja,
                     'tunjangan' => $tunjangan,
                     'potongan' => $potongan,
                     'total_tunjangan' => $totalTunjangan,
@@ -93,7 +110,7 @@ class PayrollController extends Controller
         }
 
         return redirect()->route('payroll.index', ['periode' => $periode])
-            ->with('success', "Slip gaji berhasil digenerate untuk {$count} pegawai.");
+            ->with('success', "Slip gaji berhasil digenerate untuk {$count} pegawai (Beban Jam × Tarif + Tunjangan - Potongan).");
     }
 
     public function components()
