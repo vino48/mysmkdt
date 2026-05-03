@@ -47,6 +47,7 @@ use App\Http\Controllers\TeacherSignatureController;
 use App\Http\Controllers\WaliKelasController;
 use App\Http\Controllers\KepsekDashboardController;
 use App\Http\Controllers\AccreditationExportController;
+use App\Http\Controllers\MonthlyReportController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -481,5 +482,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/export/pembiayaan', [App\Http\Controllers\AccreditationExportController::class, 'exportPembiayaan'])->name('export.pembiayaan');
         Route::get('/export/penilaian', [App\Http\Controllers\AccreditationExportController::class, 'exportPenilaian'])->name('export.penilaian');
         Route::get('/export/all', [App\Http\Controllers\AccreditationExportController::class, 'exportAll'])->name('export.all');
+    });
+
+    // ── MONTHLY REPORTS ──
+    Route::middleware('role:super_admin|kepala_sekolah|waka_kurikulum')->prefix('monthly-reports')->name('monthly-reports.')->group(function () {
+        Route::get('/', [App\Http\Controllers\MonthlyReportController::class, 'index'])->name('index');
+        Route::get('/akademik', [App\Http\Controllers\MonthlyReportController::class, 'generateAkademik'])->name('akademik');
+        Route::get('/keuangan', [App\Http\Controllers\MonthlyReportController::class, 'generateKeuangan'])->name('keuangan');
+        Route::get('/kepegawaian', [App\Http\Controllers\MonthlyReportController::class, 'generateKepegawaian'])->name('kepegawaian');
     });
 });
