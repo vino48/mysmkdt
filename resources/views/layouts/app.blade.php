@@ -406,6 +406,9 @@
                             <span class="material-symbols-outlined !text-sm transition-transform duration-200" :class="tu ? 'rotate-180' : ''">expand_more</span>
                         </button>
                         <div x-show="tu" x-transition.collapse class="ml-5 pl-3 border-l-2 border-gray-200 space-y-0.5">
+                            <a href="{{ route('tu.dashboard') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('tu.dashboard') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">dashboard</span> Dashboard TU
+                            </a>
                             <a href="{{ route('tu.surat-keluar.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('tu.surat-keluar.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                                 <span class="material-symbols-outlined !text-lg">outgoing_mail</span> Surat Keluar
                             </a>
@@ -423,6 +426,12 @@
                             </a>
                             <a href="{{ route('tu.notulen.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('tu.notulen.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                                 <span class="material-symbols-outlined !text-lg">edit_document</span> Notulen Rapat
+                            </a>
+                            <a href="{{ route('tu.rekap.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('tu.rekap.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">summarize</span> Rekap & Arsip
+                            </a>
+                            <a href="{{ route('tu.settings.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('tu.settings.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">tune</span> Setting KOP & Nomor
                             </a>
                         </div>
                     </div>

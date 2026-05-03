@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\OutgoingLetter;
 use App\Models\LetterTemplate;
 use App\Models\LetterAgenda;
+use App\Models\LetterNumberingFormat;
 use App\Models\Student;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -57,11 +58,14 @@ class OutgoingLetterController extends Controller
             'kode_klasifikasi' => 'nullable',
         ]);
 
-        // Auto-generate nomor surat: 001/SMK-DT/SK/V/2026
-        $bulanRomawi = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
-        $lastNumber = OutgoingLetter::whereYear('tanggal_surat', now()->year)->count() + 1;
-        $kode = $validated['kode_klasifikasi'] ?? 'UM';
-        $validated['nomor_surat'] = str_pad($lastNumber, 3, '0', STR_PAD_LEFT) . '/SMK-DT/' . $kode . '/' . $bulanRomawi[now()->month] . '/' . now()->year;
+        // Auto-generate nomor surat dari format penomoran
+        $template = $validated['template_id'] ? LetterTemplate::find($validated['template_id']) : null;
+        $kategori = $template?->kategori ?? 'custom';
+        $numberingFormat = LetterNumberingFormat::where('kategori_surat', $kategori)->first()
+            ?? LetterNumberingFormat::where('kategori_surat', 'custom')->first();
+
+        $validated['nomor_surat'] = $numberingFormat->generateNomor();
+        $validated['kode_klasifikasi'] = $numberingFormat->kode_klasifikasi;
 
         // Generate QR code URL
         $validated['qr_code'] = url('/verify/surat/' . md5($validated['nomor_surat'] . now()->timestamp));

@@ -341,6 +341,17 @@ Route::middleware('auth')->group(function () {
         Route::get('/notulen/create', [App\Http\Controllers\TU\AgendaController::class, 'createNotulen'])->name('notulen.create');
         Route::post('/notulen', [App\Http\Controllers\TU\AgendaController::class, 'storeNotulen'])->name('notulen.store');
         Route::delete('/notulen/{notulen}', [App\Http\Controllers\TU\AgendaController::class, 'destroyNotulen'])->name('notulen.destroy');
+
+        // Dashboard & Rekap TU
+        Route::get('/dashboard', [App\Http\Controllers\TU\TuSettingController::class, 'dashboard'])->name('dashboard');
+        Route::get('/rekap', [App\Http\Controllers\TU\TuSettingController::class, 'rekap'])->name('rekap.index');
+        Route::get('/rekap/pdf', [App\Http\Controllers\TU\TuSettingController::class, 'rekapPdf'])->name('rekap.pdf');
+
+        // Setting KOP & Penomoran
+        Route::get('/settings', [App\Http\Controllers\TU\TuSettingController::class, 'index'])->name('settings.index');
+        Route::post('/settings/kop', [App\Http\Controllers\TU\TuSettingController::class, 'updateKop'])->name('settings.update-kop');
+        Route::put('/settings/format/{format}', [App\Http\Controllers\TU\TuSettingController::class, 'updateFormat'])->name('settings.update-format');
+        Route::post('/settings/format/{format}/reset', [App\Http\Controllers\TU\TuSettingController::class, 'resetCounter'])->name('settings.reset-counter');
     });
 
     // ── Excel Export ──
