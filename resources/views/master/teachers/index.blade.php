@@ -129,7 +129,7 @@
     <!-- Panel -->
     <div x-show="showPanel" x-transition:enter="transition ease-out duration-300 transform" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
          x-transition:leave="transition ease-in duration-200 transform" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full"
-         class="fixed top-0 right-0 h-full w-full max-w-lg bg-white shadow-2xl z-50 overflow-y-auto" style="display:none;">
+         class="fixed top-0 right-0 h-full w-[70%] bg-white shadow-2xl z-50 overflow-y-auto" style="display:none;">
         
         <!-- Panel Header -->
         <div class="sticky top-0 z-10 bg-gradient-to-r from-brand-primary to-brand-secondary px-6 py-4 flex items-center justify-between">
@@ -146,66 +146,74 @@
             <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-primary"></div>
         </div>
 
-        <div x-show="!loading && detail" class="p-6 space-y-5">
-            <!-- Profile Header -->
-            <div class="flex items-center gap-4">
-                <div class="w-14 h-14 bg-brand-primary/10 text-brand-primary rounded-full flex items-center justify-center font-bold text-xl shrink-0" x-text="detail?.initials"></div>
-                <div class="min-w-0">
-                    <h4 class="text-lg font-bold text-gray-800" x-text="detail?.nama_lengkap"></h4>
-                    <p class="text-xs text-gray-500 font-mono" x-text="detail?.id_kepegawaian"></p>
+        <div x-show="!loading && detail" class="p-6 space-y-6">
+            <!-- Profile Header — Full Width -->
+            <div class="flex items-center gap-5 pb-5 border-b border-gray-200">
+                <div class="w-16 h-16 bg-brand-primary/10 text-brand-primary rounded-2xl flex items-center justify-center font-bold text-2xl shrink-0" x-text="detail?.initials"></div>
+                <div class="flex-1 min-w-0">
+                    <h4 class="text-xl font-bold text-gray-800" x-text="detail?.nama_lengkap"></h4>
+                    <p class="text-sm text-gray-500 font-mono" x-text="detail?.id_kepegawaian"></p>
                     <template x-if="detail?.no_sertifikasi || detail?.nrg">
-                        <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-green-100 text-green-700 rounded-full text-[10px] font-bold mt-1">
-                            <span class="material-symbols-outlined !text-xs">verified</span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold mt-2">
+                            <span class="material-symbols-outlined !text-sm">verified</span>
                             Sertifikasi Guru
                         </span>
                     </template>
                 </div>
+                <div class="flex gap-2 shrink-0">
+                    <a :href="'/teachers/' + detail?.id + '/edit'" class="px-4 py-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all flex items-center gap-1.5">
+                        <span class="material-symbols-outlined !text-sm">edit</span> Edit
+                    </a>
+                    <a :href="'/teachers/' + detail?.id" class="px-4 py-2 bg-gray-100 text-gray-700 text-xs font-semibold rounded-lg hover:bg-gray-200 transition-colors flex items-center gap-1.5">
+                        <span class="material-symbols-outlined !text-sm">open_in_full</span> Full
+                    </a>
+                </div>
             </div>
 
-            <!-- Quick Stats -->
-            <div class="grid grid-cols-3 gap-3">
-                <div class="bg-blue-50 rounded-lg p-3 text-center">
-                    <p class="text-lg font-bold text-blue-700" x-text="detail?.beban_jam_mengajar || 0"></p>
-                    <p class="text-[10px] text-blue-600 font-semibold">JP/Minggu</p>
+            <!-- Quick Stats — 5 columns -->
+            <div class="grid grid-cols-5 gap-3">
+                <div class="bg-blue-50 rounded-xl p-3 text-center">
+                    <p class="text-xl font-bold text-blue-700" x-text="detail?.beban_jam_mengajar || 0"></p>
+                    <p class="text-[10px] text-blue-600 font-semibold uppercase">JP/Minggu</p>
                 </div>
-                <div class="bg-green-50 rounded-lg p-3 text-center">
+                <div class="bg-green-50 rounded-xl p-3 text-center">
                     <p class="text-sm font-bold text-green-700" x-text="'Rp ' + (detail?.tarif_per_jam || 0).toLocaleString('id-ID')"></p>
-                    <p class="text-[10px] text-green-600 font-semibold">Tarif/Jam</p>
+                    <p class="text-[10px] text-green-600 font-semibold uppercase">Tarif/Jam</p>
                 </div>
-                <div class="bg-purple-50 rounded-lg p-3 text-center">
+                <div class="bg-amber-50 rounded-xl p-3 text-center">
+                    <p class="text-sm font-bold text-amber-700" x-text="'Rp ' + ((detail?.beban_jam_mengajar || 0) * (detail?.tarif_per_jam || 0)).toLocaleString('id-ID')"></p>
+                    <p class="text-[10px] text-amber-600 font-semibold uppercase">Honor/Bln</p>
+                </div>
+                <div class="bg-purple-50 rounded-xl p-3 text-center">
                     <p class="text-sm font-bold text-purple-700" x-text="detail?.pangkat_golongan || '-'"></p>
-                    <p class="text-[10px] text-purple-600 font-semibold">Golongan</p>
+                    <p class="text-[10px] text-purple-600 font-semibold uppercase">Golongan</p>
+                </div>
+                <div class="bg-cyan-50 rounded-xl p-3 text-center">
+                    <p class="text-sm font-bold text-cyan-700" x-text="detail?.status_pegawai || '-'"></p>
+                    <p class="text-[10px] text-cyan-600 font-semibold uppercase">Status</p>
                 </div>
             </div>
 
-            <!-- Data Sections -->
-            <template x-for="section in sections" :key="section.title">
-                <div class="border border-gray-200 rounded-lg overflow-hidden">
-                    <div class="px-4 py-2 bg-gray-50 border-b border-gray-200">
-                        <h5 class="text-xs font-bold text-gray-700 flex items-center gap-1.5">
-                            <span class="material-symbols-outlined !text-sm text-brand-primary" x-text="section.icon"></span>
-                            <span x-text="section.title"></span>
-                        </h5>
+            <!-- Data Sections — 2 Column Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <template x-for="section in sections" :key="section.title">
+                    <div class="border border-gray-200 rounded-xl overflow-hidden">
+                        <div class="px-4 py-2.5 bg-gray-50 border-b border-gray-200">
+                            <h5 class="text-xs font-bold text-gray-700 flex items-center gap-2">
+                                <span class="material-symbols-outlined !text-base text-brand-primary" x-text="section.icon"></span>
+                                <span x-text="section.title"></span>
+                            </h5>
+                        </div>
+                        <div class="divide-y divide-gray-100">
+                            <template x-for="item in section.items" :key="item.label">
+                                <div class="flex justify-between px-4 py-2.5">
+                                    <span class="text-xs text-gray-500" x-text="item.label"></span>
+                                    <span class="text-xs font-semibold text-gray-800 text-right max-w-[60%] truncate" x-text="item.value || '-'"></span>
+                                </div>
+                            </template>
+                        </div>
                     </div>
-                    <div class="divide-y divide-gray-100">
-                        <template x-for="item in section.items" :key="item.label">
-                            <div class="flex justify-between px-4 py-2">
-                                <span class="text-xs text-gray-500" x-text="item.label"></span>
-                                <span class="text-xs font-medium text-gray-800 text-right max-w-[55%] truncate" x-text="item.value || '-'"></span>
-                            </div>
-                        </template>
-                    </div>
-                </div>
-            </template>
-
-            <!-- Action Buttons -->
-            <div class="flex gap-3 pt-3 border-t border-gray-200">
-                <a :href="'/teachers/' + detail?.id + '/edit'" class="flex-1 px-4 py-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white text-sm font-semibold rounded-lg text-center hover:shadow-lg transition-all flex items-center justify-center gap-2">
-                    <span class="material-symbols-outlined !text-base">edit</span> Edit Data
-                </a>
-                <a :href="'/teachers/' + detail?.id" class="flex-1 px-4 py-2 bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg text-center hover:bg-gray-200 transition-colors flex items-center justify-center gap-2">
-                    <span class="material-symbols-outlined !text-base">open_in_full</span> Full Page
-                </a>
+                </template>
             </div>
         </div>
     </div>
