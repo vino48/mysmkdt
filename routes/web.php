@@ -42,6 +42,10 @@ use App\Http\Controllers\ProcurementController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\AlumniController;
 use App\Http\Controllers\PartnershipController;
+use App\Http\Controllers\StudentProfileController;
+use App\Http\Controllers\TeacherSignatureController;
+use App\Http\Controllers\WaliKelasController;
+use App\Http\Controllers\KepsekDashboardController;
 
 // ── Auth Routes ──
 Route::middleware('guest')->group(function () {
@@ -443,14 +447,24 @@ Route::middleware('auth')->group(function () {
         Route::get('/', [App\Http\Controllers\WaliKelasController::class, 'dashboard'])->name('dashboard');
         
         // Catatan Siswa
-        Route::get('/catatan', [App\Http\Controllers\WaliKelasController::class, 'catatan'])->name('catatan.index');
-        Route::post('/catatan', [App\Http\Controllers\WaliKelasController::class, 'storeCatatan'])->name('catatan.store');
+        Route::get('/catatan', [App\Http\Controllers\WaliKelasController::class, 'catatanIndex'])->name('catatan.index');
+        Route::post('/catatan', [App\Http\Controllers\WaliKelasController::class, 'catatanStore'])->name('catatan.store');
         
         // Tagihan SPP
-        Route::get('/tagihan', [App\Http\Controllers\WaliKelasController::class, 'tagihan'])->name('tagihan.index');
+        Route::get('/tagihan', [App\Http\Controllers\WaliKelasController::class, 'tagihanIndex'])->name('tagihan.index');
         
         // Komunikasi Orang Tua
-        Route::get('/komunikasi', [App\Http\Controllers\WaliKelasController::class, 'komunikasi'])->name('komunikasi.index');
-        Route::post('/komunikasi', [App\Http\Controllers\WaliKelasController::class, 'storeKomunikasi'])->name('komunikasi.store');
+        Route::get('/komunikasi', [App\Http\Controllers\WaliKelasController::class, 'komunikasiIndex'])->name('komunikasi.index');
+        Route::post('/komunikasi', [App\Http\Controllers\WaliKelasController::class, 'komunikasiStore'])->name('komunikasi.store');
+    });
+
+    // ── KEPALA SEKOLAH DASHBOARD ──
+    Route::middleware('role:super_admin|kepala_sekolah')->prefix('kepsek')->name('kepsek.')->group(function () {
+        Route::get('/', [App\Http\Controllers\KepsekDashboardController::class, 'index'])->name('dashboard');
+        
+        // Reports
+        Route::get('/reports/attendance', [App\Http\Controllers\KepsekDashboardController::class, 'attendanceReport'])->name('reports.attendance');
+        Route::get('/reports/financial', [App\Http\Controllers\KepsekDashboardController::class, 'financialReport'])->name('reports.financial');
+        Route::get('/reports/achievement', [App\Http\Controllers\KepsekDashboardController::class, 'achievementReport'])->name('reports.achievement');
     });
 });
