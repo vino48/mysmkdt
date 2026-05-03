@@ -421,4 +421,36 @@ Route::middleware('auth')->group(function () {
         Route::get('/', [App\Http\Controllers\KartuUjianController::class, 'index'])->name('index');
         Route::get('/cetak', [App\Http\Controllers\KartuUjianController::class, 'cetakKelas'])->name('cetak');
     });
+
+    // ── STUDENT PROFILE (Siswa Edit Profil) ──
+    Route::middleware('role:siswa')->prefix('profil-saya')->name('student-profile.')->group(function () {
+        Route::get('/', [App\Http\Controllers\StudentProfileController::class, 'edit'])->name('edit');
+        Route::put('/password', [App\Http\Controllers\StudentProfileController::class, 'updatePassword'])->name('update-password');
+        Route::post('/foto', [App\Http\Controllers\StudentProfileController::class, 'updateFoto'])->name('update-foto');
+        Route::delete('/foto', [App\Http\Controllers\StudentProfileController::class, 'deleteFoto'])->name('delete-foto');
+    });
+
+    // ── TEACHER SIGNATURE (Guru TTD Digital) ──
+    Route::middleware('role:super_admin|guru_mapel|guru_bk|waka_kurikulum|kepala_sekolah')->prefix('signature')->name('signature.')->group(function () {
+        Route::get('/', [App\Http\Controllers\TeacherSignatureController::class, 'index'])->name('index');
+        Route::post('/upload', [App\Http\Controllers\TeacherSignatureController::class, 'upload'])->name('upload');
+        Route::delete('/delete', [App\Http\Controllers\TeacherSignatureController::class, 'delete'])->name('delete');
+    });
+    Route::get('/signature/verify/{hash}', [App\Http\Controllers\TeacherSignatureController::class, 'verify'])->name('signature.verify');
+
+    // ── WALI KELAS DASHBOARD ──
+    Route::middleware('role:super_admin|guru_mapel')->prefix('wali-kelas')->name('wali-kelas.')->group(function () {
+        Route::get('/', [App\Http\Controllers\WaliKelasController::class, 'dashboard'])->name('dashboard');
+        
+        // Catatan Siswa
+        Route::get('/catatan', [App\Http\Controllers\WaliKelasController::class, 'catatan'])->name('catatan.index');
+        Route::post('/catatan', [App\Http\Controllers\WaliKelasController::class, 'storeCatatan'])->name('catatan.store');
+        
+        // Tagihan SPP
+        Route::get('/tagihan', [App\Http\Controllers\WaliKelasController::class, 'tagihan'])->name('tagihan.index');
+        
+        // Komunikasi Orang Tua
+        Route::get('/komunikasi', [App\Http\Controllers\WaliKelasController::class, 'komunikasi'])->name('komunikasi.index');
+        Route::post('/komunikasi', [App\Http\Controllers\WaliKelasController::class, 'storeKomunikasi'])->name('komunikasi.store');
+    });
 });
