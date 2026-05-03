@@ -48,29 +48,17 @@ class StudentController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'nis' => 'required|unique:students',
-            'nisn' => 'nullable|unique:students',
-            'nama_lengkap' => 'required',
-            'jenis_kelamin' => 'required|in:L,P',
-            'tempat_lahir' => 'nullable',
-            'tanggal_lahir' => 'nullable|date',
-            'agama' => 'nullable',
-            'alamat' => 'nullable',
-            'no_hp' => 'nullable',
-            'email' => 'nullable|email',
-            'nama_ayah' => 'nullable',
-            'nama_ibu' => 'nullable',
-            'no_hp_ortu' => 'nullable',
-            'class_id' => 'nullable|exists:classes,id',
-            'tahun_masuk' => 'required',
-        ]);
+        $validated = $request->validate($this->dapodikRules());
 
         $validated['external_id'] = 'LOCAL-' . uniqid();
         $validated['sync_status'] = 'local';
+        $validated['berkebutuhan_khusus'] = $request->boolean('berkebutuhan_khusus');
+        $validated['penerima_kip'] = $request->boolean('penerima_kip');
+        $validated['penerima_kps'] = $request->boolean('penerima_kps');
+        $validated['is_santri'] = $request->boolean('is_santri');
 
         Student::create($validated);
-        return redirect()->route('students.index')->with('success', 'Siswa berhasil ditambahkan.');
+        return redirect()->route('students.index')->with('success', 'Peserta didik berhasil ditambahkan.');
     }
 
     public function show(Student $student)
@@ -113,31 +101,98 @@ class StudentController extends Controller
 
     public function update(Request $request, Student $student)
     {
-        $validated = $request->validate([
-            'nis' => 'required|unique:students,nis,' . $student->id,
-            'nisn' => 'nullable|unique:students,nisn,' . $student->id,
-            'nama_lengkap' => 'required',
-            'jenis_kelamin' => 'required|in:L,P',
-            'tempat_lahir' => 'nullable',
-            'tanggal_lahir' => 'nullable|date',
-            'agama' => 'nullable',
-            'alamat' => 'nullable',
-            'no_hp' => 'nullable',
-            'email' => 'nullable|email',
-            'nama_ayah' => 'nullable',
-            'nama_ibu' => 'nullable',
-            'no_hp_ortu' => 'nullable',
-            'class_id' => 'nullable|exists:classes,id',
-            'tahun_masuk' => 'required',
-        ]);
+        $rules = $this->dapodikRules($student->id);
+        $validated = $request->validate($rules);
+        $validated['berkebutuhan_khusus'] = $request->boolean('berkebutuhan_khusus');
+        $validated['penerima_kip'] = $request->boolean('penerima_kip');
+        $validated['penerima_kps'] = $request->boolean('penerima_kps');
+        $validated['is_santri'] = $request->boolean('is_santri');
 
         $student->update($validated);
-        return redirect()->route('students.index')->with('success', 'Data siswa berhasil diperbarui.');
+        return redirect()->route('students.index')->with('success', 'Data peserta didik berhasil diperbarui.');
     }
 
     public function destroy(Student $student)
     {
         $student->delete();
-        return redirect()->route('students.index')->with('success', 'Siswa berhasil dihapus.');
+        return redirect()->route('students.index')->with('success', 'Peserta didik berhasil dihapus.');
+    }
+
+    private function dapodikRules($studentId = null): array
+    {
+        return [
+            // Pribadi
+            'nis' => 'required|unique:students,nis,' . $studentId,
+            'nisn' => 'nullable|max:10|unique:students,nisn,' . $studentId,
+            'nik' => 'nullable|max:16',
+            'no_kk' => 'nullable|max:16',
+            'no_akta_lahir' => 'nullable',
+            'nama_lengkap' => 'required',
+            'jenis_kelamin' => 'required|in:L,P',
+            'tempat_lahir' => 'nullable',
+            'tanggal_lahir' => 'nullable|date',
+            'agama' => 'nullable',
+            'golongan_darah' => 'nullable',
+            'tinggi_badan' => 'nullable|integer',
+            'berat_badan' => 'nullable|integer',
+            'anak_ke' => 'nullable|integer',
+            'jumlah_saudara' => 'nullable|integer',
+            // Alamat
+            'alamat' => 'nullable',
+            'rt' => 'nullable|max:5',
+            'rw' => 'nullable|max:5',
+            'dusun' => 'nullable',
+            'kelurahan' => 'nullable',
+            'kecamatan' => 'nullable',
+            'kabupaten' => 'nullable',
+            'provinsi' => 'nullable',
+            'kode_pos' => 'nullable|max:10',
+            'no_hp' => 'nullable',
+            'email' => 'nullable|email',
+            'moda_transportasi' => 'nullable',
+            'berkebutuhan_khusus' => 'nullable',
+            'jenis_kebutuhan_khusus' => 'nullable',
+            // Pendidikan
+            'class_id' => 'nullable|exists:classes,id',
+            'tahun_masuk' => 'required',
+            'jenis_pendaftaran' => 'nullable',
+            'tanggal_masuk_sekolah' => 'nullable|date',
+            'sekolah_asal' => 'nullable',
+            'no_skhun' => 'nullable',
+            'no_ijazah' => 'nullable',
+            'no_peserta_ujian' => 'nullable',
+            'penerima_kip' => 'nullable',
+            'no_kip' => 'nullable',
+            'penerima_kps' => 'nullable',
+            'no_kps' => 'nullable',
+            // Orang Tua
+            'nama_ayah' => 'nullable',
+            'nik_ayah' => 'nullable|max:16',
+            'tempat_lahir_ayah' => 'nullable',
+            'tanggal_lahir_ayah' => 'nullable|date',
+            'pendidikan_ayah' => 'nullable',
+            'pekerjaan_ayah' => 'nullable',
+            'penghasilan_ayah' => 'nullable',
+            'no_hp_ayah' => 'nullable',
+            'nama_ibu' => 'nullable',
+            'nik_ibu' => 'nullable|max:16',
+            'tempat_lahir_ibu' => 'nullable',
+            'tanggal_lahir_ibu' => 'nullable|date',
+            'pendidikan_ibu' => 'nullable',
+            'pekerjaan_ibu' => 'nullable',
+            'penghasilan_ibu' => 'nullable',
+            'no_hp_ibu' => 'nullable',
+            'nama_wali' => 'nullable',
+            'nik_wali' => 'nullable|max:16',
+            'pekerjaan_wali' => 'nullable',
+            'penghasilan_wali' => 'nullable',
+            'no_hp_wali' => 'nullable',
+            'alamat_ortu' => 'nullable',
+            'no_hp_ortu' => 'nullable',
+            // Pesantren
+            'is_santri' => 'nullable',
+            'nama_asrama' => 'nullable',
+            'nomor_kamar' => 'nullable',
+        ];
     }
 }

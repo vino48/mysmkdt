@@ -10,17 +10,39 @@ class Student extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'external_id', 'nis', 'nisn', 'nama_lengkap', 'jenis_kelamin',
-        'tempat_lahir', 'tanggal_lahir', 'agama', 'alamat', 'no_hp', 'email',
-        'nama_ayah', 'nama_ibu', 'no_hp_ortu', 'class_id', 'status',
-        'tahun_masuk', 'last_synced_at', 'sync_status',
+        'external_id', 'nis', 'nisn', 'nik', 'no_kk', 'no_akta_lahir',
+        'nama_lengkap', 'jenis_kelamin', 'tempat_lahir', 'tanggal_lahir',
+        'agama', 'golongan_darah', 'tinggi_badan', 'berat_badan', 'anak_ke', 'jumlah_saudara',
+        'alamat', 'rt', 'rw', 'dusun', 'kelurahan', 'kecamatan', 'kabupaten', 'provinsi', 'kode_pos',
+        'no_hp', 'email', 'moda_transportasi', 'berkebutuhan_khusus', 'jenis_kebutuhan_khusus',
+        // Pendidikan
+        'class_id', 'status', 'tahun_masuk', 'jenis_pendaftaran', 'tanggal_masuk_sekolah',
+        'sekolah_asal', 'no_skhun', 'no_ijazah', 'no_peserta_ujian',
+        'penerima_kip', 'no_kip', 'penerima_kps', 'no_kps',
+        // Orang Tua
+        'nama_ayah', 'nik_ayah', 'tempat_lahir_ayah', 'tanggal_lahir_ayah',
+        'pendidikan_ayah', 'pekerjaan_ayah', 'penghasilan_ayah', 'no_hp_ayah',
+        'nama_ibu', 'nik_ibu', 'tempat_lahir_ibu', 'tanggal_lahir_ibu',
+        'pendidikan_ibu', 'pekerjaan_ibu', 'penghasilan_ibu', 'no_hp_ibu',
+        'nama_wali', 'nik_wali', 'pekerjaan_wali', 'penghasilan_wali', 'no_hp_wali',
+        'alamat_ortu', 'no_hp_ortu',
+        // Pesantren
+        'is_santri', 'nama_asrama', 'nomor_kamar',
+        'foto', 'last_synced_at', 'sync_status',
     ];
 
     protected function casts(): array
     {
         return [
             'tanggal_lahir' => 'date',
+            'tanggal_lahir_ayah' => 'date',
+            'tanggal_lahir_ibu' => 'date',
+            'tanggal_masuk_sekolah' => 'date',
             'last_synced_at' => 'datetime',
+            'berkebutuhan_khusus' => 'boolean',
+            'penerima_kip' => 'boolean',
+            'penerima_kps' => 'boolean',
+            'is_santri' => 'boolean',
         ];
     }
 
