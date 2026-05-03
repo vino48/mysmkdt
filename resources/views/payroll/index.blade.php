@@ -67,7 +67,8 @@
             <thead class="bg-gray-50 border-b border-gray-200">
                 <tr>
                     <th class="text-left px-4 py-3 font-semibold text-gray-500 uppercase">Pegawai</th>
-                    <th class="text-right px-4 py-3 font-semibold text-gray-500 uppercase hidden md:table-cell">Gaji Pokok</th>
+                    <th class="text-center px-4 py-3 font-semibold text-gray-500 uppercase hidden md:table-cell">Beban Jam</th>
+                    <th class="text-right px-4 py-3 font-semibold text-gray-500 uppercase hidden md:table-cell">Honor Mengajar</th>
                     <th class="text-right px-4 py-3 font-semibold text-gray-500 uppercase hidden lg:table-cell">Tunjangan</th>
                     <th class="text-right px-4 py-3 font-semibold text-gray-500 uppercase hidden lg:table-cell">Potongan</th>
                     <th class="text-right px-4 py-3 font-semibold text-gray-500 uppercase">Gaji Bersih</th>
@@ -82,7 +83,11 @@
                         <p class="font-medium text-slate-800">{{ $record->user->nama_lengkap }}</p>
                         <p class="text-[10px] text-gray-400">{{ $record->user->jabatan ?? '-' }}</p>
                     </td>
-                    <td class="px-4 py-3 text-right font-mono text-gray-600 hidden md:table-cell">Rp {{ number_format($record->gaji_pokok, 0, ',', '.') }}</td>
+                    <td class="px-4 py-3 text-center font-mono text-gray-600 hidden md:table-cell">
+                        <span class="font-bold">{{ $record->beban_jam_mengajar ?? 0 }}</span>
+                        <span class="text-[9px] text-gray-400">× {{ number_format($record->tarif_per_jam ?? 0, 0, ',', '.') }}</span>
+                    </td>
+                    <td class="px-4 py-3 text-right font-mono text-blue-600 hidden md:table-cell">Rp {{ number_format($record->total_honor_mengajar ?? 0, 0, ',', '.') }}</td>
                     <td class="px-4 py-3 text-right font-mono text-green-600 hidden lg:table-cell">+{{ number_format($record->total_tunjangan, 0, ',', '.') }}</td>
                     <td class="px-4 py-3 text-right font-mono text-red-600 hidden lg:table-cell">-{{ number_format($record->total_potongan, 0, ',', '.') }}</td>
                     <td class="px-4 py-3 text-right font-mono font-bold text-slate-800">Rp {{ number_format($record->gaji_bersih, 0, ',', '.') }}</td>
@@ -96,7 +101,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="7" class="px-4 py-8 text-center text-gray-400">Belum ada data. Klik "Generate Slip Gaji" untuk membuat.</td></tr>
+                <tr><td colspan="8" class="px-4 py-8 text-center text-gray-400">Belum ada data. Klik "Generate Slip Gaji" untuk membuat.</td></tr>
                 @endforelse
             </tbody>
         </table>

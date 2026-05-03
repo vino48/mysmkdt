@@ -35,14 +35,24 @@
         <tr><td class="label">Status</td><td>: {{ $record->user->status_kepegawaian ?? '-' }}</td></tr>
     </table>
 
+    <table class="info-table">
+        <tr><td class="label">Beban Jam Mengajar</td><td>: {{ $record->beban_jam_mengajar ?? 0 }} JP/minggu</td></tr>
+        <tr><td class="label">Tarif Per Jam</td><td>: Rp {{ number_format($record->tarif_per_jam ?? 0, 0, ',', '.') }}</td></tr>
+        <tr><td class="label">Hari Hadir</td><td>: {{ $record->hari_hadir ?? 0 }} / {{ $record->hari_kerja ?? 0 }} hari</td></tr>
+    </table>
+
     <table class="detail-table">
         <thead>
             <tr><th colspan="2">PENDAPATAN</th></tr>
         </thead>
         <tbody>
-            <tr><td>Gaji Pokok</td><td class="text-right">Rp {{ number_format($record->gaji_pokok, 0, ',', '.') }}</td></tr>
-            <tr><td>Total Tunjangan</td><td class="text-right">Rp {{ number_format($record->total_tunjangan, 0, ',', '.') }}</td></tr>
-            <tr class="total-row"><td>Total Pendapatan</td><td class="text-right">Rp {{ number_format($record->gaji_pokok + $record->total_tunjangan, 0, ',', '.') }}</td></tr>
+            <tr><td>Honor Mengajar ({{ $record->beban_jam_mengajar ?? 0 }} JP × Rp {{ number_format($record->tarif_per_jam ?? 0, 0, ',', '.') }})</td><td class="text-right">Rp {{ number_format($record->total_honor_mengajar ?? 0, 0, ',', '.') }}</td></tr>
+            @if($record->tunjangan && is_array($record->tunjangan))
+                @foreach($record->tunjangan as $nama => $nominal)
+                <tr><td>{{ $nama }}</td><td class="text-right">Rp {{ number_format($nominal, 0, ',', '.') }}</td></tr>
+                @endforeach
+            @endif
+            <tr class="total-row"><td>Total Pendapatan</td><td class="text-right">Rp {{ number_format(($record->total_honor_mengajar ?? 0) + $record->total_tunjangan, 0, ',', '.') }}</td></tr>
         </tbody>
     </table>
 
@@ -51,7 +61,12 @@
             <tr><th colspan="2">POTONGAN</th></tr>
         </thead>
         <tbody>
-            <tr><td>Total Potongan</td><td class="text-right">Rp {{ number_format($record->total_potongan, 0, ',', '.') }}</td></tr>
+            @if($record->potongan && is_array($record->potongan))
+                @foreach($record->potongan as $nama => $nominal)
+                <tr><td>{{ $nama }}</td><td class="text-right">Rp {{ number_format($nominal, 0, ',', '.') }}</td></tr>
+                @endforeach
+            @endif
+            <tr class="total-row"><td>Total Potongan</td><td class="text-right">Rp {{ number_format($record->total_potongan, 0, ',', '.') }}</td></tr>
         </tbody>
     </table>
 

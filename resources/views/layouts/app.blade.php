@@ -293,6 +293,11 @@
                             <span class="material-symbols-outlined !text-base">account_balance_wallet</span> Penggajian
                         </a>
                         @endif
+                        @if(auth()->user()->hasAnyRole(['super_admin']))
+                        <a href="{{ route('geofence.index') }}" class="flex items-center gap-2 px-3 py-1.5 {{ request()->routeIs('geofence.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-md text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-base">location_on</span> Zona Geofence
+                        </a>
+                        @endif
                     </div>
                 </div>
 

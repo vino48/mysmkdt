@@ -119,6 +119,35 @@ class TeacherController extends Controller
         ];
     }
 
+    public function show(User $teacher)
+    {
+        $teacher->load('competencySkill');
+
+        // Hitung beban jam dari jadwal aktif
+        $academicYear = \App\Models\AcademicYear::where('is_active', true)->first();
+        $jadwalCount = 0;
+        $jadwalList = collect();
+        if ($academicYear) {
+            $jadwalList = \App\Models\Schedule::with(['subject', 'classRoom'])
+                ->where('teacher_id', $teacher->id)
+                ->where('academic_year_id', $academicYear->id)
+                ->where('is_active', true)
+                ->orderByRaw("CASE hari WHEN 'Senin' THEN 1 WHEN 'Selasa' THEN 2 WHEN 'Rabu' THEN 3 WHEN 'Kamis' THEN 4 WHEN 'Jumat' THEN 5 WHEN 'Sabtu' THEN 6 END")
+                ->orderBy('jam_ke')
+                ->get();
+            $jadwalCount = $jadwalList->count();
+        }
+
+        // Absensi bulan ini
+        $bulanIni = now();
+        $absensi = \App\Models\AttendanceStructural::where('user_id', $teacher->id)
+            ->whereMonth('tanggal', $bulanIni->month)
+            ->whereYear('tanggal', $bulanIni->year)
+            ->get();
+
+        return view('master.teachers.show', compact('teacher', 'jadwalList', 'jadwalCount', 'absensi'));
+    }
+
     public function destroy(User $teacher)
     {
         $teacher->delete();
