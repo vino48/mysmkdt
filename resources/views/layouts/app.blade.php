@@ -189,7 +189,7 @@
                 {{-- Dashboard --}}
                 <div>
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('dashboard') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-md' : 'text-gray-700 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50' }} rounded-lg font-semibold text-xs transition-all duration-200">
-                        <span class="material-symbols-outlined !text-lg">hub</span> Dashboard
+                        <span class="material-symbols-outlined !text-lg">hub</span> Ecosystem
                     </a>
                     <a href="{{ route('my-schedule.index') }}" class="flex items-center gap-3 px-3 py-2 mt-1 {{ request()->routeIs('my-schedule.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-md' : 'text-gray-700 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50' }} rounded-lg text-xs transition-all duration-200">
                         <span class="material-symbols-outlined !text-lg">today</span> Jadwal Saya

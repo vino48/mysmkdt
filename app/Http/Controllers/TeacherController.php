@@ -123,6 +123,11 @@ class TeacherController extends Controller
     {
         $teacher->load('competencySkill');
 
+        // If AJAX request, return JSON for slide-in panel
+        if (request()->ajax() || request()->wantsJson()) {
+            return response()->json($teacher);
+        }
+
         // Hitung beban jam dari jadwal aktif
         $academicYear = \App\Models\AcademicYear::where('is_active', true)->first();
         $jadwalCount = 0;
