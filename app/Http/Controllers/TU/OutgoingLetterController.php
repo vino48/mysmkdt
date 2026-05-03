@@ -74,9 +74,10 @@ class OutgoingLetterController extends Controller
         $letter = OutgoingLetter::create($validated);
 
         // Auto-create agenda entry
+        $agendaCount = LetterAgenda::where('jenis', 'keluar')->whereYear('tanggal', now()->year)->count() + 1;
         LetterAgenda::create([
             'jenis' => 'keluar',
-            'nomor_agenda' => 'K-' . str_pad($lastNumber, 4, '0', STR_PAD_LEFT),
+            'nomor_agenda' => 'K-' . str_pad($agendaCount, 4, '0', STR_PAD_LEFT),
             'tanggal' => $validated['tanggal_surat'],
             'nomor_surat' => $validated['nomor_surat'],
             'asal_tujuan' => $validated['tujuan'],
