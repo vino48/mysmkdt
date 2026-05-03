@@ -54,61 +54,90 @@
         <table class="w-full text-xs">
             <thead class="bg-gray-50 border-b border-gray-200">
                 <tr>
-                    <th class="text-left px-4 py-3 font-semibold text-gray-500 uppercase tracking-wider">NIS</th>
-                    <th class="text-left px-4 py-3 font-semibold text-gray-500 uppercase tracking-wider">Nama Lengkap</th>
-                    <th class="text-left px-4 py-3 font-semibold text-gray-500 uppercase tracking-wider hidden md:table-cell">Kelas</th>
-                    <th class="text-left px-4 py-3 font-semibold text-gray-500 uppercase tracking-wider hidden lg:table-cell">JK</th>
-                    <th class="text-left px-4 py-3 font-semibold text-gray-500 uppercase tracking-wider hidden lg:table-cell">Status</th>
-                    <th class="text-right px-4 py-3 font-semibold text-gray-500 uppercase tracking-wider">Aksi</th>
+                    <th class="text-left px-4 py-3 font-bold text-gray-600 uppercase tracking-wider">ID Yayasan</th>
+                    <th class="text-left px-4 py-3 font-bold text-gray-600 uppercase tracking-wider">NIS</th>
+                    <th class="text-left px-4 py-3 font-bold text-gray-600 uppercase tracking-wider">Nama Lengkap</th>
+                    <th class="text-left px-4 py-3 font-bold text-gray-600 uppercase tracking-wider hidden md:table-cell">Kelas SMK</th>
+                    <th class="text-center px-4 py-3 font-bold text-gray-600 uppercase tracking-wider hidden lg:table-cell">JK</th>
+                    <th class="text-center px-4 py-3 font-bold text-gray-600 uppercase tracking-wider hidden lg:table-cell">Status</th>
+                    <th class="text-center px-4 py-3 font-bold text-gray-600 uppercase tracking-wider hidden lg:table-cell">Prestasi</th>
+                    <th class="text-right px-4 py-3 font-bold text-gray-600 uppercase tracking-wider">Aksi</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($students as $student)
                 <tr class="hover:bg-gray-50 transition-colors">
+                    {{-- 1. ID Yayasan --}}
                     <td class="px-4 py-3">
-                        <p class="font-mono text-gray-700 text-xs">{{ $student->nis }}</p>
-                        <p class="text-[10px] text-gray-400 font-mono">{{ $student->external_id }}</p>
+                        <span class="font-mono text-[11px] text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded">{{ $student->external_id }}</span>
                     </td>
+                    {{-- 2. NIS (manual) --}}
                     <td class="px-4 py-3">
-                        <p class="font-semibold text-slate-800">{{ $student->nama_lengkap }}</p>
+                        <span class="font-mono text-xs text-gray-700">{{ $student->nis }}</span>
+                    </td>
+                    {{-- 3. Nama + Santri badge --}}
+                    <td class="px-4 py-3">
+                        <p class="font-semibold text-sm text-gray-800">{{ $student->nama_lengkap }}</p>
                         @if($student->is_santri)
-                        <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-green-100 text-green-700 rounded text-[9px] font-bold mt-0.5">
-                            <span class="material-symbols-outlined !text-[10px]">mosque</span> Santri
-                            @if($student->kelas_diniyah) · {{ $student->tingkat_diniyah }} {{ $student->kelas_diniyah }} @endif
-                        </span>
+                        <div class="flex items-center gap-1 mt-0.5">
+                            <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-green-100 text-green-700 rounded text-[9px] font-bold">
+                                <span class="material-symbols-outlined !text-[10px]">mosque</span> Santri
+                            </span>
+                            @if($student->nomor_kamar)
+                            <span class="text-[9px] text-gray-500">Kamar {{ $student->nama_asrama }}-{{ $student->nomor_kamar }}</span>
+                            @endif
+                            @if($student->kelas_diniyah)
+                            <span class="text-[9px] px-1 py-0.5 bg-amber-50 text-amber-700 rounded font-semibold">{{ $student->tingkat_diniyah }} {{ $student->kelas_diniyah }}</span>
+                            @endif
+                        </div>
+                        @else
+                        <span class="text-[9px] text-gray-400">Non-Santri</span>
                         @endif
                     </td>
-                    <td class="px-4 py-3 text-gray-500 hidden md:table-cell">{{ $student->classRoom->nama_kelas ?? '-' }}</td>
-                    <td class="px-4 py-3 text-gray-500 hidden lg:table-cell">{{ $student->jenis_kelamin }}</td>
-                    <td class="px-4 py-3 hidden lg:table-cell">
+                    {{-- 4. Kelas SMK --}}
+                    <td class="px-4 py-3 hidden md:table-cell">
+                        <span class="text-xs font-semibold text-gray-800">{{ $student->classRoom->nama_kelas ?? '-' }}</span>
+                    </td>
+                    {{-- 5. JK --}}
+                    <td class="px-4 py-3 text-center hidden lg:table-cell">
+                        <span class="inline-flex w-6 h-6 items-center justify-center rounded-full text-[10px] font-bold {{ $student->jenis_kelamin == 'L' ? 'bg-blue-100 text-blue-700' : 'bg-pink-100 text-pink-700' }}">{{ $student->jenis_kelamin }}</span>
+                    </td>
+                    {{-- 6. Status --}}
+                    <td class="px-4 py-3 text-center hidden lg:table-cell">
                         <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold
                             {{ $student->status == 'aktif' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500' }}">
                             {{ ucfirst($student->status) }}
                         </span>
-                        @if($student->sync_status == 'synced')
-                        <span class="inline-flex items-center px-1 py-0.5 text-[9px] text-purple-600" title="Synced dari API Yayasan">
-                            <span class="material-symbols-outlined !text-[10px]">cloud_done</span>
+                    </td>
+                    {{-- 7. Prestasi --}}
+                    <td class="px-4 py-3 text-center hidden lg:table-cell">
+                        @if($student->achievements_count > 0)
+                        <span class="inline-flex items-center gap-0.5 px-2 py-0.5 bg-amber-100 text-amber-700 rounded-full text-[10px] font-bold">
+                            <span class="material-symbols-outlined !text-[10px]">emoji_events</span> {{ $student->achievements_count }}
                         </span>
+                        @else
+                        <span class="text-gray-300">-</span>
                         @endif
                     </td>
+                    {{-- Aksi --}}
                     <td class="px-4 py-3 text-right">
                         <div class="flex items-center justify-end gap-1">
-                            <a href="{{ route('students.show', $student) }}" class="p-1.5 hover:bg-blue-50 rounded-md" title="Detail">
-                                <span class="material-symbols-outlined !text-base text-gray-400">visibility</span>
+                            <a href="{{ route('students.show', $student) }}" class="p-1.5 hover:bg-blue-50 rounded-lg" title="Detail">
+                                <span class="material-symbols-outlined !text-lg text-brand-primary">visibility</span>
                             </a>
-                            <a href="{{ route('students.edit', $student) }}" class="p-1.5 hover:bg-gray-100 rounded-md" title="Edit">
-                                <span class="material-symbols-outlined !text-base text-gray-400">edit</span>
+                            <a href="{{ route('students.edit', $student) }}" class="p-1.5 hover:bg-gray-100 rounded-lg" title="Edit">
+                                <span class="material-symbols-outlined !text-lg text-gray-500">edit</span>
                             </a>
-                            <form method="POST" action="{{ route('students.destroy', $student) }}" onsubmit="return confirm('Hapus siswa ini?')">
-                                @csrf @method('DELETE')
-                                <button class="p-1.5 hover:bg-red-50 rounded-md"><span class="material-symbols-outlined !text-base text-gray-400">delete</span></button>
-                            </form>
                         </div>
                     </td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="6" class="px-4 py-8 text-center text-gray-400">Belum ada data siswa.</td>
+                    <td colspan="8" class="px-4 py-12 text-center text-gray-400">
+                        <span class="material-symbols-outlined text-4xl text-gray-300">school</span>
+                        <p class="mt-2">Belum ada data peserta didik.</p>
+                        <p class="text-[10px] mt-1">Klik <strong>Sync API Yayasan</strong> untuk mengambil data dari server.</p>
+                    </td>
                 </tr>
                 @endforelse
             </tbody>

@@ -16,13 +16,15 @@ class StudentController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Student::with('classRoom.competencySkill');
+        $query = Student::with('classRoom.competencySkill')
+            ->withCount('achievements');
 
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
                 $q->where('nama_lengkap', 'like', '%' . $request->search . '%')
                   ->orWhere('nis', 'like', '%' . $request->search . '%')
-                  ->orWhere('nisn', 'like', '%' . $request->search . '%');
+                  ->orWhere('nisn', 'like', '%' . $request->search . '%')
+                  ->orWhere('external_id', 'like', '%' . $request->search . '%');
             });
         }
 
@@ -34,7 +36,7 @@ class StudentController extends Controller
             $query->where('status', $request->status);
         }
 
-        $students = $query->orderBy('nama_lengkap')->paginate(25);
+        $students = $query->orderBy('nama_lengkap')->paginate(30);
         $classes = ClassRoom::orderBy('nama_kelas')->get();
 
         return view('master.students.index', compact('students', 'classes'));
