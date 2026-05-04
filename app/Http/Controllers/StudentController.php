@@ -65,7 +65,7 @@ class StudentController extends Controller
 
     public function show(Student $student)
     {
-        $student->load('classRoom.competencySkill', 'scores.subject');
+        $student->load('classRoom.competencySkill', 'scores.subject', 'violations', 'achievements', 'payments');
         $academicYear = AcademicYear::where('is_active', true)->first();
 
         // Nilai per mapel
