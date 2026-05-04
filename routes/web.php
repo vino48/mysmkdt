@@ -98,7 +98,12 @@ Route::middleware('auth')->group(function () {
 
     // ── RPP / Lesson Plans ──
     Route::resource('lesson-plans', LessonPlanController::class)->except('show');
-    Route::post('/lesson-plans/{lessonPlan}/approve', [LessonPlanController::class, 'approve'])->name('lesson-plans.approve');
+    Route::post('/lesson-plans/{lessonPlan}/approve', [LessonPlanController::class, 'approve'])
+        ->middleware('role:super_admin|waka_kurikulum')
+        ->name('lesson-plans.approve');
+    Route::post('/lesson-plans/{lessonPlan}/reject', [LessonPlanController::class, 'reject'])
+        ->middleware('role:super_admin|waka_kurikulum')
+        ->name('lesson-plans.reject');
     Route::get('/lesson-plans/{lessonPlan}/pdf', [LessonPlanController::class, 'pdf'])->name('lesson-plans.pdf');
 
     // ── Nilai Siswa (Guru, Waka, Admin) ──

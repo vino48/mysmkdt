@@ -85,6 +85,12 @@ class LessonPlanController extends Controller
         $validated['teacher_id'] = auth()->id();
         $validated['academic_year_id'] = $academicYear->id;
         $validated['status'] = 'draft';
+        $validated['approved_by'] = null;
+        $validated['approved_at'] = null;
+        $validated['approval_note'] = null;
+        $validated['rejected_by'] = null;
+        $validated['rejected_at'] = null;
+        $validated['rejection_note'] = null;
 
         LessonPlan::create($validated);
         return redirect()->route('lesson-plans.index')->with('success', 'Modul ajar berhasil disimpan.');
@@ -129,14 +135,44 @@ class LessonPlanController extends Controller
             'status' => 'nullable|in:draft,final',
         ]);
 
+        if (($validated['status'] ?? 'draft') !== 'final') {
+            $validated['rejected_by'] = null;
+            $validated['rejected_at'] = null;
+            $validated['rejection_note'] = null;
+        }
+
         $lessonPlan->update($validated);
         return redirect()->route('lesson-plans.index')->with('success', 'Modul ajar berhasil diperbarui.');
     }
 
     public function approve(LessonPlan $lessonPlan)
     {
-        $lessonPlan->update(['status' => 'final']);
+        $lessonPlan->update([
+            'status' => 'final',
+            'approved_by' => auth()->id(),
+            'approved_at' => now(),
+            'rejected_by' => null,
+            'rejected_at' => null,
+            'rejection_note' => null,
+        ]);
+
         return back()->with('success', 'Modul ajar berhasil disetujui (status: final).');
+    }
+
+    public function reject(Request $request, LessonPlan $lessonPlan)
+    {
+        $request->validate([
+            'rejection_note' => 'required|string|max:1000',
+        ]);
+
+        $lessonPlan->update([
+            'status' => 'rejected',
+            'rejected_by' => auth()->id(),
+            'rejected_at' => now(),
+            'rejection_note' => $request->rejection_note,
+        ]);
+
+        return back()->with('success', 'Modul ajar berhasil ditolak dan dikembalikan ke guru.');
     }
 
     public function pdf(LessonPlan $lessonPlan)

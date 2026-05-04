@@ -35,6 +35,13 @@
                             <span class="material-symbols-outlined !text-sm text-green-500">check_circle</span>
                         </button>
                     </form>
+                    <form method="POST" action="{{ route('lesson-plans.reject', $plan) }}" class="inline" onsubmit="return confirm('Tolak modul ajar ini?')">
+                        @csrf
+                        <input type="hidden" name="rejection_note" value="Tidak memenuhi standar Waka Kurikulum" />
+                        <button class="p-1 hover:bg-red-50 rounded" title="Reject">
+                            <span class="material-symbols-outlined !text-sm text-red-500">cancel</span>
+                        </button>
+                    </form>
                     @endif
                     <a href="{{ route('lesson-plans.edit', $plan) }}" class="p-1 hover:bg-gray-100 rounded"><span class="material-symbols-outlined !text-sm text-gray-400">edit</span></a>
                     <form method="POST" action="{{ route('lesson-plans.destroy', $plan) }}" onsubmit="return confirm('Hapus RPP ini?')">
@@ -53,6 +60,16 @@
                     <span class="text-gray-600">{{ Str::limit($plan->tujuan_pembelajaran, 80) }}</span>
                 </div>
             </div>
+            @if($plan->status === 'rejected')
+            <div class="mt-3 ml-13 text-xs text-red-600">
+                <span class="font-semibold">Alasan ditolak:</span> {{ Str::limit($plan->rejection_note ?: 'Tidak ada keterangan', 100) }}
+            </div>
+            @endif
+            @if($plan->approved_by)
+            <div class="mt-3 ml-13 text-xs text-green-600">
+                <span class="font-semibold">Disetujui oleh:</span> {{ $plan->approvedBy?->nama_lengkap ?? 'Waka Kurikulum' }} pada {{ optional($plan->approved_at)->translatedFormat('d M Y') }}
+            </div>
+            @endif
         </div>
         @empty
         <div class="bg-white border border-gray-200 rounded-xl p-8 text-center text-gray-400 text-xs">
