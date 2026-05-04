@@ -10,7 +10,7 @@
         <form method="GET" class="flex gap-2">
             <input type="month" name="bulan" value="{{ $bulan }}" class="px-3 py-2 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
             <button type="submit" class="px-4 py-2 bg-[#033E8C] text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors">Tampilkan</button>
-            <x-print-preview :url="route('pdf.attendance', ['bulan' => $bulan])" buttonText="PDF" buttonClass="px-4 py-2 border border-gray-200 text-gray-600 rounded-lg text-xs font-semibold hover:bg-gray-50 transition-colors flex items-center gap-1" />
+            <x-print-preview id="attendance-preview" title="Cetak Rekap Absensi" :url="route('pdf.attendance', ['bulan' => $bulan])" buttonText="PDF" buttonClass="px-4 py-2 border border-gray-200 text-gray-600 rounded-lg text-xs font-semibold hover:bg-gray-50 transition-colors flex items-center gap-1" />
             <a href="{{ route('attendance.index') }}" class="px-4 py-2 border border-gray-200 text-gray-600 rounded-lg text-xs font-semibold hover:bg-gray-50 transition-colors">Harian</a>
         </form>
     </div>

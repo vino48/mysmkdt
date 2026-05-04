@@ -9,7 +9,7 @@
         </div>
         <div class="flex gap-2">
             @if($selectedClassId)
-            <x-print-preview :url="route('student-attendance.report.pdf', ['class_id' => $selectedClassId, 'bulan' => $bulan])" buttonText="PDF" />
+            <x-print-preview id="student-attendance-preview" title="Cetak Rekap Absensi Siswa" :url="route('student-attendance.report.pdf', ['class_id' => $selectedClassId, 'bulan' => $bulan])" buttonText="PDF" />
             @endif
             <a href="{{ route('student-attendance.index') }}" class="px-4 py-2 border border-gray-200 text-gray-600 rounded-lg text-xs font-semibold hover:bg-gray-50">← Input Harian</a>
         </div>
