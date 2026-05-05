@@ -166,7 +166,7 @@
     <header class="bg-[#033E8C] h-12 flex items-center justify-between px-4 shrink-0 z-50 shadow-md">
         <div class="flex items-center gap-3 text-white">
             <span class="material-symbols-outlined !text-2xl">grid_view</span>
-            <span class="font-bold tracking-tight text-sm hidden sm:block uppercase">MySKADA</span>
+            <span class="font-bold tracking-tight text-sm hidden sm:block uppercase">SMKDATA</span>
         </div>
 
         <div class="flex items-center gap-4 text-white">
@@ -237,6 +237,9 @@
                             <span class="material-symbols-outlined !text-lg">calendar_month</span> Jadwal Pelajaran
                         </a>
                         @if(auth()->user()->hasAnyRole(['super_admin','guru_mapel','waka_kurikulum']))
+                        <a href="{{ route('akademik.teacher-availability.form') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('akademik.teacher-availability.form') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-lg">event_available</span> Kesanggupan Mengajar
+                        </a>
                         <a href="{{ route('attendance-teaching.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('attendance-teaching.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                             <span class="material-symbols-outlined !text-lg">how_to_reg</span> Absensi Mengajar
                         </a>
@@ -261,10 +264,35 @@
                         @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum']))
                         <div class="border-t border-gray-200 my-2 pt-2">
                             <p class="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Waka Kurikulum</p>
+                            <a href="{{ route('akademik.curriculum-structure.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('akademik.curriculum-structure.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">menu_book</span> Struktur Kurikulum
+                            </a>
+                            <a href="{{ route('akademik.teacher-availability.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('akademik.teacher-availability.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">event_available</span> Kesanggupan Mengajar
+                            </a>
+                            <a href="{{ route('akademik.workload.dashboard') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('akademik.workload.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">schedule</span> Alokasi Jam Mengajar
+                            </a>
+                            <a href="{{ route('akademik.schedule-builder.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('akademik.schedule-builder.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">view_timeline</span> Pembuat Jadwal
+                            </a>
+                            <a href="{{ route('akademik.schedule-export.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('akademik.schedule-export.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">download</span> Export Jadwal
+                            </a>
+                            <a href="{{ route('akademik.shared-rooms.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('akademik.shared-rooms.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">meeting_room</span> Ruang Sharing
+                            </a>
                             <a href="{{ route('akademik.perangkat-ajar.dashboard') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('akademik.perangkat-ajar.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                                 <span class="material-symbols-outlined !text-lg">auto_stories</span> Perangkat Ajar
                             </a>
                         </div>
+                        @endif
+                        
+                        {{-- KEPALA SEKOLAH - Approval --}}
+                        @if(auth()->user()->hasAnyRole(['super_admin','kepala_sekolah']))
+                        <a href="{{ route('akademik.schedule-approval.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('akademik.schedule-approval.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                            <span class="material-symbols-outlined !text-lg">fact_check</span> Approval Jadwal
+                        </a>
                         @endif
                         
                         @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum','kepala_sekolah']))

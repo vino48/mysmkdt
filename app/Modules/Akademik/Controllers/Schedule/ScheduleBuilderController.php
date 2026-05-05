@@ -399,6 +399,184 @@ class ScheduleBuilderController extends Controller
     }
 
     /**
+     * Copy allocations from previous semester
+     * Useful when school uses same schedule for whole year
+     */
+    public function copyAllocationsFromPreviousSemester(Request $request)
+    {
+        $validated = $request->validate([
+            'from_academic_year_id' => 'required|exists:academic_years,id',
+            'to_academic_year_id' => 'required|exists:academic_years,id',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $fromYear = AcademicYear::findOrFail($validated['from_academic_year_id']);
+            $toYear = AcademicYear::findOrFail($validated['to_academic_year_id']);
+
+            // Get all allocations from previous semester
+            $allocations = TeacherWorkloadAllocation::where('academic_year_id', $fromYear->id)
+                ->whereIn('status', ['approved', 'active'])
+                ->get();
+
+            if ($allocations->isEmpty()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Tidak ada alokasi yang bisa disalin dari semester sebelumnya',
+                ], 422);
+            }
+
+            $copied = 0;
+            $skipped = 0;
+            $errors = [];
+
+            foreach ($allocations as $allocation) {
+                // Check if allocation already exists in target semester
+                $exists = TeacherWorkloadAllocation::where('academic_year_id', $toYear->id)
+                    ->where('teacher_id', $allocation->teacher_id)
+                    ->where('subject_id', $allocation->subject_id)
+                    ->where('class_room_id', $allocation->class_room_id)
+                    ->exists();
+
+                if ($exists) {
+                    $skipped++;
+                    continue;
+                }
+
+                // Copy allocation
+                TeacherWorkloadAllocation::create([
+                    'academic_year_id' => $toYear->id,
+                    'teacher_id' => $allocation->teacher_id,
+                    'subject_id' => $allocation->subject_id,
+                    'class_room_id' => $allocation->class_room_id,
+                    'allocated_hours' => $allocation->allocated_hours,
+                    'allocation_type' => $allocation->allocation_type,
+                    'status' => 'approved', // Auto approve
+                    'notes' => 'Disalin dari ' . $fromYear->full_label,
+                    'created_by' => auth()->id(),
+                    'approved_by' => auth()->id(),
+                    'approved_at' => now(),
+                ]);
+
+                $copied++;
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'message' => "$copied alokasi berhasil disalin, $skipped dilewati (sudah ada)",
+                'copied' => $copied,
+                'skipped' => $skipped,
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal menyalin alokasi: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
+     * Copy schedules from previous semester
+     * Useful when school uses same schedule for whole year
+     */
+    public function copySchedulesFromPreviousSemester(Request $request)
+    {
+        $validated = $request->validate([
+            'from_academic_year_id' => 'required|exists:academic_years,id',
+            'to_academic_year_id' => 'required|exists:academic_years,id',
+            'class_room_ids' => 'nullable|array',
+            'class_room_ids.*' => 'exists:class_rooms,id',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $fromYear = AcademicYear::findOrFail($validated['from_academic_year_id']);
+            $toYear = AcademicYear::findOrFail($validated['to_academic_year_id']);
+
+            // Get schedules from previous semester
+            $query = Schedule::where('academic_year_id', $fromYear->id)
+                ->with(['workloadAllocation']);
+
+            // Filter by class if specified
+            if (!empty($validated['class_room_ids'])) {
+                $query->whereIn('class_room_id', $validated['class_room_ids']);
+            }
+
+            $schedules = $query->get();
+
+            if ($schedules->isEmpty()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Tidak ada jadwal yang bisa disalin dari semester sebelumnya',
+                ], 422);
+            }
+
+            $copied = 0;
+            $skipped = 0;
+            $errors = [];
+
+            foreach ($schedules as $schedule) {
+                // Find matching allocation in new semester
+                $newAllocation = TeacherWorkloadAllocation::where('academic_year_id', $toYear->id)
+                    ->where('teacher_id', $schedule->workloadAllocation->teacher_id)
+                    ->where('subject_id', $schedule->workloadAllocation->subject_id)
+                    ->where('class_room_id', $schedule->workloadAllocation->class_room_id)
+                    ->first();
+
+                if (!$newAllocation) {
+                    $errors[] = "Alokasi tidak ditemukan untuk {$schedule->workloadAllocation->subject->name} - {$schedule->workloadAllocation->classRoom->name}";
+                    $skipped++;
+                    continue;
+                }
+
+                // Check if schedule already exists
+                $exists = Schedule::where('academic_year_id', $toYear->id)
+                    ->where('class_room_id', $schedule->class_room_id)
+                    ->where('time_slot_id', $schedule->time_slot_id)
+                    ->where('day', $schedule->day)
+                    ->exists();
+
+                if ($exists) {
+                    $skipped++;
+                    continue;
+                }
+
+                // Copy schedule
+                Schedule::create([
+                    'workload_allocation_id' => $newAllocation->id,
+                    'time_slot_id' => $schedule->time_slot_id,
+                    'day' => $schedule->day,
+                    'class_room_id' => $schedule->class_room_id,
+                    'academic_year_id' => $toYear->id,
+                    'ruang_kelas' => $schedule->ruang_kelas,
+                    'status' => 'draft',
+                ]);
+
+                $copied++;
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'message' => "$copied jadwal berhasil disalin, $skipped dilewati",
+                'copied' => $copied,
+                'skipped' => $skipped,
+                'errors' => $errors,
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal menyalin jadwal: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
      * Get all conflicts
      */
     public function getAllConflicts(Request $request)

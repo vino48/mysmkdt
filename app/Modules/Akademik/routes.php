@@ -22,7 +22,10 @@ use App\Modules\Akademik\Controllers\{
     ScheduleEnhancementController,
     ScoringController,
     TeachingModuleController,
-    CbtResultController
+    CbtResultController,
+    CurriculumStructureController,
+    TeacherAvailabilityController,
+    SharedRoomController
 };
 
 /*
@@ -333,8 +336,111 @@ Route::middleware(['web', 'auth'])->group(function () {
             ->name('time-slots.bulk-update');
     });
 
+    // ── STRUKTUR KURIKULUM (Master Data Acuan) ──
+    Route::middleware('role:super_admin|waka_kurikulum')->prefix('akademik')->name('akademik.')->group(function () {
+        Route::get('/curriculum-structure', [CurriculumStructureController::class, 'index'])
+            ->name('curriculum-structure.index');
+        Route::get('/curriculum-structure/create', [CurriculumStructureController::class, 'create'])
+            ->name('curriculum-structure.create');
+        Route::post('/curriculum-structure', [CurriculumStructureController::class, 'store'])
+            ->name('curriculum-structure.store');
+        Route::get('/curriculum-structure/{curriculumStructure}/edit', [CurriculumStructureController::class, 'edit'])
+            ->name('curriculum-structure.edit');
+        Route::put('/curriculum-structure/{curriculumStructure}', [CurriculumStructureController::class, 'update'])
+            ->name('curriculum-structure.update');
+        Route::delete('/curriculum-structure/{curriculumStructure}', [CurriculumStructureController::class, 'destroy'])
+            ->name('curriculum-structure.destroy');
+        // Subject management within structure
+        Route::post('/curriculum-structure/{curriculumStructure}/subjects', [CurriculumStructureController::class, 'addSubject'])
+            ->name('curriculum-structure.add-subject');
+        Route::put('/curriculum-structure/{curriculumStructure}/subjects/{subject}', [CurriculumStructureController::class, 'updateSubject'])
+            ->name('curriculum-structure.update-subject');
+        Route::delete('/curriculum-structure/{curriculumStructure}/subjects/{subject}', [CurriculumStructureController::class, 'removeSubject'])
+            ->name('curriculum-structure.remove-subject');
+        // Copy from previous year
+        Route::post('/curriculum-structure/copy', [CurriculumStructureController::class, 'copy'])
+            ->name('curriculum-structure.copy');
+    });
+
+    // ── KESANGGUPAN MENGAJAR (Surat Kesanggupan) ──
+    // Form untuk guru
+    Route::middleware('role:super_admin|waka_kurikulum|guru_mapel')->prefix('akademik')->name('akademik.')->group(function () {
+        Route::get('/teacher-availability/form', [TeacherAvailabilityController::class, 'form'])
+            ->name('teacher-availability.form');
+        Route::post('/teacher-availability', [TeacherAvailabilityController::class, 'store'])
+            ->name('teacher-availability.store');
+        Route::post('/teacher-availability/{availability}/submit', [TeacherAvailabilityController::class, 'submit'])
+            ->name('teacher-availability.submit');
+        Route::get('/teacher-availability/{availability}/print', [TeacherAvailabilityController::class, 'print'])
+            ->name('teacher-availability.print');
+    });
+    // Dashboard & approval untuk Waka Kurikulum
+    Route::middleware('role:super_admin|waka_kurikulum')->prefix('akademik')->name('akademik.')->group(function () {
+        Route::get('/teacher-availability', [TeacherAvailabilityController::class, 'index'])
+            ->name('teacher-availability.index');
+        Route::get('/teacher-availability/{availability}', [TeacherAvailabilityController::class, 'show'])
+            ->name('teacher-availability.show');
+        Route::post('/teacher-availability/{availability}/approve', [TeacherAvailabilityController::class, 'approve'])
+            ->name('teacher-availability.approve');
+        Route::post('/teacher-availability/{availability}/reject', [TeacherAvailabilityController::class, 'reject'])
+            ->name('teacher-availability.reject');
+        Route::post('/teacher-availability/bulk-approve', [TeacherAvailabilityController::class, 'bulkApprove'])
+            ->name('teacher-availability.bulk-approve');
+    });
+
+    // ── RUANG SHARING ──
+    Route::middleware('role:super_admin|waka_kurikulum')->prefix('akademik')->name('akademik.')->group(function () {
+        Route::get('/shared-rooms', [SharedRoomController::class, 'index'])->name('shared-rooms.index');
+        Route::post('/shared-rooms', [SharedRoomController::class, 'store'])->name('shared-rooms.store');
+        Route::put('/shared-rooms/{sharedRoom}', [SharedRoomController::class, 'update'])->name('shared-rooms.update');
+        Route::delete('/shared-rooms/{sharedRoom}', [SharedRoomController::class, 'destroy'])->name('shared-rooms.destroy');
+    });
+
+    // ── SCHEDULE APPROVAL (Persetujuan Kepala Sekolah) ──
+    Route::middleware('role:super_admin|kepala_sekolah')->prefix('akademik')->name('akademik.')->group(function () {
+        Route::get('/schedule-approval', [\App\Modules\Akademik\Controllers\Schedule\ScheduleApprovalController::class, 'index'])
+            ->name('schedule-approval.index');
+        Route::post('/schedule-approval/approve', [\App\Modules\Akademik\Controllers\Schedule\ScheduleApprovalController::class, 'approve'])
+            ->name('schedule-approval.approve');
+        Route::post('/schedule-approval/reject', [\App\Modules\Akademik\Controllers\Schedule\ScheduleApprovalController::class, 'reject'])
+            ->name('schedule-approval.reject');
+    });
+
+    // ── SCHEDULE EXPORT (Export Jadwal) ──
+    Route::middleware('role:super_admin|waka_kurikulum')->prefix('akademik')->name('akademik.')->group(function () {
+        Route::get('/schedule-export', [\App\Modules\Akademik\Controllers\Schedule\ScheduleExportController::class, 'index'])
+            ->name('schedule-export.index');
+        Route::get('/schedule-export/excel', [\App\Modules\Akademik\Controllers\Schedule\ScheduleExportController::class, 'exportExcel'])
+            ->name('schedule-export.excel');
+        Route::get('/schedule-export/pdf-kelas', [\App\Modules\Akademik\Controllers\Schedule\ScheduleExportController::class, 'exportPdfPerKelas'])
+            ->name('schedule-export.pdf-kelas');
+        Route::get('/schedule-export/pdf-guru', [\App\Modules\Akademik\Controllers\Schedule\ScheduleExportController::class, 'exportPdfPerGuru'])
+            ->name('schedule-export.pdf-guru');
+        Route::get('/schedule-export/pdf-full', [\App\Modules\Akademik\Controllers\Schedule\ScheduleExportController::class, 'exportPdfFull'])
+            ->name('schedule-export.pdf-full');
+    });
+
     // ── SCHEDULE BUILDER (Penyusunan Jadwal) ──
     Route::middleware('role:super_admin|waka_kurikulum')->prefix('akademik')->name('akademik.')->group(function () {
+        // Diagnostic Page (for testing)
+        Route::get('/schedule-builder/diagnostic', function() {
+            $classRooms = \App\Models\ClassRoom::orderBy('nama_kelas')->get();
+            $academicYears = \App\Models\AcademicYear::orderBy('tanggal_mulai', 'desc')->get();
+            $totalAllocations = \App\Models\TeacherWorkloadAllocation::count();
+            $approvedAllocations = \App\Models\TeacherWorkloadAllocation::whereIn('status', ['approved', 'active'])->count();
+            $allocationsByStatus = \App\Models\TeacherWorkloadAllocation::select('status', \DB::raw('count(*) as total'))
+                ->groupBy('status')
+                ->get();
+            
+            return view('diagnostic-schedule-builder', compact(
+                'classRooms',
+                'academicYears',
+                'totalAllocations',
+                'approvedAllocations',
+                'allocationsByStatus'
+            ));
+        })->name('schedule-builder.diagnostic');
+        
         // Main Builder Interface
         Route::get('/schedule-builder', [\App\Modules\Akademik\Controllers\Schedule\ScheduleBuilderController::class, 'index'])
             ->name('schedule-builder.index');
@@ -376,6 +482,12 @@ Route::middleware(['web', 'auth'])->group(function () {
         // Save Schedule
         Route::post('/schedule-builder/save', [\App\Modules\Akademik\Controllers\Schedule\ScheduleBuilderController::class, 'saveSchedule'])
             ->name('schedule-builder.save');
+        
+        // Copy from Previous Semester
+        Route::post('/schedule-builder/copy-allocations', [\App\Modules\Akademik\Controllers\Schedule\ScheduleBuilderController::class, 'copyAllocationsFromPreviousSemester'])
+            ->name('schedule-builder.copy-allocations');
+        Route::post('/schedule-builder/copy-schedules', [\App\Modules\Akademik\Controllers\Schedule\ScheduleBuilderController::class, 'copySchedulesFromPreviousSemester'])
+            ->name('schedule-builder.copy-schedules');
         
         // Publish
         Route::post('/schedule-builder/publish', [\App\Modules\Akademik\Controllers\Schedule\ScheduleBuilderController::class, 'publish'])

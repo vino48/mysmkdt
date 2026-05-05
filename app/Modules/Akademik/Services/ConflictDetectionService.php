@@ -3,6 +3,8 @@
 namespace App\Modules\Akademik\Services;
 
 use App\Models\Schedule;
+use App\Models\SharedRoom;
+use App\Models\TeacherAvailability;
 use App\Models\TimeSlot;
 use Illuminate\Support\Collection;
 
@@ -50,7 +52,30 @@ class ConflictDetectionService
             }
         }
 
-        // 4. Workload allocation check (apakah ada alokasi untuk kombinasi ini)
+        // 4. Shared room conflict (ruang sharing bentrok)
+        if (isset($scheduleData['shared_room_id']) && $scheduleData['shared_room_id']) {
+            $sharedRoomConflict = $this->checkSharedRoomConflict(
+                $scheduleData['shared_room_id'],
+                $scheduleData['time_slot_id'],
+                $scheduleData['academic_year_id'],
+                $excludeScheduleId
+            );
+            if ($sharedRoomConflict) {
+                $conflicts[] = $sharedRoomConflict;
+            }
+        }
+
+        // 5. Teacher availability check (kesanggupan mengajar)
+        $availabilityConflict = $this->checkTeacherAvailability(
+            $scheduleData['teacher_id'],
+            $scheduleData['time_slot_id'],
+            $scheduleData['academic_year_id']
+        );
+        if ($availabilityConflict) {
+            $conflicts[] = $availabilityConflict;
+        }
+
+        // 6. Workload allocation check (apakah ada alokasi untuk kombinasi ini)
         if (isset($scheduleData['workload_allocation_id'])) {
             $allocationConflict = $this->checkWorkloadAllocationConflict(
                 $scheduleData['workload_allocation_id'],
@@ -333,5 +358,157 @@ class ConflictDetectionService
             'remaining_hours' => max(0, $allocatedHours - $scheduledHours),
             'percentage' => $allocatedHours > 0 ? round(($scheduledHours / $allocatedHours) * 100, 2) : 0,
         ];
+    }
+
+    // ─── NEW CONSTRAINTS ─────────────────────────────────────────
+
+    /**
+     * Check shared room conflict
+     * Ruang sharing (Lab, Bengkel, Perpustakaan, Aula) tidak boleh dipakai 2 kelas bersamaan
+     */
+    protected function checkSharedRoomConflict(int $sharedRoomId, int $timeSlotId, int $academicYearId, ?int $excludeScheduleId = null): ?array
+    {
+        $existing = Schedule::where('shared_room_id', $sharedRoomId)
+            ->where('time_slot_id', $timeSlotId)
+            ->where('academic_year_id', $academicYearId)
+            ->whereIn('status', ['draft', 'published'])
+            ->when($excludeScheduleId, fn($q) => $q->where('id', '!=', $excludeScheduleId))
+            ->with(['subject', 'classRoom', 'teacher', 'timeSlot'])
+            ->first();
+
+        if ($existing) {
+            $room = SharedRoom::find($sharedRoomId);
+            return [
+                'type' => 'shared_room_conflict',
+                'severity' => 'error',
+                'message' => 'Ruang "' . ($room->nama_ruang ?? 'N/A') . '" sudah dipakai di waktu yang sama',
+                'details' => [
+                    'shared_room_id' => $sharedRoomId,
+                    'room_name' => $room->nama_ruang ?? 'N/A',
+                    'time_slot_id' => $timeSlotId,
+                    'existing_schedule' => [
+                        'id' => $existing->id,
+                        'subject' => $existing->subject->nama_mapel ?? 'N/A',
+                        'class' => $existing->classRoom->nama_kelas ?? 'N/A',
+                        'teacher' => $existing->teacher->nama_lengkap ?? 'N/A',
+                    ],
+                ],
+            ];
+        }
+
+        return null;
+    }
+
+    /**
+     * Check teacher availability constraint
+     * Guru hanya boleh dijadwalkan di hari/jam yang sudah disetujui di Surat Kesanggupan
+     */
+    protected function checkTeacherAvailability(int $teacherId, int $timeSlotId, int $academicYearId): ?array
+    {
+        // Get the time slot details
+        $timeSlot = TimeSlot::find($timeSlotId);
+        if (!$timeSlot) {
+            return null;
+        }
+
+        // Get approved availability for this teacher
+        $availability = TeacherAvailability::where('teacher_id', $teacherId)
+            ->where('academic_year_id', $academicYearId)
+            ->where('status', 'approved')
+            ->with('details')
+            ->first();
+
+        // If no availability record, skip check (guru belum mengisi)
+        if (!$availability) {
+            return null;
+        }
+
+        // Check if teacher is available on this day and slot
+        if (!$availability->isAvailableAt($timeSlot->day_of_week, $timeSlot->slot_number)) {
+            $dayName = TeacherAvailability::DAYS[$timeSlot->day_of_week] ?? 'Hari ' . $timeSlot->day_of_week;
+            return [
+                'type' => 'teacher_availability_conflict',
+                'severity' => 'warning',
+                'message' => "Guru tidak bersedia mengajar pada {$dayName} JP-{$timeSlot->slot_number} (berdasarkan Surat Kesanggupan)",
+                'details' => [
+                    'teacher_id' => $teacherId,
+                    'day_of_week' => $timeSlot->day_of_week,
+                    'day_name' => $dayName,
+                    'slot_number' => $timeSlot->slot_number,
+                ],
+            ];
+        }
+
+        return null;
+    }
+
+    /**
+     * Check consecutive slots constraint
+     * Mapel umum max 2 JP berturut, mapel kejuruan max 4 JP berturut
+     */
+    public function checkConsecutiveSlots(int $teacherId, int $classId, int $subjectId, int $dayOfWeek, int $academicYearId): ?array
+    {
+        $subject = \App\Models\Subject::find($subjectId);
+        if (!$subject) {
+            return null;
+        }
+
+        $maxConsecutive = $subject->max_consecutive_slots ?? 2;
+
+        // Count how many consecutive slots this teacher+class+subject already has on this day
+        $existingSchedules = Schedule::where('teacher_id', $teacherId)
+            ->where('class_id', $classId)
+            ->where('subject_id', $subjectId)
+            ->where('academic_year_id', $academicYearId)
+            ->whereIn('status', ['draft', 'published'])
+            ->whereHas('timeSlot', fn($q) => $q->where('day_of_week', $dayOfWeek))
+            ->with('timeSlot')
+            ->get()
+            ->sortBy(fn($s) => $s->timeSlot->slot_number ?? 0);
+
+        if ($existingSchedules->count() >= $maxConsecutive) {
+            $kelompokLabel = $subject->kelompok == 'A' ? 'Umum' : 'Kejuruan';
+            return [
+                'type' => 'consecutive_slots_exceeded',
+                'severity' => 'warning',
+                'message' => "Mapel {$kelompokLabel} \"{$subject->nama_mapel}\" sudah mencapai batas {$maxConsecutive} JP berturut di hari ini",
+                'details' => [
+                    'subject' => $subject->nama_mapel,
+                    'kelompok' => $subject->kelompok,
+                    'max_consecutive' => $maxConsecutive,
+                    'current_count' => $existingSchedules->count(),
+                ],
+            ];
+        }
+
+        return null;
+    }
+
+    /**
+     * Get available time slots considering teacher availability
+     */
+    public function getAvailableTimeSlotsWithAvailability(int $teacherId, int $classId, int $dayOfWeek, int $academicYearId): Collection
+    {
+        // Get base available slots (no teacher/class conflict)
+        $teacherSlots = $this->getAvailableTimeSlotsForTeacher($teacherId, $dayOfWeek, $academicYearId);
+        $classSlots = $this->getAvailableTimeSlotsForClass($classId, $dayOfWeek, $academicYearId);
+
+        // Intersection
+        $available = $teacherSlots->filter(fn($slot) => $classSlots->contains('id', $slot->id));
+
+        // Filter by teacher availability (kesanggupan)
+        $availability = TeacherAvailability::where('teacher_id', $teacherId)
+            ->where('academic_year_id', $academicYearId)
+            ->where('status', 'approved')
+            ->with('details')
+            ->first();
+
+        if ($availability) {
+            $available = $available->filter(function ($slot) use ($availability, $dayOfWeek) {
+                return $availability->isAvailableAt($dayOfWeek, $slot->slot_number);
+            });
+        }
+
+        return $available;
     }
 }

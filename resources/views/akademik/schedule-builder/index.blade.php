@@ -11,6 +11,10 @@
             <p class="text-sm text-gray-500 mt-1">Susun jadwal pelajaran dengan drag & drop</p>
         </div>
         <div class="flex gap-2">
+            <button onclick="showCopyModal()" class="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 transition-colors">
+                <span class="material-symbols-outlined text-lg">content_copy</span>
+                Salin dari Semester Lain
+            </button>
             <button onclick="autoGenerate()" class="inline-flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg text-sm font-medium hover:bg-purple-700 transition-colors">
                 <span class="material-symbols-outlined text-lg">auto_awesome</span>
                 Generate Otomatis
@@ -155,6 +159,120 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Copy Modal -->
+<div id="copyModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between p-6 border-b border-gray-200">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center">
+                    <span class="material-symbols-outlined text-green-600">content_copy</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900">Salin dari Semester Lain</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Hemat waktu dengan menyalin jadwal yang sudah ada</p>
+                </div>
+            </div>
+            <button onclick="closeCopyModal()" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                <span class="material-symbols-outlined text-gray-400">close</span>
+            </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-6 space-y-6">
+            <!-- Info Box -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <div class="flex gap-3">
+                    <span class="material-symbols-outlined text-blue-600 flex-shrink-0">info</span>
+                    <div class="text-sm text-blue-900">
+                        <p class="font-medium mb-1">Fitur ini berguna untuk sekolah yang menggunakan jadwal sama sepanjang tahun</p>
+                        <ul class="list-disc list-inside space-y-1 text-xs text-blue-800 mt-2">
+                            <li>Salin alokasi terlebih dahulu, baru salin jadwal</li>
+                            <li>Alokasi/jadwal yang sudah ada akan dilewati (tidak ditimpa)</li>
+                            <li>Pastikan semester sumber sudah memiliki jadwal lengkap</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Select Source Semester -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Salin dari Semester
+                    <span class="text-red-500">*</span>
+                </label>
+                <select id="copyFromYear" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-primary focus:border-transparent">
+                    <option value="">Pilih Semester Sumber</option>
+                    @foreach($academicYears as $year)
+                        @if($year->id != $selectedAcademicYear->id)
+                        <option value="{{ $year->id }}">
+                            {{ $year->tahun_ajaran }} - Semester {{ $year->semester }} ({{ $year->semester == 1 ? 'Ganjil' : 'Genap' }})
+                        </option>
+                        @endif
+                    @endforeach
+                </select>
+                <p class="text-xs text-gray-500 mt-1">
+                    Semester tujuan: <strong>{{ $selectedAcademicYear->tahun_ajaran }} - Semester {{ $selectedAcademicYear->semester }}</strong>
+                </p>
+            </div>
+
+            <!-- Copy Options -->
+            <div class="space-y-3">
+                <label class="block text-sm font-medium text-gray-700">Opsi Penyalinan</label>
+                
+                <div class="flex items-start gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                    <input type="checkbox" id="copyAllClasses" class="mt-1 w-4 h-4 text-brand-primary border-gray-300 rounded focus:ring-brand-primary">
+                    <div class="flex-1">
+                        <label for="copyAllClasses" class="text-sm font-medium text-gray-900 cursor-pointer">
+                            Salin Semua Kelas
+                        </label>
+                        <p class="text-xs text-gray-500 mt-0.5">
+                            Jika tidak dicentang, hanya kelas yang dipilih saat ini yang akan disalin
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="copyAllocations()" class="flex items-center justify-center gap-2 px-4 py-3 bg-purple-600 text-white rounded-lg text-sm font-medium hover:bg-purple-700 transition-colors">
+                    <span class="material-symbols-outlined text-lg">assignment</span>
+                    <div class="text-left">
+                        <div>Salin Alokasi</div>
+                        <div class="text-xs opacity-80">Langkah 1</div>
+                    </div>
+                </button>
+                
+                <button onclick="copySchedules()" class="flex items-center justify-center gap-2 px-4 py-3 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 transition-colors">
+                    <span class="material-symbols-outlined text-lg">event_note</span>
+                    <div class="text-left">
+                        <div>Salin Jadwal</div>
+                        <div class="text-xs opacity-80">Langkah 2</div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Warning -->
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+                <div class="flex gap-2">
+                    <span class="material-symbols-outlined text-yellow-600 text-sm flex-shrink-0">warning</span>
+                    <p class="text-xs text-yellow-900">
+                        <strong>Perhatian:</strong> Pastikan Anda sudah menyalin alokasi terlebih dahulu sebelum menyalin jadwal. 
+                        Jadwal memerlukan alokasi yang sesuai di semester tujuan.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="flex justify-end gap-2 p-6 border-t border-gray-200 bg-gray-50">
+            <button onclick="closeCopyModal()" class="px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors">
+                Tutup
+            </button>
         </div>
     </div>
 </div>
@@ -344,6 +462,122 @@ async function loadSchedule() {
     const classRoom = document.getElementById('classRoomSelect');
     const selectedOption = classRoom.options[classRoom.selectedIndex];
     document.getElementById('scheduleInfo').textContent = `Jadwal untuk ${selectedOption.text}`;
+}
+
+function showCopyModal() {
+    const modal = document.getElementById('copyModal');
+    if (modal) {
+        modal.classList.remove('hidden');
+    }
+}
+
+function closeCopyModal() {
+    const modal = document.getElementById('copyModal');
+    if (modal) {
+        modal.classList.add('hidden');
+    }
+}
+
+async function copyAllocations() {
+    const fromYearId = document.getElementById('copyFromYear').value;
+    const toYearId = document.getElementById('academicYearSelect').value;
+    
+    if (!fromYearId) {
+        alert('Pilih semester sumber terlebih dahulu');
+        return;
+    }
+    
+    if (fromYearId === toYearId) {
+        alert('Semester sumber dan tujuan tidak boleh sama');
+        return;
+    }
+    
+    if (!confirm('Salin semua alokasi dari semester sebelumnya? Alokasi yang sudah ada akan dilewati.')) return;
+    
+    try {
+        const response = await fetch('/akademik/schedule-builder/copy-allocations', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            },
+            body: JSON.stringify({
+                from_academic_year_id: fromYearId,
+                to_academic_year_id: toYearId
+            })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            alert(`Berhasil! ${result.copied} alokasi disalin, ${result.skipped} dilewati`);
+            loadSchedule();
+        } else {
+            alert('Gagal menyalin alokasi: ' + result.message);
+        }
+    } catch (error) {
+        console.error('Error copying allocations:', error);
+        alert('Terjadi kesalahan saat menyalin alokasi');
+    }
+}
+
+async function copySchedules() {
+    const fromYearId = document.getElementById('copyFromYear').value;
+    const toYearId = document.getElementById('academicYearSelect').value;
+    const copyAllClasses = document.getElementById('copyAllClasses').checked;
+    
+    if (!fromYearId) {
+        alert('Pilih semester sumber terlebih dahulu');
+        return;
+    }
+    
+    if (fromYearId === toYearId) {
+        alert('Semester sumber dan tujuan tidak boleh sama');
+        return;
+    }
+    
+    let confirmMsg = copyAllClasses 
+        ? 'Salin jadwal SEMUA KELAS dari semester sebelumnya?' 
+        : 'Salin jadwal kelas yang dipilih dari semester sebelumnya?';
+    
+    if (!confirm(confirmMsg)) return;
+    
+    const body = {
+        from_academic_year_id: fromYearId,
+        to_academic_year_id: toYearId
+    };
+    
+    if (!copyAllClasses && currentClassRoomId) {
+        body.class_room_ids = [currentClassRoomId];
+    }
+    
+    try {
+        const response = await fetch('/akademik/schedule-builder/copy-schedules', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            },
+            body: JSON.stringify(body)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            let message = `Berhasil! ${result.copied} jadwal disalin, ${result.skipped} dilewati`;
+            if (result.errors && result.errors.length > 0) {
+                message += '\n\nPeringatan:\n' + result.errors.join('\n');
+            }
+            alert(message);
+            closeCopyModal();
+            loadSchedule();
+        } else {
+            alert('Gagal menyalin jadwal: ' + result.message);
+        }
+    } catch (error) {
+        console.error('Error copying schedules:', error);
+        alert('Terjadi kesalahan saat menyalin jadwal');
+    }
 }
 
 async function autoGenerate() {

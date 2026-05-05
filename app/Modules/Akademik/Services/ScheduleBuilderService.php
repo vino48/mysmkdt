@@ -196,25 +196,45 @@ class ScheduleBuilderService
 
         DB::beginTransaction();
         try {
-            // Try to distribute across days
+            // Get max consecutive slots for this subject
+            $maxConsecutive = $allocation->subject->max_consecutive_slots ?? 2;
+
+            // Try to distribute across days, respecting teacher availability
             for ($day = 1; $day <= 6 && count($created) < $remainingHours; $day++) {
-                $suggestedSlot = $this->conflictService->suggestTimeSlot(
+                // Use enhanced method that checks teacher availability
+                $availableSlots = $this->conflictService->getAvailableTimeSlotsWithAvailability(
                     $allocation->teacher_id,
                     $allocation->class_room_id,
                     $day,
                     $allocation->academic_year_id
                 );
 
-                if ($suggestedSlot) {
+                // Try to place consecutive slots if needed
+                $slotsToPlace = min($maxConsecutive, $remainingHours - count($created));
+                $consecutiveGroup = null;
+
+                foreach ($availableSlots->take($slotsToPlace) as $idx => $slot) {
                     $result = $this->createScheduleFromAllocation([
                         'workload_allocation_id' => $allocationId,
-                        'time_slot_id' => $suggestedSlot->id,
+                        'time_slot_id' => $slot->id,
                     ]);
 
                     if ($result['success']) {
                         $created[] = $result['schedule'];
+
+                        // Mark consecutive group
+                        if ($slotsToPlace > 1 && !$consecutiveGroup) {
+                            $consecutiveGroup = uniqid('cg_');
+                        }
+                        if ($consecutiveGroup) {
+                            $result['schedule']->update([
+                                'consecutive_group_id' => $consecutiveGroup,
+                                'consecutive_order' => $idx + 1,
+                            ]);
+                        }
                     } else {
                         $errors[] = $result;
+                        break; // Stop trying consecutive on this day
                     }
                 }
             }

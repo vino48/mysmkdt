@@ -9,12 +9,23 @@ class Subject extends Model
     protected $fillable = [
         'kode_mapel', 'nama_mapel', 'kategori', 'competency_skill_id',
         'jam_per_minggu', 'kkm', 'deskripsi', 'is_active',
+        // Kolom baru
+        'kelompok', 'sub_kategori',
+        'min_consecutive_slots', 'max_consecutive_slots',
+        'tingkat_berlaku', 'is_muatan_lokal', 'is_pilihan',
     ];
 
     protected function casts(): array
     {
-        return ['is_active' => 'boolean'];
+        return [
+            'is_active' => 'boolean',
+            'is_muatan_lokal' => 'boolean',
+            'is_pilihan' => 'boolean',
+            'tingkat_berlaku' => 'array',
+        ];
     }
+
+    // ─── Relationships ───────────────────────────────────────────
 
     public function competencySkill()
     {
@@ -26,7 +37,39 @@ class Subject extends Model
         return $this->hasMany(Schedule::class);
     }
 
-    // ── Accessors ──
+    public function curriculumStructureSubjects()
+    {
+        return $this->hasMany(CurriculumStructureSubject::class);
+    }
+
+    // ─── Scopes ──────────────────────────────────────────────────
+
+    public function scopeKelompokUmum($query)
+    {
+        return $query->where('kelompok', 'A');
+    }
+
+    public function scopeKelompokKejuruan($query)
+    {
+        return $query->where('kelompok', 'B');
+    }
+
+    public function scopeMuatanLokal($query)
+    {
+        return $query->where('is_muatan_lokal', true);
+    }
+
+    public function scopePilihan($query)
+    {
+        return $query->where('is_pilihan', true);
+    }
+
+    public function scopeForTingkat($query, int $tingkat)
+    {
+        return $query->whereJsonContains('tingkat_berlaku', $tingkat);
+    }
+
+    // ─── Accessors ───────────────────────────────────────────────
 
     public function getNameAttribute()
     {
@@ -36,5 +79,15 @@ class Subject extends Model
     public function getCodeAttribute()
     {
         return $this->kode_mapel;
+    }
+
+    public function getKelompokLabelAttribute(): string
+    {
+        return match ($this->kelompok) {
+            'A' => 'Umum',
+            'B' => 'Kejuruan',
+            'C' => 'Muatan Lokal',
+            default => '-',
+        };
     }
 }
