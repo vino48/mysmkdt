@@ -32,6 +32,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0,0" />
+    
+    <!-- Chart.js for Dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
     <style>
         body {
@@ -202,7 +205,7 @@
         <!-- SIDEBAR -->
         <aside class="w-60 bg-white border-r border-gray-200 hidden md:flex flex-col shrink-0 sidebar-hide-mobile">
             <div class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-2" x-data="{ 
-                akademik: {{ request()->routeIs('schedules.*', 'attendance-teaching.*', 'journals.*', 'lesson-plans.*', 'scores.*', 'rapor.*', 'homeroom.*', 'monitoring.*', 'promotion.*') ? 'true' : 'false' }},
+                akademik: {{ request()->routeIs('schedules.*', 'attendance-teaching.*', 'journals.*', 'lesson-plans.*', 'scores.*', 'rapor.*', 'homeroom.*', 'monitoring.*', 'promotion.*', 'akademik.*') ? 'true' : 'false' }},
                 kesiswaan: {{ request()->routeIs('students.*', 'student-attendance.*', 'violations.*', 'achievements.*', 'counseling.*', 'letters.*', 'payments.*', 'buku-induk.*', 'kartu-pelajar.*') ? 'true' : 'false' }},
                 kepegawaian: {{ request()->routeIs('teachers.*', 'attendance.*', 'payroll.*') ? 'true' : 'false' }},
                 sarpras: {{ request()->routeIs('assets.*', 'asset-loans.*', 'maintenance.*', 'procurement.*') ? 'true' : 'false' }},
@@ -253,6 +256,17 @@
                             <span class="material-symbols-outlined !text-lg">note_alt</span> Catatan Wali Kelas
                         </a>
                         @endif
+                        
+                        {{-- FITUR WAKA KURIKULUM --}}
+                        @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum']))
+                        <div class="border-t border-gray-200 my-2 pt-2">
+                            <p class="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Waka Kurikulum</p>
+                            <a href="{{ route('akademik.perangkat-ajar.dashboard') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('akademik.perangkat-ajar.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
+                                <span class="material-symbols-outlined !text-lg">auto_stories</span> Perangkat Ajar
+                            </a>
+                        </div>
+                        @endif
+                        
                         @if(auth()->user()->hasAnyRole(['super_admin','waka_kurikulum','kepala_sekolah']))
                         <a href="{{ route('monitoring.index') }}" class="flex items-center gap-3 px-3 py-2 {{ request()->routeIs('monitoring.*') ? 'bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-sm' : 'text-gray-600 hover:bg-gradient-to-r hover:from-sky-50 hover:to-cyan-50 hover:text-brand-primary' }} rounded-lg text-xs transition-all duration-200">
                             <span class="material-symbols-outlined !text-lg">monitoring</span> Monitoring Guru
@@ -264,8 +278,9 @@
                         </a>
                         @endif
                     </div>
+                </div>
 
-                    {{-- KESISWAAN --}}
+                {{-- KESISWAAN --}}
                     <div class="space-y-1">
                         <button @click="kesiswaan = !kesiswaan" class="w-full flex items-center justify-between px-3 py-2 text-xs font-bold text-gray-700 hover:text-brand-primary transition-colors rounded-lg hover:bg-gray-50">
                             <span class="flex items-center gap-2"><span class="material-symbols-outlined !text-lg">groups</span> Kesiswaan</span>
@@ -674,6 +689,7 @@
             document.body.appendChild(modal);
         };
     </script>
+    
     @stack('scripts')
 </body>
 

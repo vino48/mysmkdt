@@ -68,6 +68,16 @@ class User extends Authenticatable
         return $this->hasMany(Schedule::class, 'teacher_id');
     }
 
+    public function workloadAllocations()
+    {
+        return $this->hasMany(TeacherWorkloadAllocation::class, 'teacher_id');
+    }
+
+    public function workloadSummary()
+    {
+        return $this->hasOne(TeacherWorkloadSummary::class, 'teacher_id');
+    }
+
     public function attendanceStructural()
     {
         return $this->hasMany(AttendanceStructural::class);
@@ -86,5 +96,17 @@ class User extends Authenticatable
     public function lessonPlans()
     {
         return $this->hasMany(LessonPlan::class, 'teacher_id');
+    }
+
+    // ── Accessors ──
+
+    public function getNameAttribute()
+    {
+        return $this->nama_lengkap;
+    }
+
+    public function getNipDisplayAttribute()
+    {
+        return $this->nip ?? $this->nuptk ?? $this->nrg ?? '-';
     }
 }

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Builder Diagnostic</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #f5f5f5; }
+        .section { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .success { color: green; }
+        .error { color: red; }
+        .warning { color: orange; }
+        pre { background: #f0f0f0; padding: 10px; border-radius: 4px; overflow-x: auto; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Schedule Builder Diagnostic Tool</h1>
+    
+    <div class="section">
+        <h2>1. Test Allocations Endpoint</h2>
+        <button onclick="testAllocations()">Test GET /akademik/schedule-builder/allocations</button>
+        <div id="allocationsResult"></div>
+    </div>
+
+    <div class="section">
+        <h2>2. Test Save Endpoint</h2>
+        <button onclick="testSave()">Test POST /akademik/schedule-builder/save</button>
+        <div id="saveResult"></div>
+    </div>
+
+    <div class="section">
+        <h2>3. Check CSRF Token</h2>
+        <div id="csrfResult"></div>
+    </div>
+
+    <div class="section">
+        <h2>4. Browser Console Errors</h2>
+        <p>Open browser console (F12) and check for JavaScript errors</p>
+    </div>
+
+    <script>
+        // Check CSRF token
+        const csrfToken = document.querySelector('meta[name="csrf-token"]');
+        document.getElementById('csrfResult').innerHTML = csrfToken 
+            ? `<span class="success">✓ CSRF Token found: ${csrfToken.content.substring(0, 20)}...</span>`
+            : `<span class="error">✗ CSRF Token NOT found!</span>`;
+
+        async function testAllocations() {
+            const result = document.getElementById('allocationsResult');
+            result.innerHTML = '<p>Loading...</p>';
+            
+            try {
+                // Test with first class
+                const response = await fetch('/akademik/schedule-builder/allocations?class_room_id=1&academic_year_id=1');
+                const data = await response.json();
+                
+                result.innerHTML = `
+                    <p class="success">✓ Status: ${response.status}</p>
+                    <p>Success: ${data.success}</p>
+                    <p>Allocations count: ${data.allocations ? data.allocations.length : 0}</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                result.innerHTML = `<p class="error">✗ Error: ${error.message}</p>`;
+            }
+        }
+
+        async function testSave() {
+            const result = document.getElementById('saveResult');
+            result.innerHTML = '<p>Loading...</p>';
+            
+            const testData = {
+                class_room_id: 1,
+                academic_year_id: 1,
+                schedule: {
+                    monday: {
+                        1: { allocationId: 1, subject: 'Test', teacher: 'Test' }
+                    }
+                }
+            };
+            
+            try {
+                const response = await fetch('/akademik/schedule-builder/save', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken ? csrfToken.content : ''
+                    },
+                    body: JSON.stringify(testData)
+                });
+                
+                const data = await response.json();
+                
+                result.innerHTML = `
+                    <p class="${response.ok ? 'success' : 'error'}">Status: ${response.status}</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                result.innerHTML = `<p class="error">✗ Error: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

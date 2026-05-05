@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
             ScheduleSeeder::class,
             PaymentTypeSeeder::class,
             SampleDataSeeder::class,
+            CbtResultSeeder::class,
         ]);
     }
 }

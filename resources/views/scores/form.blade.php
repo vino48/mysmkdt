@@ -45,12 +45,13 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1">Jenis Penilaian *</label>
-                    <select name="jenis_penilaian" required class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
+                    <select id="jenis-penilaian" name="jenis_penilaian" required class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#033E8C]/20 focus:border-[#033E8C]">
                         <option value="tugas">Tugas Harian</option>
                         <option value="uts">UTS (Ujian Tengah Semester)</option>
                         <option value="uas">UAS (Ujian Akhir Semester)</option>
                         <option value="praktik">Praktik</option>
                     </select>
+                    <p id="cbt-note" class="mt-2 text-xs text-slate-600 hidden">Nilai UTS/UAS akan diambil dari hasil CBT yang sudah disinkronkan. Input manual tidak boleh digunakan untuk UTS/UAS.</p>
                 </div>
             </div>
 
@@ -85,6 +86,29 @@
                 <a href="{{ route('scores.index') }}" class="px-6 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">Batal</a>
             </div>
         </form>
+        <script>
+            const jenisPenilaianSelect = document.getElementById('jenis-penilaian');
+            const scoreInputs = document.querySelectorAll('input[name$="[nilai]"]');
+            const cbtNote = document.getElementById('cbt-note');
+
+            function updateScoreInputs() {
+                const jenis = jenisPenilaianSelect.value;
+                const isCbt = jenis === 'uts' || jenis === 'uas';
+
+                scoreInputs.forEach(input => {
+                    input.readOnly = isCbt;
+                    input.value = isCbt ? '' : input.value;
+                    input.classList.toggle('bg-slate-100', isCbt);
+                });
+
+                cbtNote.classList.toggle('hidden', !isCbt);
+            }
+
+            if (jenisPenilaianSelect) {
+                jenisPenilaianSelect.addEventListener('change', updateScoreInputs);
+                document.addEventListener('DOMContentLoaded', updateScoreInputs);
+            }
+        </script>
         @else
         <p class="text-center text-gray-400 text-xs py-4">Pilih kelas terlebih dahulu untuk menampilkan daftar siswa.</p>
         @endif

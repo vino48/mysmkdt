@@ -25,4 +25,16 @@ class Subject extends Model
     {
         return $this->hasMany(Schedule::class);
     }
+
+    // ── Accessors ──
+
+    public function getNameAttribute()
+    {
+        return $this->nama_mapel;
+    }
+
+    public function getCodeAttribute()
+    {
+        return $this->kode_mapel;
+    }
 }

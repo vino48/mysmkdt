@@ -37,4 +37,11 @@ class ClassRoom extends Model
     {
         return $this->hasMany(Schedule::class, 'class_id');
     }
+
+    // ── Accessors ──
+
+    public function getNameAttribute()
+    {
+        return $this->nama_kelas;
+    }
 }

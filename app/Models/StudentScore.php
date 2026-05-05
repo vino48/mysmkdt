@@ -11,10 +11,9 @@ class StudentScore extends Model
         'jenis_penilaian', 'nilai', 'deskripsi', 'predikat',
     ];
 
-    protected function casts(): array
-    {
-        return ['nilai' => 'decimal:2'];
-    }
+    protected $casts = [
+        'nilai' => 'decimal:2',
+    ];
 
     public function student()
     {

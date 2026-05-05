@@ -7,6 +7,17 @@
         <a href="{{ route('export.scores', request()->only('class_id', 'subject_id')) }}" class="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-200 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-50 transition-colors">
             <span class="material-symbols-outlined !text-base">download</span> Excel
         </a>
+        @if(auth()->user()->hasAnyRole(['super_admin', 'waka_kurikulum']))
+        <form method="POST" action="{{ route('cbt-results.sync') }}" class="inline-flex items-center gap-1.5">
+            @csrf
+            <input type="hidden" name="class_id" value="{{ request('class_id') }}">
+            <input type="hidden" name="subject_id" value="{{ request('subject_id') }}">
+            <input type="hidden" name="academic_year_id" value="{{ $academicYear?->id }}">
+            <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0f766e] text-white rounded-lg font-bold text-xs hover:bg-[#115e59] transition-colors">
+                <span class="material-symbols-outlined !text-base">sync</span> Sinkronisasi CBT
+            </button>
+        </form>
+        @endif
         @endif
         <a href="{{ route('scores.create', request()->only('class_id', 'subject_id')) }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#033E8C] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors">
             <span class="material-symbols-outlined !text-base">add</span> Input Nilai
@@ -34,6 +45,12 @@
         <div class="px-4 py-3 bg-gray-50 border-b border-gray-200">
             <p class="font-bold text-sm text-slate-800">{{ $selectedClass->nama_kelas }} — {{ $selectedSubject->nama_mapel }}</p>
             <p class="text-[10px] text-gray-400">KKM: {{ $selectedSubject->kkm }} • {{ $students->count() }} siswa</p>
+            <p class="text-[10px] mt-1 text-slate-500">Nilai UTS/UAS akan ditarik otomatis dari hasil CBT yang sudah disinkronkan.</p>
+            @if($cbtResults->isEmpty())
+            <div class="mt-3 px-4 py-3 bg-yellow-50 border border-yellow-200 text-yellow-800 text-xs rounded-lg">
+                Belum ada data CBT untuk UTS/UAS di kelas dan mapel ini. Silakan klik tombol Sinkronisasi CBT di atas.
+            </div>
+            @endif
         </div>
 
         <table class="w-full text-xs">
@@ -56,15 +73,19 @@
                     $uts = $studentScores->where('jenis_penilaian', 'uts')->first();
                     $uas = $studentScores->where('jenis_penilaian', 'uas')->first();
                     $praktik = $studentScores->where('jenis_penilaian', 'praktik')->first();
-                    $nilaiArr = array_filter([$tugas?->nilai, $uts?->nilai, $uas?->nilai, $praktik?->nilai]);
+                    $utsCbt = $cbtResults->get($student->id)?->firstWhere('jenis_penilaian', 'uts');
+                    $uasCbt = $cbtResults->get($student->id)?->firstWhere('jenis_penilaian', 'uas');
+                    $utsValue = $uts?->nilai ?? $utsCbt?->nilai;
+                    $uasValue = $uas?->nilai ?? $uasCbt?->nilai;
+                    $nilaiArr = array_filter([$tugas?->nilai, $utsValue, $uasValue, $praktik?->nilai]);
                     $rata = count($nilaiArr) ? round(array_sum($nilaiArr) / count($nilaiArr), 1) : null;
                 @endphp
                 <tr class="hover:bg-gray-50 transition-colors">
                     <td class="px-4 py-2.5 text-gray-400">{{ $i + 1 }}</td>
                     <td class="px-4 py-2.5 font-medium text-slate-800">{{ $student->nama_lengkap }}</td>
                     <td class="px-4 py-2.5 text-center {{ $tugas && $tugas->nilai < $selectedSubject->kkm ? 'text-red-500 font-bold' : 'text-gray-600' }}">{{ $tugas?->nilai ?? '-' }}</td>
-                    <td class="px-4 py-2.5 text-center {{ $uts && $uts->nilai < $selectedSubject->kkm ? 'text-red-500 font-bold' : 'text-gray-600' }}">{{ $uts?->nilai ?? '-' }}</td>
-                    <td class="px-4 py-2.5 text-center {{ $uas && $uas->nilai < $selectedSubject->kkm ? 'text-red-500 font-bold' : 'text-gray-600' }}">{{ $uas?->nilai ?? '-' }}</td>
+                    <td class="px-4 py-2.5 text-center {{ $utsValue !== null && $utsValue < $selectedSubject->kkm ? 'text-red-500 font-bold' : 'text-gray-600' }}">{{ $utsValue ?? '-' }}</td>
+                    <td class="px-4 py-2.5 text-center {{ $uasValue !== null && $uasValue < $selectedSubject->kkm ? 'text-red-500 font-bold' : 'text-gray-600' }}">{{ $uasValue ?? '-' }}</td>
                     <td class="px-4 py-2.5 text-center text-gray-600">{{ $praktik?->nilai ?? '-' }}</td>
                     <td class="px-4 py-2.5 text-center font-bold {{ $rata && $rata < $selectedSubject->kkm ? 'text-red-500' : 'text-green-600' }}">{{ $rata ?? '-' }}</td>
                 </tr>
